@@ -128,7 +128,7 @@ export function LessonPlayer({ course, lesson }: { course: Course; lesson: Lesso
   }, [s, course.id, lesson.id, total, wide]);
 
   useEffect(() => {
-    document.title = `${lesson.title} · ${course.short} — Unpacked`;
+    document.title = `${lesson.title} · ${course.short} — Code Manual`;
   }, [lesson.title, course.short]);
 
   // Nearly done: fetch the next lesson in the background so "Next lesson" opens instantly.

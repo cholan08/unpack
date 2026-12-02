@@ -40,7 +40,7 @@ export function ManualPage() {
   };
 
   useEffect(() => {
-    document.title = 'The Manual — Unpacked';
+    document.title = 'All chapters — Code Manual';
   }, []);
 
   const complete = CHAPTERS.filter((c) => chapterStatus(c) === 'complete').length;

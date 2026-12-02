@@ -53,7 +53,7 @@ export function HandnotePage() {
   const titleRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    document.title = 'Handnote — Unpacked';
+    document.title = 'Handnote — Code Manual';
     // Tidy blanks left behind by leaving the page mid-"New note".
     notes.filter(isEmptyNote).forEach((n) => deleteNote(n.id));
     // eslint-disable-next-line react-hooks/exhaustive-deps

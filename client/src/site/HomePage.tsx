@@ -1,27 +1,31 @@
 /**
- * Home is the way into the Manual (docs/VISION.md §4):
- *  - a new learner gets the pitch (the manual of technology for building products, a live diagram);
- *  - a returning learner gets the lesson to continue — drawn at the step they left — and what is due;
- *  - both get the three doors: Explore ("How does ___ work?"), Build ("I want to build ___") and
- *    Path ("Teach me from zero"). Topics (Frontend, Backend…) are a filter now, not the way in.
+ * Home, top to bottom:
+ *  1. the pitch for a new learner, or the lesson to continue for a returning one;
+ *  2. the five stages — Plan → Build → Ship → Production → Survive — with the 13 production
+ *     layers inside them (Stages.tsx, content/stages.ts), then the lessons by topic (TopicCards.tsx);
+ *  3. how one app works, start to finish (AppAnatomy.tsx);
+ *  4. more ways in: the doors Explore, Build an idea, Path (doors/Doors.tsx);
+ *  5. who made it.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
-import { ArrowRight, Clock, Code2, Flame, MousePointerClick, Orbit, Repeat, RotateCcw, Route, Trophy } from 'lucide-react';
+import { ArrowRight, Clock, Flame, Repeat, RotateCcw } from 'lucide-react';
 import { Stage } from '@/engine/Stage';
 import { frameOf } from '@/engine/geometry';
 import { stepScene, stepScenes } from '@/engine/sandbox';
 import type { Course, Lesson, Scene } from '@/engine/types';
 import { COURSES, courseStats, loadLesson, peekLesson } from '@/content/registry';
-import { CHAPTERS } from '@/content/manual';
+import { LAYERS, STAGES, stageHref } from '@/content/stages';
 import { prefetchLessonPage } from './prefetch';
-import { useDash, useDueReviews, useGates, useProgress } from '@/lib/progress';
+import { useDash, useDueReviews, useProgress } from '@/lib/progress';
 import { usePrefersReducedMotion } from '@/lib/media';
 import { continueTarget, courseDone, hasStarted, type ContinueTarget } from './learner';
 import { Ring } from './ui';
 import { AppAnatomy } from './AppAnatomy';
 import { MAKER } from './AboutPage';
 import { Doors } from './doors/Doors';
+import { Stages } from './Stages';
+import { TopicCards } from './TopicCards';
 
 /* ---------------- lesson content on demand ---------------- */
 
@@ -109,38 +113,41 @@ function Hero() {
             <i aria-hidden /> The manual of technology for building products
           </span>
           <h1 className="hm-hero-title">
-            Technology, <em>unpacked.</em>
+            Code <em>Manual.</em>
           </h1>
           <p className="hm-hero-lede">
-            Every product — a booking site, a chat app, an AI assistant — is built from the same few problems. See how each one works as a live
-            diagram, from the{' '}
-            <span className="tone-text" data-tone="client">
-              screen
-            </span>
-            , through the{' '}
-            <span className="tone-text" data-tone="server">
-              server
-            </span>
-            , to the{' '}
-            <span className="tone-text" data-tone="data">
-              data
-            </span>{' '}
-            and back. Then build it yourself, with AI as your pair.
+            Learn the <span className="tone-text" data-tone={STAGES[0].tone}>fundamentals</span>, then every product, from a booking site to an AI
+            assistant, goes through the same five stages. You{' '}
+            {STAGES.slice(1).map((st, n, rest) => (
+              <span key={st.id}>
+                <span className="tone-text" data-tone={st.tone}>
+                  {st.name.toLowerCase()}
+                </span>
+                {n < rest.length - 2 ? ', ' : n === rest.length - 2 ? ' and ' : ''}
+              </span>
+            ))}{' '}
+            it. See how each part works as a live diagram, then build it yourself, with AI as your pair.
           </p>
           <div className="hm-hero-cta">
-            <Link className="btn btn--primary btn--lg" to="/path">
-              Teach me from zero <ArrowRight size={16} />
+            <Link className="btn btn--primary btn--lg" to={stageHref(STAGES[0])}>
+              Start with the fundamentals <ArrowRight size={16} />
             </Link>
-            <a className="btn btn--lg" href="#doors">
-              Or pick another way in
+            <a className="btn btn--lg" href="#stages">
+              See all six stages
             </a>
           </div>
           {stats && (
             <dl className="hm-hero-facts">
               <div>
-                <dt>chapters</dt>
+                <dt>stages</dt>
                 <dd>
-                  <CountUp to={CHAPTERS.length} />
+                  <CountUp to={STAGES.length} />
+                </dd>
+              </div>
+              <div>
+                <dt>production layers</dt>
+                <dd>
+                  <CountUp to={LAYERS.length} />
                 </dd>
               </div>
               <div>
@@ -148,10 +155,6 @@ function Hero() {
                 <dd>
                   <CountUp to={stats.ready} />
                 </dd>
-              </div>
-              <div>
-                <dt>to sign up</dt>
-                <dd>Nothing</dd>
               </div>
             </dl>
           )}
@@ -167,34 +170,6 @@ function Hero() {
           </div>
         </div>
       </div>
-    </section>
-  );
-}
-
-const HOW = [
-  { icon: MousePointerClick, title: 'Step through it', text: 'Each lesson is a short story: a problem, the fix, the trade-offs. Use the arrow keys or the buttons.' },
-  { icon: Orbit, title: 'Watch it move', text: 'Requests, responses and data travel as live packets, so you can see where time and trouble come from.' },
-  { icon: Code2, title: 'Read the real code', text: 'The code that causes each behaviour sits next to the diagram, with the lines that matter lit up.' },
-];
-
-function HowItWorks() {
-  return (
-    <section className="wrap hm-sec">
-      <div className="sec-head">
-        <h2>How a lesson works</h2>
-      </div>
-      <ol className="hm-how">
-        {HOW.map(({ icon: I, title, text }, n) => (
-          <li key={title} className="card spot">
-            <span className="hm-how-n mono">{n + 1}</span>
-            <span className="hm-how-icon">
-              <I size={19} />
-            </span>
-            <h3>{title}</h3>
-            <p>{text}</p>
-          </li>
-        ))}
-      </ol>
     </section>
   );
 }
@@ -306,82 +281,7 @@ function ContinueHero({ t }: { t: ContinueTarget }) {
   );
 }
 
-function PracticeRow() {
-  const progress = useProgress();
-  const gates = useGates();
-  const due = useDueReviews();
-  const course = COURSES[0];
-  if (!course) return null;
-  const passed = course.parts.filter((p) => gates[`${course.id}/${p.id}`]?.passed).length;
-  const scheduled = progress.reviews.length;
-  return (
-    <section className="wrap hm-sec">
-      <div className="sec-head">
-        <h2>Make it stick</h2>
-        <p>Short reviews and part gates turn “I watched it” into “I know it”.</p>
-      </div>
-      <div className="hm-practice">
-        <Link to="/review" className="card hm-prac spot" data-tone={due.length ? 'auth' : 'neutral'}>
-          <span className="hm-prac-icon">
-            <Repeat size={18} />
-          </span>
-          <strong>{due.length ? `${due.length} ${due.length === 1 ? 'card' : 'cards'} due` : scheduled ? 'All caught up' : 'Review cards'}</strong>
-          <span>{due.length ? 'A two-minute review keeps it fresh.' : scheduled ? `${scheduled} scheduled — come back when they're due.` : 'Cards appear as you finish lessons.'}</span>
-        </Link>
-        <Link to="/me" className="card hm-prac spot" data-tone="ok">
-          <span className="hm-prac-icon">
-            <Trophy size={18} />
-          </span>
-          <strong>
-            {passed} of {course.parts.length} gates passed
-          </strong>
-          <span>Each part ends with a gate: questions and a small coding task.</span>
-        </Link>
-        <Link to={`/${course.id}/roadmap`} className="card hm-prac spot" data-tone="net">
-          <span className="hm-prac-icon">
-            <Route size={18} />
-          </span>
-          <strong>Every lesson on one map</strong>
-          <span>The roadmap: every part and lesson, with what builds on what.</span>
-        </Link>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------- both: the visual language, and who made it ---------------- */
-
-const ROLES = [
-  { tone: 'client', name: 'Client', text: 'runs in the browser — React' },
-  { tone: 'server', name: 'Server', text: 'runs on your machine — Node & Express' },
-  { tone: 'data', name: 'Data', text: 'stored safely — MongoDB' },
-  { tone: 'net', name: 'Network', text: 'everything in between' },
-  { tone: 'auth', name: 'Security', text: 'tokens, passwords, keys' },
-];
-
-function VisualLanguage() {
-  return (
-    <section className="wrap hm-sec">
-      <div className="hm-roles card">
-        <div>
-          <span className="eyebrow">One visual language</span>
-          <p className="hm-roles-lede">
-            Colour always tells you <strong>where code runs</strong>. Learn it once; it means the same thing in every lesson.
-          </p>
-        </div>
-        <ul>
-          {ROLES.map((r) => (
-            <li key={r.name} data-tone={r.tone}>
-              <i />
-              <strong>{r.name}</strong>
-              <span>{r.text}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
+/* ---------------- both: who made it ---------------- */
 
 /** The reason behind it all, and who made it — a short note that opens the About page. */
 function MadeBy() {
@@ -394,7 +294,7 @@ function MadeBy() {
         <span className="hm-maker-text">
           <span className="eyebrow">Why this exists</span>
           <strong>Built by {MAKER.name}, so you can see what tutorials only describe.</strong>
-          <span>The story behind Unpacked, what it stands for, and the person who made it.</span>
+          <span>The story behind Code Manual, what it stands for, and the person who made it.</span>
         </span>
         <span className="hm-maker-go">
           Read the story <ArrowRight size={15} />
@@ -409,16 +309,15 @@ export function HomePage() {
   const t = continueTarget(progress);
   const returning = hasStarted(progress) && t && t.kind !== 'start';
   useEffect(() => {
-    document.title = 'Unpacked — the manual of technology for building products';
+    document.title = 'Code Manual — the manual of technology for building products';
   }, []);
   return (
     <main className="home">
       {returning ? <Welcome t={t} /> : <Hero />}
-      <Doors returning={!!returning} />
-      {returning && <PracticeRow />}
-      {!returning && <HowItWorks />}
+      <Stages />
+      <TopicCards />
       <AppAnatomy />
-      <VisualLanguage />
+      <Doors />
       <MadeBy />
     </main>
   );

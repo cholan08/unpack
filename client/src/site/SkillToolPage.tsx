@@ -17,7 +17,7 @@ export function SkillToolPage() {
   const sections = TOOL_TOPICS[toolId];
 
   useEffect(() => {
-    if (entry) document.title = `${entry.tool.name} topics — Skill Pack — Unpacked`;
+    if (entry) document.title = `${entry.tool.name} topics — Skill Pack — Code Manual`;
   }, [entry]);
 
   if (!entry || !sections) return <NotFound />;

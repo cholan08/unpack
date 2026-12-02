@@ -111,7 +111,7 @@ export function NotebookReader() {
   useEffect(() => {
     if (!book || !page) return;
     markPageSeen(book.id, page.id);
-    document.title = `${page.id === COVER_ID ? book.name : page.title} — ${book.title} Notebook — Unpacked`;
+    document.title = `${page.id === COVER_ID ? book.name : page.title} — ${book.title} Notebook — Code Manual`;
   }, [book, page]);
 
   useEffect(() => {

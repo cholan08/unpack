@@ -20,14 +20,14 @@ export function Glide({ id, className }: { id: string; className?: string }) {
 
 export function Logo({ to = '/' }: { to?: string }) {
   return (
-    <Link to={to} className="logo" aria-label="Unpacked — home">
+    <Link to={to} className="logo" aria-label="Code Manual — home">
       <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden>
         <rect width="32" height="32" rx="9" className="logo-bg" />
         <path d="M8 11h7v10H8z" fill="none" stroke="var(--client)" strokeWidth="2.2" strokeLinejoin="round" />
         <path d="M17 11h7v10h-7z" fill="none" stroke="var(--server)" strokeWidth="2.2" strokeLinejoin="round" />
         <circle cx="16" cy="16" r="2.4" fill="var(--data)" />
       </svg>
-      <span>Unpacked</span>
+      <span>Code Manual</span>
     </Link>
   );
 }

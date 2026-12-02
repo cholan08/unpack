@@ -27,7 +27,7 @@ export function PathPage() {
   const first = path.lit[0];
 
   useEffect(() => {
-    document.title = 'Path — Unpacked';
+    document.title = 'Path — Code Manual';
   }, []);
   useMentorPage({
     kind: 'path',

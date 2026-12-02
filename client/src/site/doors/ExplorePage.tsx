@@ -36,7 +36,7 @@ export function ExplorePage() {
   const flash = useRef<string | null>(asked);
 
   useEffect(() => {
-    document.title = 'Explore — Unpacked';
+    document.title = 'Explore — Code Manual';
   }, []);
   useMentorPage({
     kind: 'explore',

@@ -1,6 +1,6 @@
-# Unpacked — instructions for Claude Code
+# Code Manual — instructions for Claude Code
 
-Unpacked is **the manual of technology for building products**: it takes a curious person who knows nothing to an independent builder (a forward-deployed engineer) who can take a real problem and ship the product that solves it.
+Code Manual (formerly *Unpacked*) is **the manual of technology for building products**: it takes a curious person who knows nothing to an independent builder (a forward-deployed engineer) who can take a real problem and ship the product that solves it.
 
 ## Read first, every session
 1. `docs/VISION.md` — the goal, the learner psychology, the shape of the Manual, the rules, and the owner's decisions (§7). Every change is judged against it.
@@ -12,6 +12,8 @@ Unpacked is **the manual of technology for building products**: it takes a curio
 - **No empty rooms.** Don't add outlines without content; mark unfinished things honestly (planned / lessons ready / draft).
 - **The modern way, honestly.** Every chapter says how it's built today with AI, what AI gets wrong there, and how to verify it. Claims about libraries and services must be true today.
 - **AI drafts, the owner reviews.** A written chapter shows "draft" until the owner sets `reviewed: 'YYYY-MM-DD'` in it. Never set it yourself.
+- **The six stages are the spine.** `client/src/content/stages.ts` decides what appears where (Manual map, stage pages, sidebar, breadcrumbs). New chapters, lessons and notebooks must be added to a stage there — in dev the console lists anything no stage mentions.
+- **The two tools are templates too.** Playground examples and exercises: `client/src/content/playground.ts`. Planner stack advice, architecture, folders and workflows: `client/src/content/planner/`. Claims about services there must be true today, like a chapter's.
 - **The model chapter is `client/src/content/manual/written/identity.ts`.** New chapters copy its order, voice and depth.
 - **Not now:** accounts/sync/community, other languages, paid features, non-software branches (decided — see VISION §7).
 
@@ -20,7 +22,7 @@ Unpacked is **the manual of technology for building products**: it takes a curio
 - `npm run build` — type-checks every lesson and chapter, then builds
 - `npm run qa` — with the dev server running: every lesson step, roadmaps, and every Manual page at laptop and phone width
 - `npm run qa -w client -- manual` — only the Manual
-- `npm run qa -w client -- doors` — only Home and the three doors (Explore, Build, Path)
+- `npm run qa -w client -- doors` — only the Manual home, the stage pages, the three doors (Explore, Build, Path) and the tools (Playground, Planner)
 - If Playwright's browser can't be downloaded, prefix QA with `QA_CHANNEL=msedge` (uses installed Edge)
 
 A phase is done when `npm run build` and `npm run qa` are green and its row in `docs/PLAN-MANUAL.md` is updated.

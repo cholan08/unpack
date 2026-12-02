@@ -1,5 +1,5 @@
 /**
- * The three doors on Home (docs/VISION.md §4): Explore, Build and Path. Each door speaks in the
+ * The three doors on Home ("More ways in", below the five stages): Explore, Build and Path. Each door speaks in the
  * learner's own words and shows something live behind it — a question to peek at, the build you
  * are planning (or ideas to start one), the next three steps of the path.
  */
@@ -16,11 +16,11 @@ import './doors.css';
 /** Ideas offered on the Build door (the rest are on the Build page). */
 const DOOR_IDEAS = ['shop', 'chat', 'assistant'];
 
-export function Doors({ returning }: { returning: boolean }) {
+export function Doors() {
   return (
     <section className="wrap hm-sec dr-doors" id="doors" aria-labelledby="doors-h">
       <div className="sec-head">
-        <h2 id="doors-h">{returning ? 'Three ways in' : 'Where do you want to start?'}</h2>
+        <h2 id="doors-h">More ways in</h2>
         <p>Every door opens onto the same chapters.</p>
       </div>
       <div className="dr-doors-grid">
@@ -112,7 +112,7 @@ function BuildDoor() {
   };
   return (
     <article className="dr-door" data-tone="warn">
-      <DoorHead to="/build" icon={Hammer} name="Build" words="“I want to build ___”" />
+      <DoorHead to="/build" icon={Hammer} name="Your idea" words="“I want to build ___”" />
       <p className="dr-door-lede">Describe an idea, or pick one. See the chapters it needs, in order, and where to start.</p>
       {mine ? (
         <Link to="/build" className="dr-door-mine">

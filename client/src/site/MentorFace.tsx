@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { usePrefersReducedMotion } from '@/lib/media';
 
 /**
- * The mentor's face: a little package-shaped robot (an "unpacked" box with a screen for a face).
+ * The mentor's face: a little package-shaped robot (an opened box with a screen for a face).
  * Pure SVG + CSS (see mentor.css). The mood decides the eyes and mouth; the page decides the mood.
  *   idle      blinks, and (with `track`) the eyes follow the cursor
  *   thinking  looks up and to the side while a reply is on its way

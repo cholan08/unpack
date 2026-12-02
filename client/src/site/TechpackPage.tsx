@@ -52,7 +52,7 @@ function Entry({ e }: { e: TechEntry }) {
       {e.note && <p className="tp-note">{e.note}</p>}
       {lessonTitle && (
         <Link className="tp-lesson" to={`/${course.id}/${e.lesson}`}>
-          Unpacked in “{lessonTitle}” <ArrowRight size={13} />
+          Explained in “{lessonTitle}” <ArrowRight size={13} />
         </Link>
       )}
     </li>
@@ -66,7 +66,7 @@ export function TechpackPage() {
   const [query, setQuery] = useState('');
 
   useEffect(() => {
-    document.title = 'Techpack — Unpacked';
+    document.title = 'Techpack — Code Manual';
   }, []);
 
   const q = query.trim().toLowerCase();

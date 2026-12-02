@@ -12,7 +12,7 @@ const toolCount = (t: (typeof SKILL_TRACKS)[number]) => t.groups.reduce((n, g) =
 
 export function SkillpackPage() {
   useEffect(() => {
-    document.title = 'Skill Pack — Unpacked';
+    document.title = 'Skill Pack — Code Manual';
   }, []);
 
   const total = SKILL_TRACKS.reduce((n, t) => n + toolCount(t), 0);

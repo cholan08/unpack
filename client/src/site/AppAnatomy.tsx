@@ -463,7 +463,7 @@ function useParentSize(ref: RefObject<HTMLElement | null>) {
 /* ---------------- paper ---------------- */
 
 /** The hatched sides of the element it sits in: a paper block (default) or a platform (`zone-sides`). */
-function Sides({ r = BLOCK_R, dx = 7, dy = 9, gap, className = 'depth' }: { r?: number; dx?: number; dy?: number; gap?: number; className?: string }) {
+export function Sides({ r = BLOCK_R, dx = 7, dy = 9, gap, className = 'depth' }: { r?: number; dx?: number; dy?: number; gap?: number; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const s = useParentSize(ref);
   return (
@@ -914,7 +914,7 @@ export function AppAnatomy() {
   const platformOn = (id: PlatformId) => PLATFORMS[id].parts.some(on);
 
   return (
-    <section className="wrap hm-sec an" aria-labelledby="an-h">
+    <section className="wrap hm-sec an" id="anatomy" aria-labelledby="an-h">
       <div className="sec-head">
         <h2 id="an-h">How one app works, start to finish</h2>
         <p>Follow one click through every layer, and see why each tool is there.</p>
