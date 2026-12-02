@@ -1,4 +1,4 @@
-/* /about — why Unpacked exists, and who built it */
+/* /about — why Code Manual exists, and who built it */
 .about { padding-top: 48px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 44px; }
 
 .about-hero { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }

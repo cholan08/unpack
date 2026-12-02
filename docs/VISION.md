@@ -1,4 +1,4 @@
-# Unpacked — the Manual of Technology for Building Products
+# Code Manual — the Manual of Technology for Building Products
 
 > Read this first. Every plan, page and lesson is judged against it. `PLAN.md` is *how* the platform works; this file is *why* it exists and *what shape* everything must take.
 
@@ -14,7 +14,7 @@
 
 **The end state:** someone who knew nothing becomes an **independent builder**: a person who can take a real problem, understand it, choose the technology, build the product, ship it and improve it. Think of it as being their own **forward-deployed engineer (FDE)**.
 
-> **Unpacked is the manual of technology for building products.**
+> **Code Manual is the manual of technology for building products.**
 
 ---
 
@@ -142,5 +142,7 @@ All three lead into the same block chapters. Nobody is ever more than one click 
 | 7 | Language(s) | **English** for now. | 2026-11-26 |
 | 8 | Free vs paid | **Free.** The focus now is building the product. | 2026-11-26 |
 | 9 | Time and pace | **Quality over speed.** No deadline. The bar is a product the owner is truly satisfied with. | 2026-11-26 |
+| 10 | How the app is organised | **The Manual is the home page, and it is organised by six stages: Fundamentals (where everything starts: how the web works, HTML, CSS, JS, React, Node, Express, MongoDB) → Plan (solve the problem) → Build (architecture, code, features) → Ship (host & deploy) → Protect (security) → Survive (performance & recovery)**, with the **13 production layers** sorted under them. Every stage has its own page listing everything in it — chapters, lessons, notebooks, tools, projects. `client/src/content/stages.ts` is the template: add a resource by adding one reference there. Nothing is removed; the doors (Explore, I want to build…, Path), All chapters and the Library stay as other ways in. | 2026-12-02 |
+| 11 | The name | **Code Manual** (was *Unpacked*). Saved progress keeps its old `unpacked:*` browser keys, so nobody loses anything. | 2026-12-02 |
 
 Phases that turn this vision into the app: `docs/PLAN-MANUAL.md`.

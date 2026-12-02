@@ -194,7 +194,7 @@ export function StartPage() {
   const [qi, setQi] = useState(0); // current question index
 
   useEffect(() => {
-    document.title = 'Start Here — Unpacked';
+    document.title = 'Start Here — Code Manual';
   }, []);
 
   /* prereq phase */

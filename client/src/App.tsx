@@ -1,5 +1,5 @@
-import { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router';
+import { Suspense, lazy } from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router';
 import { HomePage } from '@/site/HomePage';
 import { CoursePage, GlossaryPage } from '@/site/CoursePage';
 import { StartPage } from '@/site/StartPage';
@@ -28,6 +28,7 @@ import { MentorDock } from '@/site/MentorDock';
 import { Hotkeys } from '@/site/Hotkeys';
 import { Toaster } from '@/site/Toaster';
 import { LevelWatcher } from '@/site/doors/Levels';
+import { ScrollMemory } from '@/site/ScrollMemory';
 import { installSpotlight } from '@/lib/spotlight';
 
 installSpotlight();
@@ -35,6 +36,11 @@ installSpotlight();
 // The Manual: its own chunks, fetched the first time someone opens it.
 const ManualPage = lazy(() => import('@/site/manual/ManualPage').then((m) => ({ default: m.ManualPage })));
 const ChapterPage = lazy(() => import('@/site/manual/ChapterPage').then((m) => ({ default: m.ChapterPage })));
+// A stage of the Manual (content/stages.ts): everything in it, group by group.
+const StagePage = lazy(() => import('@/site/StagePage').then((m) => ({ default: m.StagePage })));
+// The two tools: the Playground (run code) and the Planner (stack, architecture, folders, workflows).
+const PlaygroundPage = lazy(() => import('@/site/playground/PlaygroundPage').then((m) => ({ default: m.PlaygroundPage })));
+const PlannerPage = lazy(() => import('@/site/planner/PlannerPage').then((m) => ({ default: m.PlannerPage })));
 // The three doors into the Manual (Explore, Build, Path): one chunk each.
 const ExplorePage = lazy(() => import('@/site/doors/ExplorePage').then((m) => ({ default: m.ExplorePage })));
 const BuildPage = lazy(() => import('@/site/doors/BuildPage').then((m) => ({ default: m.BuildPage })));
@@ -43,34 +49,11 @@ const PathPage = lazy(() => import('@/site/doors/PathPage').then((m) => ({ defau
 const BriefsPage = lazy(() => import('@/site/briefs/BriefsPage').then((m) => ({ default: m.BriefsPage })));
 const BriefPage = lazy(() => import('@/site/briefs/BriefsPage').then((m) => ({ default: m.BriefPage })));
 
-/**
- * A new page starts at the top. A link with a #anchor (a Techpack sheet, a glossary term…) lands
- * on that element instead, waiting a few frames for it if the page renders it a moment later.
- */
-function ScrollToTop() {
-  const { pathname, hash } = useLocation();
-  useEffect(() => {
-    if (!hash) {
-      window.scrollTo(0, 0);
-      return;
-    }
-    let tries = 0;
-    let raf = 0;
-    const seek = () => {
-      const el = document.getElementById(decodeURIComponent(hash.slice(1)));
-      if (el) el.scrollIntoView({ block: 'start' });
-      else if (tries++ < 40) raf = requestAnimationFrame(seek);
-    };
-    seek();
-    return () => cancelAnimationFrame(raf);
-  }, [pathname, hash]);
-  return null;
-}
-
 export function App() {
   return (
     <BrowserRouter>
-      <ScrollToTop />
+      {/* new pages start at the top (or their #anchor); Back / Forward return to where you were */}
+      <ScrollMemory />
       <SearchProvider>
         <Routes>
           {/* every page except the lesson player sits inside the app shell (sidebar / drawer) */}
@@ -79,6 +62,9 @@ export function App() {
             <Route path="/start" element={<StartPage />} />
             <Route path="/manual" element={<Suspense fallback={null}><ManualPage /></Suspense>} />
             <Route path="/manual/:chapterId" element={<Suspense fallback={null}><ChapterPage /></Suspense>} />
+            <Route path="/stage/:stageId" element={<Suspense fallback={null}><StagePage /></Suspense>} />
+            <Route path="/playground" element={<Suspense fallback={null}><PlaygroundPage /></Suspense>} />
+            <Route path="/planner" element={<Suspense fallback={null}><PlannerPage /></Suspense>} />
             <Route path="/explore" element={<Suspense fallback={null}><ExplorePage /></Suspense>} />
             <Route path="/build" element={<Suspense fallback={null}><BuildPage /></Suspense>} />
             <Route path="/path" element={<Suspense fallback={null}><PathPage /></Suspense>} />

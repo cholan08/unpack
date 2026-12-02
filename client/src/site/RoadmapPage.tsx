@@ -40,7 +40,7 @@ function Roadmap({ course }: { course: Course }) {
   const t = status.totals;
 
   useEffect(() => {
-    document.title = `Roadmap · ${course.short} — Unpacked`;
+    document.title = `Roadmap · ${course.short} — Code Manual`;
   }, [course]);
 
   const setFocus = (id: string | null) =>

@@ -1,0 +1,178 @@
+/* The Manual's map: Fundamentals underneath, then Plan → Build → Ship → Protect → Survive, and the 13 layers (see Stages.tsx).
+   Each stage is a paper block with hatched sides, like the lessons and "How one app works".
+   Paper keeps the light palette in both themes, so tone colours stay readable on it.
+   Wide: five columns joined by arrows. Medium: stacked, text left and layers right. Phone: one column. */
+
+.st { container: st / inline-size; }
+
+.st-intro { max-width: 700px; margin-bottom: 24px; }
+.st-intro h2 { margin: 6px 0 8px; font: 750 clamp(24px, 3vw, 31px)/1.1 var(--font-display); letter-spacing: -0.028em; }
+.st-intro p { font-size: 15px; line-height: 1.55; color: var(--muted); }
+.st-intro strong { color: var(--ink); }
+
+.st-track {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0 9px 11px 0; /* room for the hatched sides of the last block */
+  list-style: none;
+}
+
+/* ---------------- one stage: a paper block ---------------- */
+.st-stage {
+  position: relative;
+  min-width: 0;
+  --dx: 7px;
+  --dy: 9px;
+  --obj-r: 14px;
+}
+.st-face {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 14px 13px 13px;
+  border: 2px solid var(--paper-ink);
+  border-radius: 14px;
+  background: var(--paper);
+}
+.st-about { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.st-parts { flex: 1; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+
+.st-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.st-ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--tone);
+  color: #fff;
+  border: 2px solid var(--paper-ink);
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.22);
+}
+.st-name { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.st-num { font: 600 10.5px/1.2 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.st-name strong { font: 750 19px/1.1 var(--font-display); letter-spacing: -0.025em; color: var(--ink); }
+.st-job { font: 700 11.5px/1.3 var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--tone); }
+.st-q { font: 650 14px/1.4 var(--font-display); letter-spacing: -0.01em; color: var(--ink); }
+.st-text { font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+
+/* the layers: numbered slips, each opens its chapter */
+.st-layers { display: flex; flex-direction: column; gap: 3px; margin: 0; padding: 10px 0 0; border-top: 1.5px dashed var(--paper-line); list-style: none; }
+.st-layer {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0 -5px;
+  padding: 6px 5px;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+a.st-layer:hover { background: color-mix(in srgb, var(--tone) 11%, var(--paper)); }
+a.st-layer:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 1px; }
+.st-n {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 22px;
+  padding: 0 4px;
+  border-radius: 6px;
+  border: 1.5px solid var(--paper-ink);
+  background: color-mix(in srgb, var(--tone) 14%, var(--paper));
+  box-shadow: 0 2px 0 var(--paper-ink);
+  font: 700 11px/1 var(--font-mono);
+  color: var(--tone);
+}
+.st-layer-name { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.st-layer-name strong { font: 700 13px/1.25 var(--font-sans); color: var(--ink); }
+.st-layer-name span { font-size: 12px; line-height: 1.4; color: var(--muted); }
+a.st-layer:hover .st-layer-name strong { color: var(--tone); }
+
+.st-none { padding: 10px; border: 1.5px dashed var(--paper-line); border-radius: 8px; font-size: 12px; line-height: 1.45; color: var(--muted); }
+
+/* the foot of a stage: what's inside, its project, and the way in */
+.st-foot { display: flex; flex-direction: column; gap: 8px; margin-top: auto; padding-top: 10px; border-top: 1.5px dashed var(--paper-line); }
+.st-counts { font: 600 11.5px/1.4 var(--font-mono); color: var(--muted); }
+.st-projects { display: flex; flex-direction: column; gap: 4px; }
+.st-project { display: inline-flex; align-items: flex-start; gap: 6px; font-size: 12.5px; font-weight: 650; line-height: 1.35; color: var(--ink); text-decoration: none; }
+.st-project svg { flex: none; margin-top: 2px; color: var(--tone); }
+.st-project:hover span { text-decoration: underline; text-underline-offset: 2px; }
+.st-open { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; color: var(--tone); text-decoration: none; }
+.st-open:hover { text-decoration: underline; text-underline-offset: 2px; }
+.st-open:focus-visible, .st-project:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+/* stage 0: the ground — one wide block across the top, everything else stands on it */
+.st-ground { margin: 0 9px 44px 0; }
+.st-ground .st-face { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 12px 30px; padding: 18px 20px; }
+.st-ground .st-parts { justify-content: center; gap: 12px; padding-left: 26px; border-left: 1.5px dashed var(--paper-line); }
+.st-ground .st-q { font-size: 16px; }
+.st-ground .st-text { font-size: 13.5px; max-width: 62ch; }
+.st-ground .st-counts { font-size: 12.5px; }
+.st-start { align-self: flex-start; }
+.st-down {
+  position: absolute;
+  z-index: 2;
+  bottom: -37px;
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 2px solid var(--paper-ink);
+  background: var(--paper);
+  color: var(--paper-ink);
+  box-shadow: 0 2px 0 var(--paper-ink);
+}
+
+/* the arrow to the next stage, in the gap between blocks */
+.st-arrow {
+  position: absolute;
+  z-index: 2;
+  top: 21px;
+  right: -29px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 2px solid var(--paper-ink);
+  background: var(--paper);
+  color: var(--paper-ink);
+  box-shadow: 0 2px 0 var(--paper-ink);
+}
+
+/* ---------------- medium: stacked, text beside the layers ---------------- */
+@container st (max-width: 1040px) {
+  .st-track { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .st-face { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 12px 26px; padding: 16px 18px 16px 16px; }
+  .st-parts .st-layers,
+  .st-parts .st-none { padding-top: 0; border-top: 0; }
+  .st-parts { padding-left: 22px; border-left: 1.5px dashed var(--paper-line); }
+  .st-q { font-size: 15px; }
+  .st-text { font-size: 13px; }
+  .st-arrow { top: auto; right: auto; bottom: -33px; left: 50%; translate: -50% 0; }
+  .st-arrow svg { rotate: 90deg; }
+}
+
+/* ---------------- phone: one column ---------------- */
+@container st (max-width: 600px) {
+  .st-face,
+  .st-ground .st-face { display: flex; padding: 14px 13px 13px; }
+  .st-ground .st-parts { padding-left: 0; padding-top: 10px; border-left: 0; border-top: 1.5px dashed var(--paper-line); }
+  .st-parts { padding-left: 0; border-left: 0; }
+  .st-parts .st-layers,
+  .st-parts .st-none { padding-top: 10px; border-top: 1.5px dashed var(--paper-line); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-layer { transition: none; }
+}

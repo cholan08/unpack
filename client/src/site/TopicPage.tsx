@@ -37,7 +37,7 @@ function PlanTopic({ id, plan }: { id: PillarId; plan: PlanStage[] }) {
   const pillar = getPillar(id)!;
   const progress = useProgress();
   useEffect(() => {
-    document.title = `${pillar.label} — Unpacked`;
+    document.title = `${pillar.label} — Code Manual`;
   }, [pillar]);
 
   const status = planStatus(plan, progress);
@@ -158,7 +158,7 @@ function SyllabusTopic({ id }: { id: PillarId }) {
   const pillar = getPillar(id)!;
   const progress = useProgress();
   useEffect(() => {
-    document.title = `${pillar.label} — Unpacked`;
+    document.title = `${pillar.label} — Code Manual`;
   }, [pillar]);
 
   const groups = topicGroups(id);

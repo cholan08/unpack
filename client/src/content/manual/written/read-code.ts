@@ -139,7 +139,7 @@ const writing: ChapterWriting = {
 
   build: {
     title: 'Find your way around a real codebase',
-    brief: 'Pick an open-source project you use — or this very app, Unpacked — and in two hours go from “no idea” to a small, correct change, using a question, search, tests, history and an AI guide.',
+    brief: 'Pick an open-source project you use — or this very app, Code Manual — and in two hours go from “no idea” to a small, correct change, using a question, search, tests, history and an AI guide.',
     byHand: [
       { title: 'Pick a question', text: 'Small and visible: “Where does the app set the page title?” or “How is a lesson’s progress saved?”.' },
       { title: 'Read the front door', text: 'The README, the `package.json` scripts and the top-level folders. Write three sentences about what lives where.' },

@@ -85,7 +85,7 @@ export function CoursePage() {
   const progress = useProgress();
   const gates = useGates();
   useEffect(() => {
-    if (course) document.title = `${course.title} — Unpacked`;
+    if (course) document.title = `${course.title} — Code Manual`;
   }, [course]);
   if (!course) return <NotFound />;
 
@@ -190,7 +190,7 @@ export function GlossaryPage() {
     [course],
   );
   useEffect(() => {
-    if (course) document.title = `Glossary · ${course.short} — Unpacked`;
+    if (course) document.title = `Glossary · ${course.short} — Code Manual`;
   }, [course]);
   const { hash } = useLocation();
   useEffect(() => {

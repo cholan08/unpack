@@ -30,7 +30,7 @@ export function CapstonePage() {
   const [copiedCmd, setCopiedCmd] = useState<string | null>(null);
 
   useEffect(() => {
-    document.title = 'Capstone: Build TaskFlow — Unpacked';
+    document.title = 'Capstone: Build TaskFlow — Code Manual';
   }, []);
 
   const milestone = CAPSTONE_MILESTONES.find((m) => m.id === currentId) || CAPSTONE_MILESTONES[0];

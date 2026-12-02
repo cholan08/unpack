@@ -15,7 +15,7 @@ export default defineNotebook({
     art: {
       topLeft: iconArt('laptop', 'Web'),
       topRight: flowArt(['Browser', 'DNS', 'Server', 'Database']),
-      left: codeArt(['GET / HTTP/1.1', 'Host: unpacked.dev', '', 'HTTP/1.1 200 OK'], 'HTTP'),
+      left: codeArt(['GET / HTTP/1.1', 'Host: example.com', '', 'HTTP/1.1 200 OK'], 'HTTP'),
       centre: hubArt('Website', ['Frontend\n(UI)', 'Backend\n(logic)', 'Database\n(data)', 'Hosting\n(deploy)'], 'pc'),
     },
     side: { title: 'Stack', items: ['HTML / CSS', 'JavaScript', 'Node / APIs', 'Database'] },

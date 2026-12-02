@@ -1,8 +1,8 @@
-# Unpacked
+# Code Manual
 
 A visual course platform for full-stack development. Every concept is an animated diagram you step through — with the real code beside it.
 
-First course: **MERN Full Stack, Unpacked** — 10 parts, 54 lessons, all written.
+First course: **MERN Full Stack** — 10 parts, 54 lessons, all written.
 
 ## Run it
 

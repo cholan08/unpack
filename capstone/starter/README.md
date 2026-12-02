@@ -1,6 +1,6 @@
 # TaskFlow — Capstone Project Starter
 
-TaskFlow is the capstone project for **Unpacked: MERN Full Stack**.
+TaskFlow is the capstone project for **Code Manual: MERN Full Stack**.
 You will build a full-stack real-time collaborative task board from scratch across 10 milestones:
 
 1. **Skeleton**: Monorepo scripts and tooling

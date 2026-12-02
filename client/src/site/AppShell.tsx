@@ -12,6 +12,8 @@ import {
   ArrowRight,
   BookOpen,
   ChevronDown,
+  Compass,
+  FlaskConical,
   Hammer,
   House,
   LayoutDashboard,
@@ -27,6 +29,8 @@ import {
 } from 'lucide-react';
 import { COURSES } from '@/content/registry';
 import { PILLARS } from '@/content/pillars';
+import { LAYERS, STAGES, stageHref, stageNum } from '@/content/stages';
+import { getChapter } from '@/content/manual';
 import type { Tone } from '@/engine/types';
 import { useDueReviews, useProgress } from '@/lib/progress';
 import { useMediaQuery } from '@/lib/media';
@@ -39,6 +43,8 @@ import { Glide, Logo, Ring } from './ui';
 import { goHint, MOD_KEY } from './Hotkeys';
 import { MAKER } from './AboutPage';
 import { LevelCard } from './doors/Levels';
+import { chapterHref } from './manual/shared';
+import { stageOfPath } from './stageItems';
 
 // kept here too: pages import the topic icons from the shell
 export { PILLAR_ICON };
@@ -101,33 +107,16 @@ function Item({
   );
 }
 
-/* ---------------- production stack (menu only for now) ---------------- */
-
-/** The 13 layers a production-ready app stands on. Pages come later, so these are labels, not links. */
-const STACK_LAYERS = [
-  'Frontend Foundations',
-  'APIs & Backend Logic',
-  'Database & Storage',
-  'Auth & Permissions',
-  'Hosting & Deployment',
-  'Cloud & Compute',
-  'CI/CD & Version Control',
-  'Security & RLS',
-  'Rate Limiting',
-  'Caching & CDN',
-  'Load Balancing & Scaling',
-  'Error Tracking & Logs',
-  'Availability & Recovery',
-];
+/* ---------------- the 13 production layers (content/stages.ts), folded under the stages ---------------- */
 
 const STACK_OPEN_KEY = 'unpacked:side-stack-open';
 
 function StackMenu() {
   const [open, setOpen] = useState(() => {
     try {
-      return localStorage.getItem(STACK_OPEN_KEY) !== '0';
+      return localStorage.getItem(STACK_OPEN_KEY) === '1';
     } catch {
-      return true;
+      return false;
     }
   });
   const toggle = () => {
@@ -144,18 +133,23 @@ function StackMenu() {
     <>
       <h2 className="side-h">
         <button className="side-h-toggle" onClick={toggle} aria-expanded={open} aria-controls="side-stack">
-          Production stack
+          The 13 layers
           <ChevronDown size={12} strokeWidth={2.6} className="side-h-chev" data-open={open || undefined} />
         </button>
       </h2>
       {open && (
-        <ol id="side-stack" className="side-stack" aria-label="Production stack — pages coming soon">
-          {STACK_LAYERS.map((label, i) => (
-            <li key={label} className="side-item side-item--static" title={`${label} — coming soon`}>
-              <span className="side-ico side-num">{String(i + 1).padStart(2, '0')}</span>
-              <span className="side-label">{label}</span>
-            </li>
-          ))}
+        <ol id="side-stack" className="side-stack" aria-label="The 13 production layers">
+          {LAYERS.map((l) => {
+            const c = getChapter(l.chapter);
+            return (
+              <li key={l.n}>
+                <Link to={c ? chapterHref(c) : stageHref(l.stage)} className="side-item" data-tone={l.stage.tone} title={`${l.stage.name} · ${l.plain}`}>
+                  <span className="side-ico side-num">{String(l.n).padStart(2, '0')}</span>
+                  <span className="side-label">{l.name}</span>
+                </Link>
+              </li>
+            );
+          })}
         </ol>
       )}
     </>
@@ -174,7 +168,7 @@ function ContinueCard() {
         <span className="side-next-eyebrow">New here?</span>
         <span className="side-next-title">Start from zero</span>
         <span className="side-next-sub">
-          Follow the path <ArrowRight size={13} />
+          Begin with the fundamentals <ArrowRight size={13} />
         </span>
       </Link>
     );
@@ -209,6 +203,8 @@ function Sidebar({ open, onClose, drawer }: { open: boolean; onClose: () => void
   const due = useDueReviews().length;
   const { open: openSearch } = useSearch();
   const c = COURSES[0]?.id ?? 'mern';
+  /** The stage this page belongs to: lights its item in the sidebar. */
+  const stage = stageOfPath(pathname);
   const ref = useRef<HTMLElement>(null);
 
   // Drawer: move focus in when it opens; Escape closes it.
@@ -220,9 +216,9 @@ function Sidebar({ open, onClose, drawer }: { open: boolean; onClose: () => void
     return () => window.removeEventListener('keydown', onKey);
   }, [drawer, open, onClose]);
 
-  // The shelf holds the reference pages and the topic pages (topics are a filter now, not the way in).
+  // The shelf holds the reference pages; the topic pages belong to the Manual's contents home ("Lessons by topic").
   const topics = PILLARS.filter((p) => p.id !== 'start').map((p) => `/${p.id}`);
-  const onShelf = pathname === `/${c}` || under(pathname, '/library', '/techpack', '/skillpack', '/notebooks', '/errors', `/${c}/glossary`, ...topics);
+  const onShelf = pathname === `/${c}` || under(pathname, '/library', '/techpack', '/skillpack', '/notebooks', '/errors', `/${c}/glossary`);
 
   return (
     <motion.aside
@@ -254,17 +250,35 @@ function Sidebar({ open, onClose, drawer }: { open: boolean; onClose: () => void
       <ContinueCard />
 
       <nav className="side-nav" aria-label="Main">
-        <Item to="/" icon={House} label="Home" active={pathname === '/'} />
+        <Item to="/" icon={House} label="Manual" active={pathname === '/' || under(pathname, ...topics)} title="The six stages: where everything starts" />
 
-        <h2 className="side-h">The Manual</h2>
-        <Item to="/manual" icon={BookOpen} label="All chapters" active={under(pathname, '/manual', '/capstone', '/briefs')} title="Every problem a product meets, one chapter each" />
-        <Item to="/explore" icon={Telescope} label="Explore" tone="net" active={under(pathname, '/explore')} title="How does ___ work? A feed of curiosity questions" />
-        <Item to="/build" icon={Hammer} label="Build" tone="warn" active={under(pathname, '/build')} title="I want to build ___ — the chapters it needs" />
+        <h2 className="side-h">The stages</h2>
+        {STAGES.map((s) => (
+          <Item
+            key={s.id}
+            to={stageHref(s)}
+            icon={s.icon}
+            label={s.name}
+            tone={s.tone}
+            meta={stageNum(s)}
+            active={stage?.id === s.id}
+            title={`Stage ${stageNum(s)} · ${s.job}`}
+          />
+        ))}
 
         <StackMenu />
 
-        <h2 className="side-h">Your path</h2>
+        <h2 className="side-h">Tools</h2>
+        <Item to="/playground" icon={FlaskConical} label="Playground" tone="warn" active={under(pathname, '/playground')} title="Write HTML, CSS, JavaScript, React or Express and run it here" />
+        <Item to="/planner" icon={Compass} label="Planner" tone="net" active={under(pathname, '/planner')} title="Plan an app: stack, architecture, folders and workflows" />
+
+        <h2 className="side-h">More ways in</h2>
+        <Item to="/manual" icon={BookOpen} label="All chapters" active={pathname === '/manual' || (!stage && under(pathname, '/manual'))} title="Every problem a product meets, one chapter each" />
+        <Item to="/explore" icon={Telescope} label="Explore" tone="net" active={under(pathname, '/explore')} title="How does ___ work? A feed of curiosity questions" />
+        <Item to="/build" icon={Hammer} label="I want to build…" tone="warn" active={under(pathname, '/build')} title="Describe an idea — see the chapters it needs" />
         <Item to="/path" icon={Route} label="Path" tone="ok" active={under(pathname, '/path', '/start', `/${c}/roadmap`)} title="Teach me from zero — the guided route" />
+
+        <h2 className="side-h">You</h2>
         <Item to="/me" icon={LayoutDashboard} label="Dashboard" active={under(pathname, '/me')} />
         <Item to="/review" icon={Repeat} label="Review" badge={due} active={under(pathname, '/review')} />
         <Item to="/handnote" icon={StickyNote} label="My notes" active={under(pathname, '/handnote')} />
@@ -283,7 +297,7 @@ function Sidebar({ open, onClose, drawer }: { open: boolean; onClose: () => void
       <LevelCard />
 
       <p className="side-foot">
-        Your progress is saved in this browser only. <Link to="/about">Why Unpacked?</Link>
+        Your progress is saved in this browser only. <Link to="/about">Why Code Manual?</Link>
       </p>
     </motion.aside>
   );
@@ -334,7 +348,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
         <footer className="app-foot">
           <div className="wrap app-foot-in">
             <span>
-              Unpacked — full-stack development, one animated diagram at a time.{' '}
+              Code Manual — the manual of technology for building products.{' '}
               <span className="made-by">
                 Built by&nbsp;<Link to="/about">{MAKER.name}</Link>
               </span>

@@ -109,7 +109,7 @@ function Standing({ onNavigate }: { onNavigate: () => void }) {
         <Link to={t.href} className="mentor-next" onClick={onNavigate}>
           <span className="mentor-next-eyebrow">{t.kind === 'resume' ? 'Pick up where you left off' : t.kind === 'next' ? 'Up next' : 'New here?'}</span>
           <span className="mentor-next-title">
-            {t.kind === 'start' ? 'Take the 5-minute check' : t.lesson?.title}
+            {t.kind === 'start' ? 'Start with the fundamentals' : t.lesson?.title}
             {t.kind === 'resume' && t.total ? <span className="mono"> · step {t.step}/{t.total}</span> : null}
           </span>
           <ArrowRight size={14} />

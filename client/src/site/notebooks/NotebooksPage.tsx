@@ -84,7 +84,7 @@ export function NotebooksPage() {
   const [query, setQuery] = useState('');
 
   useEffect(() => {
-    document.title = 'Notebooks — Unpacked';
+    document.title = 'Notebooks — Code Manual';
   }, []);
 
   const groups = useMemo(

@@ -56,7 +56,7 @@ export function GatePage() {
   }, [courseId, partId]);
 
   useEffect(() => {
-    if (part) document.title = `Gate · ${part.title} — Unpacked`;
+    if (part) document.title = `Gate · ${part.title} — Code Manual`;
   }, [part]);
 
   useEffect(() => {

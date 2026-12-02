@@ -1,8 +1,8 @@
-# Unpacked — a visual course platform for full-stack development
+# Code Manual — a visual course platform for full-stack development
 
 > Every concept is an animated diagram you step through — from the browser, through the server, to the database and back.
 
-First course: **MERN Full Stack, Unpacked**. The platform is course-agnostic, so System Design, DSA, Git, DevOps, etc. can be added later as pure content.
+First course: **MERN Full Stack**. The platform is course-agnostic, so System Design, DSA, Git, DevOps, etc. can be added later as pure content.
 
 ---
 
@@ -161,7 +161,7 @@ src/
 - Glossary terms are per course; `[[term]]` in any text becomes a tooltip.
 - See `docs/AUTHORING.md` for the step and scene reference.
 
-## 7. Curriculum — MERN Full Stack, Unpacked
+## 7. Curriculum — MERN Full Stack
 
 ★ = written — all 54 lessons are complete.
 

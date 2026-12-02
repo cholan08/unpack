@@ -8,7 +8,7 @@ export function CommonErrorsPage() {
   const [query, setQuery] = useState('');
 
   useEffect(() => {
-    document.title = 'Common Errors Glossary — Unpacked';
+    document.title = 'Common Errors Glossary — Code Manual';
   }, []);
 
   const filtered = COMMON_ERRORS.filter(
@@ -47,7 +47,7 @@ export function CommonErrorsPage() {
                   {item.category}
                 </span>
                 <Link to={`/mern/${item.lessonId}?s=${item.step}`} className="error-lesson-link">
-                  <BookOpen size={13} /> Unpacked in lesson: step {item.step} <ArrowRight size={13} />
+                  <BookOpen size={13} /> Explained in lesson: step {item.step} <ArrowRight size={13} />
                 </Link>
               </div>
 

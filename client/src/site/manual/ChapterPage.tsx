@@ -7,6 +7,7 @@
  * yet still assembles what the site already has (lessons, errors, the gate, cheat sheets…) and
  * says plainly that the rest is being written.
  */
+import { stageHref, stageNum, stageOfChapter } from '@/content/stages';
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, Navigate, useParams } from 'react-router';
 import {
@@ -100,7 +101,7 @@ function ChapterView({ ch }: { ch: Chapter }) {
   const next = CHAPTERS[idx + 1];
 
   useEffect(() => {
-    document.title = `${ch.title} — The Manual · Unpacked`;
+    document.title = `${ch.title} — Code Manual`;
   }, [ch]);
   useMentorPage({ kind: 'manual chapter', title: `The Manual, chapter ${num}: ${ch.title} (${ch.short})`, stepTitle: ch.question, stepBody: ch.covers });
 
@@ -317,17 +318,24 @@ function ChapterView({ ch }: { ch: Chapter }) {
 
   const active = useActiveSection(sections.map((s) => s.id));
   const glossary = course?.glossary ?? {};
+  const stage = stageOfChapter(ch.id);
 
   return (
     <GlossaryProvider glossary={glossary}>
       <main className="mn mn-ch" data-tone={tone}>
         <div className="wrap">
           <nav className="mn-crumbs" aria-label="Breadcrumb">
-            <Link to="/manual">The Manual</Link>
+            <Link to="/">Manual</Link>
             <ChevronRight size={13} />
-            <Link to={`/manual#part-${part.id}`}>
-              Part {part.num} · {part.title}
-            </Link>
+            {stage ? (
+              <Link to={stageHref(stage)}>
+                Stage {stageNum(stage)} · {stage.name}
+              </Link>
+            ) : (
+              <Link to={`/manual#part-${part.id}`}>
+                Part {part.num} · {part.title}
+              </Link>
+            )}
           </nav>
 
           <header className="mn-ch-head">

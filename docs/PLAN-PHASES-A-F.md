@@ -1,4 +1,4 @@
-# Unpacked — Phases A–F: from "watch" to "can build alone"
+# Code Manual — Phases A–F: from "watch" to "can build alone"
 
 > Handoff brief for an AI/engineer implementing the next phases. Read this file, then `docs/PLAN.md` (architecture, visual language, quality bar) and `docs/AUTHORING.md` (step/scene DSL) before touching code.
 

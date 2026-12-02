@@ -12,6 +12,7 @@ import {
   Bug,
   Code2,
   Compass,
+  FlaskConical,
   GitBranch,
   Hammer,
   House,
@@ -35,6 +36,7 @@ import type { Course, Tone } from '@/engine/types';
 import { COURSES, lessonEntries, type LessonEntry } from '@/content/registry';
 import { PILLARS, getPillar } from '@/content/pillars';
 import { CHAPTERS, chapterNum, getPart, statusLabel } from '@/content/manual';
+import { STAGES, stageHref, stageNum } from '@/content/stages';
 import { COMMON_ERRORS } from '@/content/courses/mern/commonErrors';
 import { NOTEBOOKS, COVER_ID } from '@/content/notebooks/registry';
 import { TECH_SHEETS } from '../techpack/data';
@@ -121,16 +123,28 @@ export function pageItems(course: Course | undefined): Item[] {
     cta: `Go to ${title}`,
   });
   return [
-    page('home', 'Home', '/', House, 'start hub welcome main doors', 'The way in: the three doors — Explore, Build, Path — and the lesson to continue.', 'h'),
+    page('home', 'Manual', '/', House, 'home start hub welcome main stages map fundamentals plan build ship protect survive layers', 'The six stages, from the fundamentals to surviving real traffic, and the lesson to continue.', 'h'),
+    ...STAGES.map((st) =>
+      page(
+        `stage-${st.id}`,
+        `Stage ${stageNum(st)} · ${st.name}`,
+        stageHref(st),
+        st.icon,
+        `stage ${st.name} ${st.job} ${st.question} ${st.layers.map((l) => l.name).join(' ')}`.toLowerCase(),
+        `${st.job}: ${st.question}`,
+      ),
+    ),
     page('manual', 'The Manual', '/manual', BookOpen, 'manual book chapters contents table problems building blocks how things work craft products', 'Every problem a product meets, one chapter each: how it works, the ways to solve it, the modern way, and a build of your own.', 'b'),
     page('explore', 'Explore', '/explore', Telescope, 'explore curious curiosity questions how does it work feed wonder why surprise', 'How does ___ work? A feed of questions you can almost answer — guess, peek, then watch it happen.', 'x'),
-    page('build', 'Build', '/build', Hammer, 'build i want to build idea app product plan make create project features what do i need', 'I want to build ___: describe an idea and see the chapters it needs, in order, and where to start.', 'i'),
+    page('build', 'I want to build…', '/build', Hammer, 'build i want to build idea app product plan make create project features what do i need', 'I want to build ___: describe an idea and see the chapters it needs, in order, and where to start.', 'i'),
     page('path', 'Path', '/path', Route, 'path teach me from zero beginner guided route journey levels stages next steps', 'Teach me from zero: one guided route through every chapter, with only the next three steps lit.', 'p'),
     page('start', 'Start Here', '/start', Compass, 'placement check quiz beginner new prerequisites where to begin', 'A 5-minute check that tells you where to begin.', 's'),
     page('me', 'Dashboard', '/me', LayoutDashboard, 'me progress stats streak profile settings ai tutor key no-ai mode', 'Everything you have done so far: streak, gates, topics, and the AI tutor settings.', 'd'),
     page('roadmap', 'Roadmap', `/${c}/roadmap`, MapPinned, 'path map plan journey graph what to learn order', 'Every part and lesson on one map, with what builds on what.', 'r'),
     page('review', 'Review', '/review', Repeat, 'spaced repetition cards flashcards revise practice due remember', 'Short spaced-repetition cards from the lessons you finished.', 'v'),
     page('notes', 'My notes', '/handnote', StickyNote, 'handnote notepad notes write scribble', 'Your own handwritten notepad, saved in this browser.', 'n'),
+    page('playground', 'Playground', '/playground', FlaskConical, 'playground code editor compiler run try practise practice html css javascript js react jsx express server typescript sandbox exercise', 'Write HTML, CSS, JavaScript, React, Express or TypeScript and run it right here — with examples and exercises that check your work.'),
+    page('planner', 'Planner', '/planner', Compass, 'planner plan architecture diagram stack choose tech stack folders folder structure workflow flow design system app idea spec', 'Plan an app: choose the stack, draw the architecture, lay out the folders and walk through each workflow. Then export the plan.'),
     page('library', 'Library', '/library', Library, 'reference shelf resources everything', 'The reference shelf: course map, glossary, Techpack, Skill Pack, notebooks and errors.', 'l'),
     page('map', 'Course map', `/${c}`, MapIcon, 'syllabus table of contents all lessons parts curriculum', 'Every part and lesson of the course, with your progress.', 'm'),
     page('glossary', 'Glossary', `/${c}/glossary`, BookA, 'terms definitions dictionary words a-z', 'Every term used in the lessons, A to Z.'),
@@ -138,7 +152,7 @@ export function pageItems(course: Course | undefined): Item[] {
     page('skillpack', 'Skill Pack', '/skillpack', Layers, 'tools tech stack map frameworks libraries ecosystem', 'The full-stack tool map: what each tool is for and where it fits.'),
     page('notebooks', 'Notebooks', '/notebooks', NotebookPen, 'handwritten notes books shelf', 'Hand-drawn notebooks, one per subject.'),
     page('errors', 'Common errors', '/errors', AlertTriangle, 'troubleshooting debug bugs error messages fix stack trace', 'Real error messages, what they mean, and the lesson that explains each.', 'e'),
-    page('about', 'Why Unpacked', '/about', Heart, 'about why story mission maker author creator cholan built by who made', 'Why Unpacked exists, what it stands for, and who built it.', 'a'),
+    page('about', 'Why Code Manual', '/about', Heart, 'about why story mission unpacked maker author creator cholan built by who made', 'Why Code Manual exists, what it stands for, and who built it.', 'a'),
     page('capstone', 'Capstone: TaskFlow', '/capstone', Trophy, 'project build milestones final taskflow portfolio', 'Build and deploy a full MERN app, one milestone at a time.'),
     page('briefs', 'Problem briefs', '/briefs', Briefcase, 'brief briefs client fde forward deployed engineer real problem interview discovery scope ship demo independent', 'Four clients, less help each time: interview the client, scope, design, build, ship and defend it.'),
   ];

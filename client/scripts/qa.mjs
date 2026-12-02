@@ -7,7 +7,7 @@
  *         npm run qa            → all courses
  *         npm run qa -- mern event-loop,cors   → some lessons of one course
  *         npm run qa -- manual                 → only the Manual (contents + every chapter)
- *         npm run qa -- doors                  → only Home and the three doors (Explore, Build, Path)
+ *         npm run qa -- doors                  → only the Manual home (six stages), every stage page, the three doors (Explore, Build, Path) and the tools (Playground, Planner)
  * Env:    QA_BASE=http://localhost:5280
  *         QA_CHANNEL=msedge   (use an installed Edge/Chrome when Playwright's own browser isn't downloaded)
  */
@@ -287,6 +287,8 @@ if (!onlyLessons && !doorsOnly) {
         if (document.documentElement.scrollWidth > window.innerWidth + 1) out.push(`page scrolls sideways (${document.documentElement.scrollWidth}px)`);
         for (const el of document.querySelectorAll('.mn-ch-main > *, .mn-rows, .mn-hero'))
           if (el.getBoundingClientRect().right > window.innerWidth + 1) out.push(`${el.className.split(' ')[0]} runs off the screen`);
+        // a reference in content/stages.ts that points at nothing (drawn only in dev)
+        for (const el of document.querySelectorAll('[data-missing]')) out.push(el.textContent.trim());
         return out;
       });
       if (wide.length) {
@@ -311,7 +313,7 @@ if (!onlyLessons && !manualOnly) {
       const wide = await page.evaluate(() => {
         const out = [];
         if (document.documentElement.scrollWidth > window.innerWidth + 1) out.push(`page scrolls sideways (${document.documentElement.scrollWidth}px)`);
-        for (const el of document.querySelectorAll('.dr-head, .dr-toolbar, .dr-feed > *, .dr-ideas, .dr-build-grid > *, .dr-rows, .dr-next, .dr-stage, .dr-doors-grid > *, .dr-trail, .dr-ship, .lv-ladder, .lv-bins'))
+        for (const el of document.querySelectorAll('.dr-head, .dr-toolbar, .dr-feed > *, .dr-ideas, .dr-build-grid > *, .dr-rows, .dr-next, .dr-stage, .dr-doors-grid > *, .dr-trail, .dr-ship, .lv-ladder, .lv-bins, .st-stage, .sg-head, .sg-item, .sg-layer, .sg-pager, .pg-app, .pg-bar, .pl-steps, .pl-slot, .pl-board, .pl-tree, .pl-plan'))
           if (el.getBoundingClientRect().right > window.innerWidth + 1) out.push(`${el.className.split(' ')[0]} runs off the screen`);
         return out;
       });
@@ -342,6 +344,31 @@ if (!onlyLessons && !manualOnly) {
       await page.waitForTimeout(150);
     });
     await door('/path');
+    // every stage page (content/stages.ts), found from the Manual's map
+    await page.goto(`${base}/`, { waitUntil: 'networkidle' });
+    const stagePaths = [...new Set(await page.$$eval('a[href^="/stage/"]', (as) => as.map((a) => new URL(a.href).pathname)))];
+    if (stagePaths.length < 6) {
+      issues++;
+      console.log(`✗ / at ${width}px\n    the map links ${stagePaths.length} stage pages, expected 6`);
+    }
+    for (const path of stagePaths) await door(path);
+
+    // the two tools. The Playground runs code in a sandboxed frame: a React exercise is checked,
+    // an Express server answers a request. The Planner draws from the build chosen on /build above.
+    await door('/playground?ex=react-todo', async () => {
+      await page.frameLocator('.pg-frame iframe').locator('li').first().waitFor({ timeout: 8000 });
+      await page.locator('button:has-text("Check my work")').click();
+      await page.waitForSelector('.pg-verdict', { timeout: 8000 });
+    });
+    await door('/playground?ex=express-todos', async () => {
+      await page.waitForSelector('.pg-listen[data-on]', { timeout: 8000 });
+      await page.locator('.pg-quick-a').first().click();
+      await page.waitForSelector('.pg-x .pg-status', { timeout: 8000 });
+    });
+    for (const step of ['idea', 'stack', 'architecture', 'folders', 'workflows', 'plan'])
+      await door(`/planner?step=${step}`, async () => {
+        if (step === 'architecture' || step === 'workflows') await page.waitForSelector('.react-flow__node', { timeout: 8000 });
+      });
     await door('/', async () => {
       if (!(await page.locator('.dr-door-mine').count())) {
         issues++;

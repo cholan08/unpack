@@ -1,6 +1,7 @@
 /**
  * /library — the shelf: reference material for the whole stack, in one place. The topic pages
- * (Frontend, Backend…) live here too — topics are a filter now, not the way in (docs/VISION.md §3).
+ * (Frontend, Backend…) are listed on the Manual home (/, "Lessons by topic") — topics are a lens
+ * on the chapters, not the way in (docs/VISION.md §3).
  */
 import { useEffect } from 'react';
 import { Link } from 'react-router';
@@ -9,12 +10,8 @@ import type { Tone } from '@/engine/types';
 import { COURSES, lessonEntries } from '@/content/registry';
 import { NOTEBOOKS } from '@/content/notebooks/registry';
 import { COMMON_ERRORS } from '@/content/courses/mern/commonErrors';
-import { PILLARS } from '@/content/pillars';
-import { useProgress } from '@/lib/progress';
 import { SKILL_TRACKS } from './skillpack/data';
 import { TECH_SHEETS } from './techpack/data';
-import { PILLAR_ICON } from './pillarIcons';
-import { statsFor } from './learner';
 import { PageHead } from './ui';
 import './topic.css';
 
@@ -29,24 +26,13 @@ interface Shelf {
   course?: string;
 }
 
-function shelves(progress: ReturnType<typeof useProgress>): { title: string; items: Shelf[] }[] {
+function shelves(): { title: string; items: Shelf[] }[] {
   const learn: Shelf[] = [];
   for (const c of COURSES) {
     learn.push({ to: `/${c.id}`, icon: Map, title: 'Course map', sub: `${c.short}: every lesson, in course order.`, count: `${lessonEntries(c).length} lessons · ${c.parts.length} parts`, tone: 'client', course: c.id });
     learn.push({ to: `/${c.id}/roadmap`, icon: Route, title: 'Roadmap', sub: 'Every part and lesson on one map, with what builds on what.', count: `${c.parts.length} parts`, tone: 'ok' });
     learn.push({ to: `/${c.id}/glossary`, icon: BookA, title: 'Glossary', sub: 'Every term used in the lessons, A to Z.', count: `${Object.keys(c.glossary).length} terms`, tone: 'net' });
   }
-  const topics: Shelf[] = PILLARS.filter((p) => p.id !== 'start').map((p) => {
-    const st = statsFor(p.id, progress);
-    return {
-      to: `/${p.id}`,
-      icon: PILLAR_ICON[p.id],
-      title: p.label,
-      sub: p.blurb,
-      count: st.ready ? `${st.ready} lessons${st.done ? ` · ${st.done} done` : ''}` : 'coming soon',
-      tone: p.tone,
-    };
-  });
   const tools = SKILL_TRACKS.reduce((n, t) => n + t.groups.reduce((m, g) => m + g.tools.length, 0), 0);
   return [
     { title: 'Find your way', items: learn },
@@ -64,23 +50,21 @@ function shelves(progress: ReturnType<typeof useProgress>): { title: string; ite
         { to: '/notebooks', icon: NotebookPen, title: 'Notebooks', sub: 'Handwritten, exam-style study notes with diagrams.', count: `${NOTEBOOKS.length} ${NOTEBOOKS.length === 1 ? 'notebook' : 'notebooks'}`, tone: 'warn' },
       ],
     },
-    { title: 'Lessons by topic', items: topics },
   ];
 }
 
 export function LibraryPage() {
-  const progress = useProgress();
   useEffect(() => {
-    document.title = 'Library — Unpacked';
+    document.title = 'Library — Code Manual';
   }, []);
   return (
     <main className="wrap library">
       <PageHead
         eyebrow="The shelf"
         title="Library"
-        lede="Look things up, copy a snippet, revise before an exam or an interview, or browse the lessons by topic. Everything here works alongside the Manual."
+        lede="Look things up, copy a snippet, or revise before an exam or an interview. Everything here works alongside the Manual, where you can also browse the lessons by topic."
       />
-      {shelves(progress).map((s) => (
+      {shelves().map((s) => (
         <section key={s.title} className="lib-sec">
           <h2 className="lib-h">{s.title}</h2>
           <div className="lib-grid">

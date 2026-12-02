@@ -48,7 +48,7 @@ export function BuildPage() {
   }, []);
 
   useEffect(() => {
-    document.title = 'Build — Unpacked';
+    document.title = 'I want to build — Code Manual';
   }, []);
   const name = buildName(s, plan);
   useMentorPage({
@@ -74,7 +74,7 @@ export function BuildPage() {
       <div className="wrap">
         <header className="dr-head">
           <span className="eyebrow" data-tone="warn">
-            <Hammer size={14} /> Build
+            <Hammer size={14} /> Your idea
           </span>
           <div className="dr-ask">
             <h1 className="page-title">
@@ -186,6 +186,9 @@ function PlanView({ plan, name, ai, onAsk }: { plan: Plan; name: string; ai: boo
             Start with chapter {chapterNum(plan.start.chapter.id)}: {plan.start.chapter.title} <ArrowRight size={15} />
           </Link>
         )}
+        <Link to="/planner?step=stack" className="btn dr-plan-start">
+          Plan it in the Planner: stack, architecture, folders <ArrowRight size={15} />
+        </Link>
       </header>
 
       <ol className="dr-rows">

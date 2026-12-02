@@ -43,7 +43,7 @@ export function ReviewPage() {
   const [reviewedCount, setReviewedCount] = useState(0);
 
   useEffect(() => {
-    document.title = 'Spaced Review — Unpacked';
+    document.title = 'Spaced Review — Code Manual';
     // Seed default cards if empty
     DEFAULT_REVIEW_PROMPTS.forEach((p) => {
       addReviewCard({

@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
-import { AlertTriangle, ArrowRight, Check, Flame, KeyRound, Repeat, ShieldCheck, StickyNote, Trophy, X } from 'lucide-react';
+import { AlertTriangle, ArrowRight, Check, KeyRound, ShieldCheck, StickyNote, X } from 'lucide-react';
 import { COURSES } from '@/content/registry';
 import { MAIN_PILLARS, type Pillar } from '@/content/pillars';
-import { useProgress, useGates, useDash, useDueReviews, useSettings, saveTutorKey, setNoAiMode } from '@/lib/progress';
+import { useProgress, useGates, useSettings, saveTutorKey, setNoAiMode } from '@/lib/progress';
 import { PILLAR_ICON } from './AppShell';
 import { LevelLadder, ChapterBins } from './doors/Levels';
-import { continueTarget, courseDone, topicGroups, topicStats } from './learner';
-import { PageHead, Ring, fmtHours } from './ui';
+import { ProgressReport } from './dashboard/ProgressReport';
+import { topicGroups, topicStats } from './learner';
+import { PageHead, fmtHours } from './ui';
 import './dashboard.css';
 
 /** A topic as bins: one square per lesson, filled as far as you've got (done = full). */
@@ -74,24 +75,17 @@ function TopicBins({ p }: { p: Pillar }) {
 
 export function DashboardPage() {
   const course = COURSES[0];
-  const progress = useProgress();
   const gates = useGates();
-  const dash = useDash();
-  const due = useDueReviews();
   const settings = useSettings();
   const [keyInput, setKeyInput] = useState(settings.tutorKey ?? '');
   const [showKeyModal, setShowKeyModal] = useState(false);
 
   useEffect(() => {
-    document.title = 'Dashboard — Unpacked';
+    document.title = 'Dashboard — Code Manual';
   }, []);
 
   if (!course) return null;
 
-  const c = courseDone(course, progress);
-  const passedGates = course.parts.filter((p) => gates[`${course.id}/${p.id}`]?.passed).length;
-  const t = continueTarget(progress);
-  const active = dash.lastActiveDate ? dash.streakDays || 1 : 0;
 
   // Collect weak topics across all gate results
   const weakTopics: { id: string; partId: string; lessonId: string; step: number }[] = [];
@@ -128,92 +122,10 @@ export function DashboardPage() {
         }
       />
 
+      {/* the progress report: your level, the numbers that matter, and what to open next */}
+      <ProgressReport course={course} />
+
       <LevelLadder />
-
-      {/* at a glance */}
-      <div className="dash-stats">
-        <div className="card dash-stat" data-tone="ok">
-          <Ring pct={c.pct} size={44} stroke={4}>
-            <Check size={16} strokeWidth={2.6} />
-          </Ring>
-          <div className="stat">
-            <strong>
-              {c.done}
-              <small>/{c.ready}</small>
-            </strong>
-            <span>lessons done</span>
-          </div>
-        </div>
-        <div className="card dash-stat" data-tone="client">
-          <span className="dash-stat-icon">
-            <Trophy size={18} />
-          </span>
-          <div className="stat">
-            <strong>
-              {passedGates}
-              <small>/{course.parts.length}</small>
-            </strong>
-            <span>part gates passed</span>
-          </div>
-        </div>
-        <div className="card dash-stat" data-tone="server">
-          <span className="dash-stat-icon">
-            <Flame size={18} />
-          </span>
-          <div className="stat">
-            <strong>{active}</strong>
-            <span>day streak</span>
-          </div>
-        </div>
-        <Link to="/review" className="card dash-stat" data-tone="auth">
-          <span className="dash-stat-icon">
-            <Repeat size={18} />
-          </span>
-          <div className="stat">
-            <strong>{due.length}</strong>
-            <span>{due.length === 1 ? 'card to review' : 'cards to review'}</span>
-          </div>
-          <ArrowRight size={15} className="dash-stat-go" />
-        </Link>
-      </div>
-
-      {/* next step */}
-        <section className="dash-sec">
-          <div className="sec-head">
-            <h2>Next step</h2>
-          </div>
-          {t && t.kind !== 'start' ? (
-            <Link to={t.href} className="card dash-next" data-tone={t.part?.tone}>
-              <span className="eyebrow">
-                {t.kind === 'resume' ? 'Continue' : 'Up next'} · {t.part?.num} {t.part?.title}
-              </span>
-              <strong>{t.lesson!.title}</strong>
-              <span className="dash-next-sum">{t.lesson!.summary}</span>
-              {t.kind === 'resume' && t.total ? (
-                <span className="dash-next-bar">
-                  <span className="bar">
-                    <i style={{ width: `${((t.step ?? 0) / t.total) * 100}%` }} />
-                  </span>
-                  <span className="mono">
-                    {t.step}/{t.total}
-                  </span>
-                </span>
-              ) : null}
-              <span className="btn btn--primary">
-                {t.kind === 'resume' ? `Resume at step ${t.step}` : 'Start lesson'} <ArrowRight size={15} />
-              </span>
-            </Link>
-          ) : (
-            <Link to="/start" className="card dash-next">
-              <span className="eyebrow">New here</span>
-              <strong>Start with a 5-minute check</strong>
-              <span className="dash-next-sum">A few questions place you in the right part of the course — or start from Part 1.</span>
-              <span className="btn btn--primary">
-                Start here <ArrowRight size={15} />
-              </span>
-            </Link>
-          )}
-        </section>
 
       {/* progress counted by chapter — the Manual's way of counting */}
       <ChapterBins />
@@ -263,7 +175,7 @@ export function DashboardPage() {
       )}
 
       {/* gates */}
-      <section className="dash-sec">
+      <section className="dash-sec" id="gates">
         <div className="sec-head">
           <h2>Part gates</h2>
           <p>Questions and a small coding task at the end of each part: proof you can do it, not just that you watched it.</p>

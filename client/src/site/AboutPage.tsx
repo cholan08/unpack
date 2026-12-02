@@ -1,5 +1,5 @@
 /**
- * /about — why Unpacked exists, what it believes, and who built it.
+ * /about — why Code Manual exists, what it believes, and who built it.
  * The words here are the maker's own: edit WHY, BELIEFS and the maker note freely.
  */
 import { useEffect } from 'react';
@@ -15,7 +15,7 @@ import './about.css';
 /** The person who built it. Shown here, in the footer and on Home. */
 export const MAKER = {
   name: 'Cholan',
-  role: 'Developer & teacher · creator of Unpacked',
+  role: 'Developer & teacher · creator of Code Manual',
 };
 
 /** The problem, told as three short beats. */
@@ -33,7 +33,7 @@ const WHY: { tone: Tone; title: string; text: string }[] = [
   {
     tone: 'data',
     title: 'So I drew it — and then built the tool to draw it',
-    text: 'Unpacked is the course I wished I had: every concept is a diagram you step through, with the real code beside it, so you see the problem, watch the fix and understand why it works.',
+    text: 'Code Manual is the course I wished I had: every concept is a diagram you step through, with the real code beside it, so you see the problem, watch the fix and understand why it works.',
   },
 ];
 
@@ -52,19 +52,19 @@ export function AboutPage() {
   const stats = course ? courseStats(course) : undefined;
 
   useEffect(() => {
-    document.title = `About — why Unpacked exists · built by ${MAKER.name}`;
+    document.title = `About — why Code Manual exists · built by ${MAKER.name}`;
   }, []);
 
   return (
     <main className="wrap about">
       {/* ---- opening ---- */}
       <header className="about-hero">
-        <span className="eyebrow">About Unpacked</span>
+        <span className="eyebrow">About Code Manual</span>
         <h1 className="page-title">
           Built so you can <em>see</em> how the web works.
         </h1>
         <p className="page-lede">
-          Unpacked is a visual course in full-stack development, designed and built by <strong>{MAKER.name}</strong>. This is why it exists, what it
+          Code Manual is a visual course in full-stack development, designed and built by <strong>{MAKER.name}</strong>. This is why it exists, what it
           believes, and the person behind it.
         </p>
       </header>
@@ -90,7 +90,7 @@ export function AboutPage() {
       {/* ---- the reason for the product ---- */}
       <section className="about-sec">
         <div className="sec-head">
-          <h2>What Unpacked stands for</h2>
+          <h2>What Code Manual stands for</h2>
           <p>The rules every lesson is built on.</p>
         </div>
         <ul className="about-beliefs">
@@ -145,7 +145,7 @@ export function AboutPage() {
             <h2>{MAKER.name}</h2>
             <span className="about-maker-role">{MAKER.role}</span>
             <p>
-              Every lesson, diagram, animation and line of code in this course was written by me. I built Unpacked because I believe anyone can
+              Every lesson, diagram, animation and line of code in this course was written by me. I built Code Manual because I believe anyone can
               understand how the web really works — they just need to be shown, not told. If one diagram here makes something finally “click” for
               you, the whole project was worth it.
             </p>

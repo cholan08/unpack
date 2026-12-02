@@ -31,7 +31,7 @@ export function BriefsPage() {
   const progress = useProgress();
   const ships = useShips();
   useEffect(() => {
-    document.title = 'Problem briefs — Unpacked';
+    document.title = 'Problem briefs — Code Manual';
   }, []);
   useMentorPage({ kind: 'problem briefs', title: 'Part IV: problem briefs — guided, semi-guided, spec only, open' });
   const shipped = BRIEFS.filter((b) => ships[shipKey(b)]).length;
@@ -136,7 +136,7 @@ function BriefView({ brief }: { brief: Brief }) {
   const next = BRIEFS[idx + 1];
 
   useEffect(() => {
-    document.title = `${brief.title} — Problem briefs · Unpacked`;
+    document.title = `${brief.title} — Problem briefs · Code Manual`;
   }, [brief]);
   useMentorPage({
     kind: 'problem brief',

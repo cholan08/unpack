@@ -115,7 +115,7 @@ export function continueTarget(progress: Store): ContinueTarget | undefined {
     if (nxt?.meta)
       return { kind: 'next', course: lastCourse, lesson: nxt.meta, part: nxt.part, href: `/${lastCourse.id}/${nxt.stub.id}` };
   }
-  return { kind: 'start', course, href: '/path' };
+  return { kind: 'start', course, href: '/stage/fundamentals' };
 }
 
 /** Lessons done across a course. */
