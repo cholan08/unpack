@@ -31,7 +31,7 @@ export default defineNotebook({
     pg('backend', 'Backend Development', 'Servers, APIs and business logic', 'Languages: Node, Python, Java, Go', 'Databases: SQL vs NoSQL', 'Authentication overview'),
     pg('stacks', 'Tech Stacks & Architecture', 'MERN, MEAN, LAMP, JAMstack', 'Static vs dynamic sites', 'Monolith vs microservices', 'How to choose a stack'),
     pg('hosting', 'Domains, Hosting & Deployment', 'Domain names and DNS records', 'Shared, VPS, cloud and serverless hosting', 'Vercel, Netlify, Render', 'HTTPS and certificates'),
-    pg('tooling', 'Developer Tooling', 'Git and GitHub', 'npm and package managers', 'Build tools: Vite and bundlers', 'Linting and formatting'),
+    pg('tooling', 'Developer Tooling', 'The code editor: VS Code', 'Formatting and linting', 'Browser DevTools', 'Package managers and build tools'),
     pg('performance', 'Web Performance & SEO', 'Core Web Vitals: LCP, INP, CLS', 'Images, caching and CDNs', 'Lazy loading', 'SEO basics: meta tags, sitemaps'),
     pg('roadmap', 'Learning Roadmap & Career', 'Beginner → job-ready path', 'Portfolio projects', 'Reading docs and debugging', 'Preparing for interviews'),
     revision('Frontend vs backend', 'Static vs dynamic', 'HTTP vs HTTPS'),

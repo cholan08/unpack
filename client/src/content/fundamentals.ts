@@ -88,7 +88,7 @@ export const SUBJECTS: Subject[] = [
     icon: SquareTerminal,
     tone: 'neutral',
     sections: [{ part: 'tools', title: 'Your setup' }],
-    notebooks: ['linux'],
+    notebooks: ['linux', 'vibe-coding'],
     docs: [mdn('Setting up your environment (MDN)', 'Learn_web_development/Getting_started/Environment_setup'), { title: 'VS Code documentation', href: 'https://code.visualstudio.com/docs' }],
     usedIn: ['build-with-ai', 'debug', 'read-code'],
   },
@@ -241,7 +241,7 @@ export const TOPICS: Record<string, TopicExtras> = {
   'computer-basics': { notes: ['os/introduction'] },
   terminal: { notes: ['linux/commands', 'linux/filesystem'], docs: [mdn('Command line crash course (MDN)', 'Learn_web_development/Getting_started/Environment_setup/Command_line')] },
   'code-editor': { notes: ['web-development/tooling'], docs: [{ title: 'VS Code documentation', href: 'https://code.visualstudio.com/docs' }] },
-  'ai-pair': { docs: [{ title: 'Build with AI (chapter)', href: '/manual/build-with-ai' }] },
+  'ai-pair': { notes: ['vibe-coding/prompting', 'vibe-coding/review'], docs: [{ title: 'Build with AI (chapter)', href: '/manual/build-with-ai' }] },
 
   /* Networking & the Web */
   'packets-ip': { notes: ['networks/ip', 'networks/routing'], docs: [mdn('How does the Internet work? (MDN)', 'Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work')] },
