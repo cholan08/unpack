@@ -22,16 +22,13 @@ export default defineNotebook({
     why: { title: 'Why Node.js ?', items: ['One language, full stack', 'Great for I/O-heavy apps', 'The npm ecosystem', 'Fast to build APIs'] },
     footer: 'Don’t block the event loop!',
   },
+  // One page per Fundamentals topic, in the same order as the lessons (content/fundamentals.ts links each
+  // topic to its page). The outlines are the lessons' goals; the notes themselves come from the owner.
   pages: [
-    pg('introduction', 'Introduction to Node.js', 'What Node is (V8 + libuv)', 'Browser JS vs Node', 'Running scripts and the REPL', 'When to use Node'),
-    pg('architecture', 'Architecture & the Event Loop', 'Single thread, non-blocking I/O', 'Event loop phases', 'The libuv thread pool', 'process.nextTick vs setImmediate'),
-    pg('modules-npm', 'Modules & npm', 'CommonJS vs ES modules', 'package.json and scripts', 'Dependencies and semver', 'npx'),
-    pg('core-modules', 'Core Modules', 'fs: sync vs async', 'path and os', 'events and EventEmitter', 'util'),
-    pg('http-server', 'Building an HTTP Server', 'http.createServer', 'Request and response objects', 'Routing by hand', 'Serving JSON and files'),
-    pg('streams-buffers', 'Streams & Buffers', 'Buffers and binary data', 'Readable, writable, duplex, transform', 'Piping', 'Backpressure'),
-    pg('async-errors', 'Async Patterns & Errors', 'Callbacks → promises → async/await', 'Error-first callbacks', 'Unhandled rejections', 'Graceful shutdown'),
-    pg('process-env', 'Process, Env & CLI Tools', 'The process object', 'Environment variables and .env', 'Child processes', 'Building a CLI tool'),
-    pg('scaling', 'Scaling Node', 'The cluster module', 'Worker threads', 'PM2', 'Profiling and memory leaks'),
-    revision('CommonJS vs ES modules', 'nextTick vs setImmediate', 'Cluster vs worker threads'),
+    pg('run-node', 'Run JavaScript with Node', 'What Node is — and isn’t', 'Run a file; the REPL', 'process.argv and process.env', 'Read and write files (fs, path)', 'import, require and node: modules'),
+    pg('npm-packages', 'npm & Packages', 'package.json', 'Install, use and remove a package', 'dependencies vs devDependencies', 'scripts and npx', 'Version ranges (^, ~) and the lockfile', 'Checking a package before you trust it'),
+    pg('http-server', 'A Server Without Express', 'createServer and listen', 'req: method, url, headers', 'res: status, headers, body', 'Routing by hand', 'Reading a JSON body (streams)', 'What Express adds'),
+    pg('runtime', 'The Node Runtime', 'What Node is made of (V8, libuv)', 'One thread, thousands of connections', 'The thread pool', 'Streams instead of loading everything', 'Shutting down gracefully'),
+    revision('CommonJS vs ES modules', 'dependencies vs devDependencies', '^ vs ~', 'readFile vs a stream'),
   ],
 });

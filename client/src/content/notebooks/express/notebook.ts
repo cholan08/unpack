@@ -22,15 +22,15 @@ export default defineNotebook({
     why: { title: 'Why Express ?', items: ['Minimal and flexible', 'Huge middleware ecosystem', 'The E in MERN', 'Easy to learn'] },
     footer: 'Everything is middleware!',
   },
+  // One page per Fundamentals topic, in the same order as the lessons (content/fundamentals.ts links each
+  // topic to its page). The outlines are the lessons' goals; the notes themselves come from the owner.
   pages: [
-    pg('introduction', 'Introduction to Express', 'What Express adds to Node', 'A hello-world server', 'Project structure', 'nodemon for development'),
-    pg('routing', 'Routing', 'app.get / post / put / delete', 'Route params and query strings', 'express.Router', 'Route order matters'),
-    pg('middleware', 'Middleware', 'The (req, res, next) chain', 'Built-in: json, urlencoded, static', 'Third-party: cors, helmet, morgan', 'Writing custom middleware'),
-    pg('request-response', 'Request & Response', 'req.params, query, body, headers', 'res.status, json, send, redirect', 'Cookies', 'File uploads with multer'),
-    pg('errors', 'Error Handling', 'Error-handling middleware', 'Catching async errors', 'A 404 handler', 'Consistent error responses'),
-    pg('mongodb', 'Express + MongoDB', 'Connecting with Mongoose', 'Models and schemas', 'CRUD routes', 'populate()'),
-    pg('structure', 'Project Structure (MVC)', 'Routes, controllers, services, models', 'Config and environment', 'A validation layer', 'Folder layout'),
-    pg('security-deploy', 'Security & Deployment', 'helmet, rate limiting, CORS', 'Input validation (zod / joi)', 'Logging', 'Deploying an Express app'),
-    revision('app.use vs app.get', 'req.params vs req.query', 'PUT vs PATCH'),
+    pg('first-server', 'Your First Express Server', 'express(), routes and listen', 'req and res helpers', 'Route parameters and req.query', 'express.json() and req.body', 'Status codes; express.Router()'),
+    pg('middleware', 'The Middleware Pipeline', 'What middleware is; next()', 'Why the order of app.use() matters', 'Middleware that ends the request', 'How errors reach the error handler'),
+    pg('rest-api', 'Designing a REST API', 'Resources as nouns, methods as verbs', 'Choosing the right status code', 'Filtering, sorting and paging', 'Which requests are safe to retry'),
+    pg('errors', 'Error Handling', 'Stack traces must not reach users', 'Operational errors vs bugs', 'Errors that carry their own status', 'One error handler', 'When the process should crash'),
+    pg('validation', 'Validation', 'Browser checks protect nothing', 'Validate at the edge with a schema', 'Errors a form can display', 'Mass assignment', 'NoSQL injection'),
+    pg('config', 'Config & Secrets', 'Config lives outside the code', 'How committed secrets leak', 'Environment variables and .env', 'Validate config at startup', 'Front-end “secrets” are public'),
+    revision('app.use vs app.get', 'req.params vs req.query', '400 vs 422 vs 500', 'Operational error vs bug'),
   ],
 });

@@ -316,18 +316,18 @@ export const TOPICS: Record<string, TopicExtras> = {
   memo: { notes: ['react/performance'], docs: [react('memo', 'reference/react/memo'), react('useMemo', 'reference/react/useMemo')] },
 
   /* Node.js */
-  'node-intro': { notes: ['nodejs/introduction', 'nodejs/process-env'], docs: [{ title: 'Introduction to Node.js', href: 'https://nodejs.org/learn/getting-started/introduction-to-nodejs' }] },
-  'npm-packages': { notes: ['nodejs/modules-npm'], docs: [{ title: 'About npm', href: 'https://docs.npmjs.com/about-npm/' }, { title: 'package.json reference (npm)', href: 'https://docs.npmjs.com/cli/configuring-npm/package-json/' }] },
+  'node-intro': { notes: ['nodejs/run-node'], docs: [{ title: 'Introduction to Node.js', href: 'https://nodejs.org/learn/getting-started/introduction-to-nodejs' }] },
+  'npm-packages': { notes: ['nodejs/npm-packages'], docs: [{ title: 'About npm', href: 'https://docs.npmjs.com/about-npm/' }, { title: 'package.json reference (npm)', href: 'https://docs.npmjs.com/cli/configuring-npm/package-json/' }] },
   'node-http': { notes: ['nodejs/http-server'], docs: [{ title: 'http module (Node.js API)', href: 'https://nodejs.org/api/http.html' }] },
-  'node-runtime': { notes: ['nodejs/architecture'], docs: [{ title: 'The event loop, timers and nextTick (Node.js)', href: 'https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick' }] },
+  'node-runtime': { notes: ['nodejs/runtime'], docs: [{ title: 'The event loop, timers and nextTick (Node.js)', href: 'https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick' }] },
 
   /* Express */
-  'express-intro': { notes: ['express/introduction', 'express/routing'], docs: [express('Hello world (Express)', 'starter/hello-world'), express('Routing (Express)', 'guide/routing')] },
+  'express-intro': { notes: ['express/first-server'], docs: [express('Hello world (Express)', 'starter/hello-world'), express('Routing (Express)', 'guide/routing')] },
   middleware: { notes: ['express/middleware'], docs: [express('Using middleware (Express)', 'guide/using-middleware'), express('Writing middleware (Express)', 'guide/writing-middleware')] },
-  'rest-api': { notes: ['express/request-response'], docs: [mdn('HTTP request methods (MDN)', 'Web/HTTP/Reference/Methods'), mdn('HTTP status codes (MDN)', 'Web/HTTP/Reference/Status')] },
+  'rest-api': { notes: ['express/rest-api'], docs: [mdn('HTTP request methods (MDN)', 'Web/HTTP/Reference/Methods'), mdn('HTTP status codes (MDN)', 'Web/HTTP/Reference/Status')] },
   errors: { notes: ['express/errors'], docs: [express('Error handling (Express)', 'guide/error-handling')] },
-  validation: { notes: ['express/security-deploy'], docs: [{ title: 'Zod documentation', href: 'https://zod.dev/' }, { title: 'Input validation cheat sheet (OWASP)', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html' }] },
-  config: { notes: ['nodejs/process-env'], docs: [{ title: 'Reading environment variables (Node.js)', href: 'https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs' }] },
+  validation: { notes: ['express/validation'], docs: [{ title: 'Zod documentation', href: 'https://zod.dev/' }, { title: 'Input validation cheat sheet (OWASP)', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html' }] },
+  config: { notes: ['express/config'], docs: [{ title: 'Reading environment variables (Node.js)', href: 'https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs' }] },
 
   /* Databases */
   databases: { notes: ['dbms/introduction', 'dbms/data-models'], docs: [pg('Concepts (PostgreSQL)', 'tutorial-concepts'), { title: 'NoSQL explained (MongoDB)', href: 'https://www.mongodb.com/resources/basics/databases/nosql-explained' }] },
