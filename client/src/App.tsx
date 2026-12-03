@@ -38,6 +38,7 @@ const ManualPage = lazy(() => import('@/site/manual/ManualPage').then((m) => ({ 
 const ChapterPage = lazy(() => import('@/site/manual/ChapterPage').then((m) => ({ default: m.ChapterPage })));
 // A stage of the Manual (content/stages.ts): everything in it, group by group.
 const StagePage = lazy(() => import('@/site/StagePage').then((m) => ({ default: m.StagePage })));
+const SubjectPage = lazy(() => import('@/site/fundamentals/SubjectPage').then((m) => ({ default: m.SubjectPage })));
 // The two tools: the Playground (run code) and the Planner (stack, architecture, folders, workflows).
 const PlaygroundPage = lazy(() => import('@/site/playground/PlaygroundPage').then((m) => ({ default: m.PlaygroundPage })));
 const PlannerPage = lazy(() => import('@/site/planner/PlannerPage').then((m) => ({ default: m.PlannerPage })));
@@ -63,6 +64,7 @@ export function App() {
             <Route path="/manual" element={<Suspense fallback={null}><ManualPage /></Suspense>} />
             <Route path="/manual/:chapterId" element={<Suspense fallback={null}><ChapterPage /></Suspense>} />
             <Route path="/stage/:stageId" element={<Suspense fallback={null}><StagePage /></Suspense>} />
+            <Route path="/fundamentals/:subjectId" element={<Suspense fallback={null}><SubjectPage /></Suspense>} />
             <Route path="/playground" element={<Suspense fallback={null}><PlaygroundPage /></Suspense>} />
             <Route path="/planner" element={<Suspense fallback={null}><PlannerPage /></Suspense>} />
             <Route path="/explore" element={<Suspense fallback={null}><ExplorePage /></Suspense>} />

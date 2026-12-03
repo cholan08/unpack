@@ -1,9 +1,9 @@
 /**
  * THE SPINE OF THE APP — the six stages, in the order a builder meets them.
  *
- *   0 Fundamentals  the basics everything stands on   a numbered track: tools → networking → the web → HTML → CSS →
- *                                                      first ship → Git → JavaScript → TypeScript → React → Node →
- *                                                      Express → databases (SQL, then NoSQL) → Python
+ *   0 Fundamentals  every subject a developer needs    subjects → topics (content/fundamentals.ts): developer tools,
+ *                                                      networking & the web, HTML, CSS, Git, JavaScript, React,
+ *                                                      Node.js, Express, databases (SQL & NoSQL), Python
  *   1 Plan          solve the problem                  (thinking — no layer yet)
  *   2 Build         architecture, code & features      layers 01–04
  *   3 Ship          host & deploy                      layers 05–07
@@ -29,9 +29,8 @@
  *
  * 3. That's all. The stage page, the counts on the map and the search pick it up.
  *
- * A stage can also have a `track`: numbered steps in the one order to learn them (Fundamentals has one).
- * Each step is a problem, the tool that answers it here, what you can do once it's done, and its items —
- * the same references as a group's. The stage page draws the track first, then the groups.
+ * Fundamentals also has `subjects` (content/fundamentals.ts — its own template): the stage page draws them as
+ * cards before the groups, and each subject has its own page, /fundamentals/<subject>.
  *
  * Rules: keep items in the order a learner should meet them. A group with no items is not shown
  * (no empty rooms). In dev, a reference that points at nothing is drawn as a red "missing" slip and
@@ -39,6 +38,7 @@
  */
 import { Activity, GraduationCap, Hammer, Lightbulb, Rocket, ShieldCheck, type LucideIcon } from 'lucide-react';
 import type { Tone } from '@/engine/types';
+import { SUBJECTS, type Subject } from './fundamentals';
 
 export type StageId = 'fundamentals' | 'plan' | 'build' | 'ship' | 'protect' | 'survive';
 
@@ -56,21 +56,6 @@ export interface Group {
   /** One line under the title: why this group is here. */
   note?: string;
   /** A project to build: also shown as a flag on the stage map. */
-  project?: boolean;
-  items: Ref[];
-}
-
-/** One step of a stage's track: a problem, the tool that answers it, and everything for it. */
-export interface Step {
-  /** Stable id: the page anchor (`#step-html`). */
-  id: string;
-  /** The problem, in the learner's words: "Give a page structure". */
-  problem: string;
-  /** The tool that answers it here: "HTML". */
-  tool: string;
-  /** What you can do once the step is finished — who you're becoming. */
-  canDo: string;
-  /** A project to ship rather than lessons to read: drawn as a flag, and listed on the map. */
   project?: boolean;
   items: Ref[];
 }
@@ -98,8 +83,8 @@ export interface Stage {
   icon: LucideIcon;
   /** The production layers this stage stands on (none for Fundamentals and Plan). */
   layers: Layer[];
-  /** Numbered steps in the one order to learn them (Fundamentals). Drawn before the groups. */
-  track?: Step[];
+  /** The subjects taught in this stage (Fundamentals): content/fundamentals.ts. Drawn before the groups. */
+  subjects?: Subject[];
   /** Everything else in the stage, in the order to meet it. */
   groups: Group[];
 }
@@ -111,138 +96,20 @@ export const STAGES: Stage[] = [
     name: 'Fundamentals',
     job: 'Where everything starts',
     question: 'What do I need to know before I build anything?',
-    text: 'Fourteen steps from a computer you’ve never coded on to a server that stores data: your tools, how the internet and the web work, HTML and CSS (then put your first page online), Git, JavaScript, TypeScript, React, Node, Express, SQL and NoSQL databases, and Python as a second language.',
+    text: 'Every subject a developer needs, one at a time: developer tools, networking and the web, HTML, CSS, Git, JavaScript, React, Node.js, Express, databases and Python. Each topic is a live diagram first, then handwritten notes and the official docs. The stages after this put it all to work on a real product.',
     tone: 'neutral',
     icon: GraduationCap,
     layers: [],
-    track: [
+    subjects: SUBJECTS,
+    groups: [
       {
-        id: 'tools',
-        problem: 'Set up your computer',
-        tool: 'Terminal, editor & AI',
-        canDo: 'You can find your files, run commands in a terminal, write code in an editor, and ask an AI assistant for help — then check what it tells you.',
-        items: ['part:tools', 'notebook:linux'],
-      },
-      {
-        id: 'internet',
-        problem: 'How the internet moves data',
-        tool: 'Networking',
-        canDo: 'You can explain how a message finds one computer among billions: packets, IP addresses, ports, DNS and TCP.',
-        items: ['chapter:how-the-internet-works', 'part:network', 'notebook:networks'],
-      },
-      {
-        id: 'web',
-        problem: 'How a web page reaches you',
-        tool: 'The web: HTTP & browsers',
-        canDo: 'You can trace a page load from the address bar to pixels, and read an HTTP request and its response.',
-        items: ['chapter:how-the-web-works', 'part:web', 'notebook:web-development'],
-      },
-      {
-        id: 'html',
-        problem: 'Give a page structure',
-        tool: 'HTML',
-        canDo: 'You can write a page with headings, links, images and a form, using tags that say what each part is — so browsers, search engines and screen readers understand it.',
-        items: [
-          'part:html',
-          { href: '/playground?ex=html-first-page', title: 'Playground: your first web page', text: 'Write HTML and see it drawn as you type.' },
-          'notebook:html',
-        ],
-      },
-      {
-        id: 'css',
-        problem: 'Make it look right',
-        tool: 'CSS',
-        canDo: 'You can style a page, lay it out with flexbox and grid, and make the same page work on a phone and a laptop.',
-        items: [
-          'part:css',
-          { href: '/playground?ex=css-flexbox', title: 'Playground: lay things out with flexbox', text: 'Move boxes around with a few lines of CSS.' },
-          'notebook:css',
-        ],
-      },
-      {
-        id: 'first-ship',
-        problem: 'Put it online',
-        tool: 'Your first ship',
-        canDo: 'You have a page you made on the internet, with a real link you can send to anyone.',
+        title: 'Your first project',
+        note: 'After HTML and CSS: put a page you made on the internet, with a real link.',
         project: true,
         items: ['chapter:first-ship'],
       },
       {
-        id: 'git',
-        problem: 'Save every version',
-        tool: 'Git & GitHub',
-        canDo: 'You can save snapshots of your work, undo mistakes, try ideas on a branch, and push a project to GitHub.',
-        items: ['part:git-github', 'notebook:git'],
-      },
-      {
-        id: 'js',
-        problem: 'Make it do things',
-        tool: 'JavaScript',
-        canDo: 'You can write programs: store data, make decisions, loop, write functions, change the page when someone clicks, and fetch data from a server.',
-        items: [
-          'part:js-basics',
-          'part:js-browser',
-          'part:js',
-          'chapter:how-code-runs',
-          { href: '/playground?ex=js-values', title: 'Playground: JavaScript', text: 'Values and references, functions, arrays, the event loop.' },
-          'notebook:javascript',
-        ],
-      },
-      {
-        id: 'ts',
-        problem: 'Catch mistakes before they run',
-        tool: 'TypeScript',
-        canDo: 'You can describe your data with types and let the editor catch a whole class of mistakes before your code ever runs.',
-        items: ['part:typescript', { href: '/playground?ex=ts-types', title: 'Playground: types for your data', text: 'Add types and watch the mistakes show up.' }, 'notebook:typescript'],
-      },
-      {
-        id: 'react',
-        problem: 'Build screens from pieces',
-        tool: 'React',
-        canDo: 'You can build an interface from components, keep state, respond to what people do, and show data from a server.',
-        items: [
-          'part:react',
-          { href: '/playground?ex=react-counter', title: 'Playground: React', text: 'State, props, and a to-do list to finish.' },
-          'notebook:react',
-          'notebook:nextjs',
-        ],
-      },
-      {
-        id: 'node',
-        problem: 'Run code outside the browser',
-        tool: 'Node.js & npm',
-        canDo: 'You can run JavaScript on your own computer, install packages with npm, write scripts that read and write files, and start a tiny web server.',
-        items: ['part:node', 'notebook:nodejs'],
-      },
-      {
-        id: 'express',
-        problem: 'Answer requests',
-        tool: 'Express',
-        canDo: 'You can build an API: routes, middleware, JSON in and out, errors, validation and secrets kept out of your code.',
-        items: [
-          'part:server',
-          { href: '/playground?ex=express-hello', title: 'Playground: Express', text: 'A server you can send requests to: routes, JSON, middleware.' },
-          'notebook:express',
-        ],
-      },
-      {
-        id: 'data',
-        problem: 'Store data',
-        tool: 'SQL & NoSQL databases',
-        canDo: 'You can design tables and documents, read and write them with SQL and with MongoDB, and choose the right kind of database for a product.',
-        items: ['chapter:how-data-is-stored', 'part:sql', 'part:mongo', 'notebook:dbms', 'notebook:mongodb'],
-      },
-      {
-        id: 'python',
-        problem: 'Learn a second language',
-        tool: 'Python',
-        canDo: 'You can read and write Python and see the same ideas — values, loops, functions, packages, an API — in a second language. It’s also the door to AI and data work.',
-        items: ['part:python'],
-      },
-    ],
-    groups: [
-      {
-        title: 'Practise any step',
+        title: 'Practise any subject',
         note: 'Write the code and run it right here — examples to change, exercises that check your work.',
         items: [{ href: '/playground', title: 'Playground', text: 'HTML & CSS, JavaScript, React, Express and TypeScript, running in your browser.' }],
       },
@@ -464,10 +331,18 @@ export function splitRef(ref: Ref): [kind: string, id: string] | undefined {
   return [ref.slice(0, i), ref.slice(i + 1)];
 }
 
-/** Every item a stage holds, in order: its track's steps, then its groups. */
-export const stageRefs = (s: Stage): Ref[] => [...(s.track ?? []).flatMap((st) => st.items), ...s.groups.flatMap((g) => g.items)];
+/** What a subject holds, as stage references: its parts (every topic), notebooks, chapters and practice. */
+export const subjectRefs = (sub: Subject): Ref[] => [
+  ...sub.sections.map((x): Ref => `part:${x.part}`),
+  ...(sub.notebooks ?? []).map((b): Ref => `notebook:${b}`),
+  ...(sub.chapters ?? []).map((c): Ref => `chapter:${c}`),
+  ...(sub.practice ?? []).map((d): Ref => ({ href: d.href, title: d.title })),
+];
 
-/** Every chapter id a stage mentions: its layers' chapters, then the chapters in its track and groups. */
+/** Every item a stage holds, in order: its subjects' contents, then its groups. */
+export const stageRefs = (s: Stage): Ref[] => [...(s.subjects ?? []).flatMap(subjectRefs), ...s.groups.flatMap((g) => g.items)];
+
+/** Every chapter id a stage mentions: its layers' chapters, then the chapters in its subjects and groups. */
 export function stageChapterIds(s: Stage): string[] {
   const ids = [...s.layers.map((l) => l.chapter), ...stageRefs(s).map(splitRef).flatMap((r) => (r?.[0] === 'chapter' ? [r[1]] : []))];
   return [...new Set(ids)];

@@ -13,6 +13,7 @@ Code Manual (formerly *Unpacked*) is **the manual of technology for building pro
 - **The modern way, honestly.** Every chapter says how it's built today with AI, what AI gets wrong there, and how to verify it. Claims about libraries and services must be true today.
 - **AI drafts, the owner reviews.** A written chapter shows "draft" until the owner sets `reviewed: 'YYYY-MM-DD'` in it. Never set it yourself.
 - **The six stages are the spine.** `client/src/content/stages.ts` decides what appears where (Manual map, stage pages, sidebar, breadcrumbs). New chapters, lessons and notebooks must be added to a stage there — in dev the console lists anything no stage mentions.
+- **Fundamentals is organised by subject, not by problem** (VISION §7 #13): subjects → topics, each topic = Learn (live-diagram lesson) → Notes (handwritten notebook page) → Docs (official). Template: `client/src/content/fundamentals.ts`. Stages 1–5 stay problem-first.
 - **The two tools are templates too.** Playground examples and exercises: `client/src/content/playground.ts`. Planner stack advice, architecture, folders and workflows: `client/src/content/planner/`. Claims about services there must be true today, like a chapter's.
 - **The model chapter is `client/src/content/manual/written/identity.ts`.** New chapters copy its order, voice and depth.
 - **Not now:** accounts/sync/community, other languages, paid features, non-software branches (decided — see VISION §7).

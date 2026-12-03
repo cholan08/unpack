@@ -531,57 +531,8 @@ export default defineCourse({
       ],
     },
     {
-      id: 'typescript',
-      num: '10',
-      title: 'TypeScript',
-      blurb: 'JavaScript with a checker: types for your data and functions, so mistakes show up in the editor instead of in front of users.',
-      why: 'Our whole stack is written in TypeScript, and so is most code AI writes for the web. Types turn “undefined is not a function” at runtime into a red underline while you type — and they document what every function expects.',
-      outcomes: [
-        'Describe data with types, interfaces and unions',
-        'Type functions, and narrow a value before using it',
-        'Read compiler errors and question every any or as in generated code',
-      ],
-      tone: 'client',
-      icon: 'shield',
-      pillar: 'frontend',
-      lessons: [
-        {
-          id: 'ts-intro',
-          title: 'Why TypeScript',
-          needs: ['objects'],
-          minutes: 10,
-          level: 'beginner',
-          summary: 'JavaScript with a checker: how types catch mistakes before the code runs, how inference saves you typing, and what happens to the types when it runs.',
-        },
-        {
-          id: 'ts-types',
-          title: 'Types for Your Data',
-          needs: ['ts-intro'],
-          minutes: 11,
-          level: 'beginner',
-          summary: 'Describe your data: primitives, arrays, objects, optional fields, type aliases and interfaces, and unions for values that can be one of several things.',
-        },
-        {
-          id: 'ts-functions',
-          title: 'Typed Functions & Narrowing',
-          needs: ['ts-types'],
-          minutes: 12,
-          level: 'beginner',
-          summary: 'Typed parameters and return values, narrowing a union with checks, and generics — one function that works for many types.',
-        },
-        {
-          id: 'ts-project',
-          title: 'TypeScript in a Real Project',
-          needs: ['ts-functions', 'modules'],
-          minutes: 11,
-          level: 'beginner',
-          summary: 'tsconfig and strict mode, types for packages, typing React props and API data, and the escape hatches (any, as) that AI loves and you should question.',
-        },
-      ],
-    },
-    {
       id: 'react',
-      num: '11',
+      num: '10',
       title: 'React',
       blurb: 'Turning data into UI: components, state, effects, and what really happens on a re-render.',
       why: 'React is not magic. If you do not understand why it re-renders or when effects run, you will write components that fight the framework — infinite loops, stale data, broken lists.',
@@ -663,7 +614,7 @@ export default defineCourse({
     },
     {
       id: 'node',
-      num: '12',
+      num: '11',
       title: 'Node.js & npm',
       blurb: 'JavaScript outside the browser: run files and scripts, install packages, and serve a page with nothing but Node.',
       why: 'Node is what runs your server, your build tools and half the commands you will type. Knowing what a package is, what package.json holds and how a server answers a request by hand makes Express — and every error it throws — easy to read.',
@@ -712,7 +663,7 @@ export default defineCourse({
     },
     {
       id: 'server',
-      num: '13',
+      num: '12',
       title: 'Express',
       blurb: 'Your API on the server: routes, a pipeline of middleware, REST design, errors, validation and secrets.',
       why: 'Express is just a middleware pipeline, and once you see the pipeline, every route makes sense. Add a consistent REST design, errors that never leak, and input you never trust, and you have an API others can build on.',
@@ -777,7 +728,7 @@ export default defineCourse({
     },
     {
       id: 'sql',
-      num: '14',
+      num: '13',
       title: 'Databases & SQL',
       blurb: 'Where data lives: what a database gives you, SQL versus NoSQL, and tables you can design, query and join with SQL.',
       why: 'SQL is fifty years old and still the most common way products store data — Postgres, MySQL and SQLite are everywhere, and AI writes a lot of SQL you will need to read. Tables, keys and joins are also the ideas every other database is compared against.',
@@ -834,7 +785,7 @@ export default defineCourse({
     },
     {
       id: 'mongo',
-      num: '15',
+      num: '14',
       title: 'MongoDB',
       blurb: 'Documents instead of tables: modelling, querying, and keeping it fast.',
       why: 'MongoDB is flexible by design — which means you can build a schema that makes every query slow and hard to change. Getting the data model right up front saves weeks of pain later.',
@@ -908,7 +859,7 @@ export default defineCourse({
     },
     {
       id: 'python',
-      num: '16',
+      num: '15',
       title: 'Python',
       blurb: 'Your second language: the same ideas in a new syntax, from your first print to a small API — and the door to AI and data.',
       why: 'Once you know one language, the second is mostly new spelling: values, decisions, loops and functions work the same way. Python is the language of AI, data and automation, so reading and writing it opens a whole second shelf of tools.',
@@ -965,7 +916,7 @@ export default defineCourse({
     },
     {
       id: 'connect',
-      num: '17',
+      num: '16',
       title: 'Connecting the Stack',
       blurb: 'Wiring React to your API — and the browser rules that get in the way.',
       why: 'The browser has opinions about which pages can talk to which servers, and those opinions look like cryptic errors until you understand why they exist. This part makes the full stack click together.',
@@ -1026,7 +977,7 @@ export default defineCourse({
     },
     {
       id: 'auth',
-      num: '18',
+      num: '17',
       title: 'Auth & Security',
       blurb: 'Who are you, what may you do, and how attackers try to skip both questions.',
       why: 'Auth bugs are the most dangerous and the most common. Storing plain-text passwords or trusting client-side auth checks are mistakes that make real headlines — and they are easy to avoid if you understand the primitives.',
@@ -1097,7 +1048,7 @@ export default defineCourse({
     },
     {
       id: 'ship',
-      num: '19',
+      num: '18',
       title: 'Shipping Software',
       blurb: 'The craft around the code: version control, tests, builds, and getting it live.',
       why: 'Code that works on your laptop and dies in production is useless. This part gives you the tools to collaborate, verify correctness, and deploy with confidence — the difference between a hobby project and a real one.',
@@ -1158,7 +1109,7 @@ export default defineCourse({
     },
     {
       id: 'scale',
-      num: '20',
+      num: '19',
       title: 'Performance & Scale',
       blurb: 'When it works but gets slow: caching, paging, limits and visibility.',
       why: 'Apps that return everything, skip caches, and have no rate limits are fine for 10 users and painful for 10,000. This part shows you the levers to pull before you need to.',
@@ -1213,7 +1164,7 @@ export default defineCourse({
     },
     {
       id: 'build',
-      num: '21',
+      num: '20',
       title: 'Build It',
       blurb: 'Whole apps, designed end to end with everything from the course.',
       why: 'Knowing the pieces is not the same as knowing how to combine them. Building a real, complete app — with auth, data, real-time, and deployment — is the only way to find out what you actually understand.',
@@ -1254,7 +1205,7 @@ export default defineCourse({
     },
     {
       id: 'extend',
-      num: '22',
+      num: '21',
       title: 'Real-World Building Blocks',
       blurb: 'What real products need next: AI, work done in the background, notifications, payments and automation.',
       why: 'Most products stop being “just CRUD” the moment they meet the real world: they answer questions with AI, do slow work later, reach people outside the app, take money and connect to other tools. Each of these has a safe way and a costly way.',
@@ -1586,5 +1537,10 @@ export default defineCourse({
     aria: { term: 'ARIA', def: 'Accessible Rich Internet Applications: attributes such as aria-label, aria-expanded and aria-live that add meaning HTML can’t express. Use a native element first; ARIA only fills gaps.' },
     'open-graph': { term: 'Open Graph', def: 'Meta tags (og:title, og:description, og:image) that chat and social apps read to build the preview card when someone shares a link.' },
     seo: { term: 'SEO', def: 'Search engine optimisation: making a page easy for search engines to understand and worth ranking — useful content, clear titles and headings, fast loading, works on phones.' },
+    'css-rule': { term: 'CSS rule', def: 'A selector plus a block of declarations: h1 { color: #b4441c; }. The selector picks elements; each declaration sets one property.' },
+    selector: { term: 'Selector', def: 'The part of a CSS rule that picks which elements it applies to: a tag (p), a class (.price), an id (#hours), a position (nav a) or a state (a:hover).' },
+    cascade: { term: 'Cascade', def: 'How CSS decides which rule wins when several set the same property on one element: importance first, then specificity, then the order in the file.' },
+    specificity: { term: 'Specificity', def: 'How precise a selector is, counted as ids, classes, tags (e.g. 0,1,1). The more specific selector wins a conflict, whatever the order.' },
+    'custom-property': { term: 'Custom property', def: 'A CSS variable: declare --brand: #b4441c; (usually on :root) and use it with var(--brand). Change it once and every use follows.' },
   },
 });

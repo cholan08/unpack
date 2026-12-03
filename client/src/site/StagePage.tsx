@@ -2,8 +2,8 @@
  * One stage of the Manual (/stage/<id>): everything in it, in the order to meet it.
  *
  *   the six stages as a strip (you are here) → the stage's question → its production layers →
- *   its track, if it has one (numbered steps: StageTrack.tsx) → each group from content/stages.ts as a
- *   grid of cards → previous / next stage.
+ *   its subjects, if it has them (Fundamentals: fundamentals/SubjectGrid.tsx) → each group from
+ *   content/stages.ts as a grid of cards → previous / next stage.
  *
  * Nothing here is written by hand: add or move an item in content/stages.ts and this page follows.
  */
@@ -17,7 +17,7 @@ import { COURSES } from '@/content/registry';
 import { chapterHref } from './manual/shared';
 import { KIND_LABEL, refKey, resolveRef, stageCounts, type StageItem } from './stageItems';
 import { NotFound } from './NotFound';
-import { StageTrack } from './StageTrack';
+import { SubjectGrid } from './fundamentals/SubjectGrid';
 import './stage-page.css';
 
 const course = COURSES[0];
@@ -197,7 +197,7 @@ export function StagePage() {
             <p className="sg-q">“{s.question}”</p>
             <p className="page-lede">{s.text}</p>
             <ul className="sg-facts" aria-label="In this stage">
-              {s.track && <li>{plural(s.track.length, 'step')}</li>}
+              {s.subjects && <li>{plural(s.subjects.length, 'subject')}</li>}
               {s.layers.length > 0 && <li>{plural(s.layers.length, 'layer')}</li>}
               <li>{plural(c.chapters, 'chapter')}</li>
               {c.lessons > 0 && <li>{plural(c.lessons, 'lesson')}</li>}
@@ -207,7 +207,7 @@ export function StagePage() {
         </header>
 
         <Layers s={s} />
-        <StageTrack stage={s} />
+        <SubjectGrid stage={s} />
         {s.groups.map((g, i) => (
           <GroupSection key={g.title} g={g} i={i} done={done} />
         ))}

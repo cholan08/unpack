@@ -6,7 +6,7 @@
 import { CHAPTERS, getChapter, statusLabel } from '@/content/manual';
 import { COURSES, findEntry, lessonEntries } from '@/content/registry';
 import { NOTEBOOKS, getNotebook, writtenPages } from '@/content/notebooks/registry';
-import { STAGES, splitRef, stageChapterIds, stageRefs, type Ref, type Stage, type Step } from '@/content/stages';
+import { STAGES, splitRef, stageChapterIds, stageRefs, type Ref, type Stage } from '@/content/stages';
 import { SKILL_TRACKS } from './skillpack/data';
 import { chapterHref } from './manual/shared';
 
@@ -109,45 +109,8 @@ export function stageCounts(s: Stage) {
   return { chapters: stageChapterIds(s).length, lessons: lessons.size, notebooks: notebooks.size };
 }
 
-/** The projects a stage holds (track steps and groups marked `project`), for the flags on the map. */
-export const stageProjects = (s: Stage) =>
-  [...(s.track ?? []).filter((st) => st.project).flatMap((st) => st.items), ...s.groups.filter((g) => g.project).flatMap((g) => g.items)]
-    .map(resolveRef)
-    .filter((x): x is StageItem => !!x);
-
-/* ---------------- a track step: what it holds and how far along it is ---------------- */
-
-/** How ready a step's lessons are: all written, some, or none yet (it may still have a chapter or notes). */
-export type StepStatus = 'ready' | 'partly' | 'planned';
-
-export interface StepView {
-  step: Step;
-  /** 1-based place on the track. */
-  n: number;
-  items: StageItem[];
-  /** Refs that point at nothing (dev shows them as missing). */
-  missing: Ref[];
-  /** Every lesson in the step, in order, written or not. */
-  lessons: ItemLesson[];
-  written: number;
-  status: StepStatus;
-}
-
-export function stepView(step: Step, n: number): StepView {
-  const items: StageItem[] = [];
-  const missing: Ref[] = [];
-  for (const r of step.items) {
-    const it = resolveRef(r);
-    if (it) items.push(it);
-    else missing.push(r);
-  }
-  const seen = new Set<string>();
-  const lessons = items.flatMap((it) => it.lessons ?? []).filter((l) => !seen.has(l.id) && seen.add(l.id));
-  const written = lessons.filter((l) => l.ready).length;
-  // a project step is ready when its chapter is; a lesson step when every lesson is written
-  const status: StepStatus = step.project || !lessons.length ? (items.length ? 'ready' : 'planned') : written === lessons.length ? 'ready' : written ? 'partly' : 'planned';
-  return { step, n, items, missing, lessons, written, status };
-}
+/** The projects a stage holds (groups marked `project`), for the flags on the map. */
+export const stageProjects = (s: Stage) => s.groups.filter((g) => g.project).flatMap((g) => g.items.map(resolveRef)).filter((x): x is StageItem => !!x);
 
 /** Dev only: what no stage mentions yet, so nothing gets lost when the template changes. */
 export function unplaced() {
@@ -168,6 +131,7 @@ export function unplaced() {
 export function stageOfPath(pathname: string): Stage | undefined {
   const m = pathname.match(/^\/stage\/([^/]+)/);
   if (m) return STAGES.find((s) => s.id === m[1]);
+  if (pathname.startsWith('/fundamentals/')) return STAGES.find((s) => s.subjects);
   for (const s of STAGES)
     for (const id of stageChapterIds(s)) {
       const c = getChapter(id);
