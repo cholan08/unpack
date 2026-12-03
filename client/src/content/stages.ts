@@ -2,7 +2,7 @@
  * THE SPINE OF THE APP — the six stages, in the order a builder meets them.
  *
  *   0 Fundamentals  every subject a developer needs    subjects → topics (content/fundamentals.ts): developer tools,
- *                                                      networking & the web, HTML, CSS, Git, JavaScript, React,
+ *                                                      networking & the web, HTML, CSS, Git, JavaScript, TypeScript, React,
  *                                                      Node.js, Express, databases (SQL & NoSQL), Python
  *   1 Plan          solve the problem                  (thinking — no layer yet)
  *   2 Build         architecture, code & features      layers 01–04
@@ -96,7 +96,7 @@ export const STAGES: Stage[] = [
     name: 'Fundamentals',
     job: 'Where everything starts',
     question: 'What do I need to know before I build anything?',
-    text: 'Every subject a developer needs, one at a time: developer tools, networking and the web, HTML, CSS, Git, JavaScript, React, Node.js, Express, databases and Python. Each topic is a live diagram first, then handwritten notes and the official docs. The stages after this put it all to work on a real product.',
+    text: 'Every subject a developer needs, one at a time: developer tools, networking and the web, HTML, CSS, Git, JavaScript, TypeScript, React, Node.js, Express, databases and Python. Each topic is a live diagram first, then handwritten notes and the official docs. The stages after this put it all to work on a real product.',
     tone: 'neutral',
     icon: GraduationCap,
     layers: [],

@@ -22,16 +22,13 @@ export default defineNotebook({
     why: { title: 'Why TypeScript ?', items: ['Catch bugs early', 'Great autocomplete', 'Safer refactors', 'Industry standard'] },
     footer: 'If it compiles, it’s probably right!',
   },
+  // One page per Fundamentals topic, in the same order as the lessons (content/fundamentals.ts links each
+  // topic to its page). The outlines are the lessons' goals; the notes themselves come from the owner.
   pages: [
-    pg('introduction', 'Introduction to TypeScript', 'What TypeScript adds to JavaScript', 'The compile step (tsc)', 'tsconfig.json basics', 'Adopting it gradually'),
-    pg('basic-types', 'Basic Types', 'string, number, boolean, arrays, tuples', 'any vs unknown vs never', 'Type inference', 'Type annotations'),
-    pg('interfaces', 'Interfaces & Type Aliases', 'Object types', 'Optional and readonly properties', 'interface vs type', 'Extending types'),
-    pg('functions', 'Typing Functions', 'Parameter and return types', 'Optional and default parameters', 'Function overloads', 'void and never'),
-    pg('unions-narrowing', 'Unions & Narrowing', 'Union and intersection types', 'Guards: typeof, in, instanceof', 'Discriminated unions', 'Literal types'),
-    pg('generics', 'Generics', 'Why generics exist', 'Generic functions and interfaces', 'Constraints with extends', 'Default type parameters'),
-    pg('utility-types', 'Utility & Mapped Types', 'Partial, Required, Pick, Omit', 'Record and ReturnType', 'keyof and typeof', 'Mapped and conditional types'),
-    pg('classes', 'Classes, Enums & OOP', 'Access modifiers', 'Abstract classes', 'Implementing interfaces', 'Enums vs union types'),
-    pg('ts-react-node', 'TypeScript with React & Node', 'Typing props and state', 'Typing hooks and events', 'Typing Express handlers', 'Declaration files (.d.ts)'),
-    revision('interface vs type', 'any vs unknown', 'enum vs union'),
+    pg('why-typescript', 'Why TypeScript', 'The bugs plain JavaScript lets through', 'Type annotations', 'Type inference', 'Types vanish when the code runs', 'What TypeScript costs'),
+    pg('types', 'Types for Your Data', 'Object types: type and interface', 'Primitives, arrays and tuples', 'Optional and readonly fields', 'Unions and literal types', 'null, undefined, any and unknown'),
+    pg('functions-narrowing', 'Typed Functions & Narrowing', 'Parameters and return types', 'Narrowing a union', 'Discriminated unions', 'Function types and callbacks', 'Generics'),
+    pg('in-a-project', 'TypeScript in a Real Project', 'tsconfig and strict mode', 'Type-checking in the build', 'Types for packages and React props', 'Validating outside data (Zod)', 'Escape hatches: any, as, !'),
+    revision('type vs interface', 'any vs unknown', 'as vs a real check', 'Stripping vs type-checking'),
   ],
 });
