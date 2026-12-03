@@ -116,10 +116,10 @@
 .nb-resume-link {
   display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px 7px 8px; text-decoration: none;
   font: 600 13.5px/1.2 var(--font-sans); color: var(--ink);
-  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow-1);
-  transition: border-color 0.15s, transform 0.15s var(--ease);
+  background: var(--surface); border: 2px solid var(--edge); border-radius: 10px; box-shadow: 0 3px 0 var(--edge);
+  transition: translate 0.12s var(--ease), box-shadow 0.12s var(--ease), background-color 0.12s;
 }
-.nb-resume-link:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+.nb-resume-link:hover { translate: 0 -1px; box-shadow: 0 4px 0 var(--edge); }
 .nb-resume-link i { width: 10px; height: 26px; border-radius: 2px 4px 4px 2px; background: var(--c1); flex: none; }
 .nb-resume-link small { color: var(--muted); font-weight: 500; }
 
@@ -147,11 +147,8 @@
 .nb-shelf-page [data-color='purple'] { --c1: #6a45cf; --c2: #3b2085; }
 .nb-shelf-page [data-color='orange'] { --c1: #d56a1c; --c2: #7f3600; }
 .nb-tile-link {
-  height: 100%; display: flex; gap: 18px; padding: 14px 16px 14px 18px; text-decoration: none; color: var(--ink);
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-1);
-  transition: border-color 0.15s, box-shadow 0.2s var(--ease), transform 0.2s var(--ease);
+  height: 100%; display: flex; gap: 18px; padding: 14px 16px 14px 18px; text-decoration: none; color: var(--ink); --pb-r: var(--radius-lg);
 }
-.nb-tile-link:hover, .nb-tile-link:focus-visible { border-color: var(--line-strong); box-shadow: var(--shadow-2); transform: translateY(-2px); }
 .nb-tile-body { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 6px; }
 .nb-tile-body h3 { font-size: 16.5px; line-height: 1.25; }
 .nb-tile-body p { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }

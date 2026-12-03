@@ -41,7 +41,7 @@ function CopyButton({ text }: { text: string }) {
 function Entry({ e }: { e: TechEntry }) {
   const lessonTitle = e.lesson && course?.lessons[e.lesson]?.title;
   return (
-    <li className="tp-card">
+    <li className="tp-card pb">
       <div className="tp-card-head">
         <h4>{e.title}</h4>
         <CopyButton text={e.code} />

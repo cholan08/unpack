@@ -1,66 +1,37 @@
 /* Progress report — the top of the dashboard (ProgressReport.tsx).
-   Frosted-glass tiles over a soft glow in the tone of the part you are in, a bento of metric
-   tiles, and a dark band of "up next" cards. Prefix: pr-. Works in both themes. */
+   A platform on the desk (`plat`) holding paper blocks (`pb`): your level, the lesson you are
+   on, a bento of metric tiles, and a tray of "up next" cards. Prefix: pr-. Works in both themes. */
 
 .pr {
-  --pr-r: 28px;
-  --pr-tile-r: 24px;
-  --pr-glass: color-mix(in srgb, var(--surface) 70%, transparent);
-  --pr-edge: color-mix(in srgb, #fff 60%, transparent);
-  --pr-hair: color-mix(in srgb, var(--ink) 10%, transparent);
+  --pb-r: 24px;
+  --pb-dx: 9px;
+  --pb-dy: 12px;
+  --pr-hair: color-mix(in srgb, var(--ink) 14%, transparent);
   --pr-num: var(--font-sans);
-  --pr-dark: #171411;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   container: pr / inline-size;
-  margin: 6px 0 36px;
-  border-radius: var(--pr-r);
-  background: var(--surface-2);
-  box-shadow: var(--shadow-2), inset 0 0 0 1px var(--pr-hair);
-}
-:root[data-theme='dark'] .pr {
-  --pr-glass: color-mix(in srgb, var(--surface-3) 62%, transparent);
-  --pr-edge: rgba(255, 236, 214, 0.1);
-  --pr-dark: #0e0c0a;
+  margin: 6px 0 44px;
+  background-color: var(--stage-bg);
+  background-image: radial-gradient(var(--dot) 1.2px, transparent 1.3px);
+  background-size: 22px 22px;
 }
 
-/* the glow behind the glass: the tone of the part you are in, never decoration for its own sake */
-.pr-aura {
-  position: absolute;
-  inset: -25% -10% 35% -10%;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(34% 52% at 14% 42%, color-mix(in srgb, var(--tone) 52%, transparent), transparent 72%),
-    radial-gradient(30% 42% at 52% 8%, color-mix(in srgb, var(--surface) 90%, #fff), transparent 70%),
-    radial-gradient(42% 60% at 86% 58%, color-mix(in srgb, var(--tone) 26%, transparent), transparent 74%),
-    radial-gradient(26% 40% at 66% 92%, color-mix(in srgb, var(--tone) 18%, transparent), transparent 72%);
-  filter: blur(28px) saturate(1.15);
-}
-:root[data-theme='dark'] .pr-aura { opacity: 0.75; }
-
-.pr-glass {
-  background: var(--pr-glass);
-  -webkit-backdrop-filter: blur(22px) saturate(1.4);
-  backdrop-filter: blur(22px) saturate(1.4);
-  box-shadow: inset 0 0 0 1px var(--pr-edge), 0 12px 30px -20px rgba(40, 28, 12, 0.45);
-}
-:root[data-theme='dark'] .pr-glass { box-shadow: inset 0 0 0 1px var(--pr-edge), 0 16px 34px -22px rgba(0, 0, 0, 0.9); }
+/* the tiles are paper blocks (pb): the face, outline and sides come from base.css */
+.pr-aura { display: none; }
+.pr-glass, .pr-tile, .pr-hero { --pb-r: 18px; }
 
 /* ---------- layout ---------- */
 .pr-main {
   display: grid;
   grid-template-columns: minmax(250px, 0.82fr) minmax(0, 2fr);
-  gap: 14px;
-  padding: 18px;
+  gap: 20px;
+  padding: 20px 26px 26px 20px;
 }
-.pr-left { display: grid; grid-template-rows: auto 1fr; gap: 14px; min-width: 0; }
+.pr-left { display: grid; grid-template-rows: auto 1fr; gap: 20px; min-width: 0; }
 .pr-bento {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-auto-rows: minmax(176px, 1fr);
-  gap: 14px;
+  gap: 20px;
   min-width: 0;
 }
 
@@ -81,11 +52,8 @@
   gap: 0 10px;
   min-width: 0;
   padding: 16px 16px 16px 18px;
-  border-radius: var(--pr-tile-r);
   color: var(--ink);
-  transition: transform 0.25s var(--ease), box-shadow 0.25s;
 }
-.pr-tile:hover { transform: translateY(-2px); }
 
 .pr-ico {
   grid-area: ico;
@@ -95,8 +63,9 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
+  border: 1.5px solid var(--edge);
+  background: var(--surface);
   color: var(--ink-2);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 24%, transparent);
 }
 .pr-go {
   grid-area: go;
@@ -106,8 +75,10 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
+  border: 2px solid var(--edge);
   background: var(--ink);
   color: var(--surface);
+  box-shadow: 0 2px 0 var(--edge);
   transition: transform 0.3s var(--ease);
 }
 .pr-tile:hover .pr-go,
@@ -123,15 +94,11 @@
 /* the featured tile: tinted glass in the tone of the part you are in */
 .pr-tile--feature {
   color: #fff;
-  background:
-    radial-gradient(110% 90% at 8% 0%, rgba(255, 255, 255, 0.28), transparent 55%),
-    radial-gradient(90% 90% at 90% 100%, color-mix(in srgb, var(--tone) 60%, transparent), transparent 70%),
-    linear-gradient(155deg, color-mix(in srgb, var(--tone) 58%, #2a2622) 0%, color-mix(in srgb, var(--tone) 30%, #1f1c18) 100%);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 18px 38px -22px color-mix(in srgb, var(--tone) 80%, #000);
+  background: var(--tone);
 }
-.pr-tile--feature .pr-ico { color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45); }
-.pr-tile--feature .pr-go { background: #fff; color: #1c1a17; }
-.pr-tile--feature .pr-val small { color: rgba(255, 255, 255, 0.72); }
+.pr-tile--feature .pr-ico { color: var(--tone); }
+.pr-tile--feature .pr-go { background: var(--paper); color: var(--paper-ink); }
+.pr-tile--feature .pr-val small { color: rgba(255, 255, 255, 0.82); }
 .pr-tile--feature .pr-viz { color: #fff; }
 
 /* ---------- the small pictures (each one is the number, drawn) ---------- */
@@ -166,7 +133,6 @@
   justify-items: start;
   align-content: start;
   padding: 14px 20px 18px;
-  border-radius: var(--pr-tile-r);
   color: var(--ink);
 }
 .pr-gauge { justify-self: center; width: 100%; max-width: 188px; margin-bottom: 0; overflow: visible; }
@@ -187,8 +153,8 @@
   border-radius: 999px;
   font-size: 12.5px;
   color: var(--ink-2);
-  background: color-mix(in srgb, var(--ink) 6%, transparent);
-  box-shadow: inset 0 0 0 1px var(--pr-hair);
+  border: 1.5px solid var(--edge);
+  background: var(--surface-2);
 }
 
 /* ---------- continue: the lesson you are on ---------- */
@@ -207,46 +173,33 @@
 .pr-cont .pr-val { align-self: end; }
 .pr-cont .pr-val b { font-size: 40px; }
 .pr-cont .pr-note { grid-area: val; text-align: left; max-width: none; }
-.pr-line { grid-area: line; height: 4px; margin-top: 12px; border-radius: 2px; overflow: hidden; background: color-mix(in srgb, var(--ink) 10%, transparent); }
+.pr-line { grid-area: line; height: 9px; margin-top: 12px; border-radius: 99px; overflow: hidden; border: 1.5px solid var(--edge); background: var(--surface); }
 .pr-line i { display: block; height: 100%; border-radius: inherit; background: var(--tone, var(--ink)); }
 
-/* ---------- the dark band: up next ---------- */
+/* ---------- the tray: up next ---------- */
 .pr-band {
   position: relative;
-  padding: 22px 18px 16px;
-  color: #f3ece2;
-  background: var(--pr-dark);
-  border-radius: 26px 26px 0 0;
-}
-.pr-band::before {
-  /* the little handle where the band meets the tiles */
-  content: '';
-  position: absolute;
-  top: 8px;
-  left: 50%;
-  width: 34px;
-  height: 3px;
-  margin-left: -17px;
-  border-radius: 2px;
-  background: rgba(243, 236, 226, 0.28);
+  padding: 18px 20px 14px;
+  color: var(--ink);
+  border-top: 2px dashed color-mix(in srgb, var(--edge) 35%, transparent);
 }
 .pr-band-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 14px; }
-.pr-band-head h2 { margin: 0; font: 500 22px/1.1 var(--font-sans); letter-spacing: -0.02em; color: #fff; }
-.pr-band-count { font-size: 12.5px; color: rgba(243, 236, 226, 0.62); }
-.pr-band-count b { margin-right: 3px; font: 300 26px/1 var(--pr-num); letter-spacing: -0.04em; color: #fff; }
-.pr-go--light { align-self: center; margin-left: auto; background: transparent; color: #f3ece2; box-shadow: inset 0 0 0 1px rgba(243, 236, 226, 0.32); }
-.pr-band-done { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 14px; color: rgba(243, 236, 226, 0.8); }
+.pr-band-head h2 { margin: 0; font: 700 22px/1.1 var(--font-display); letter-spacing: -0.02em; color: var(--ink); }
+.pr-band-count { font-size: 12.5px; color: var(--muted); }
+.pr-band-count b { margin-right: 3px; font: 300 26px/1 var(--pr-num); letter-spacing: -0.04em; color: var(--ink); }
+.pr-go--light { align-self: center; margin-left: auto; background: var(--surface); color: var(--ink); }
+.pr-band-done { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 14px; color: var(--ink-2); }
 
 .pr-offers {
   list-style: none;
   display: flex;
-  gap: 12px;
+  gap: 18px;
   margin: 0;
-  padding: 2px 2px 10px;
+  padding: 2px 12px 16px 2px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;
-  scrollbar-color: rgba(243, 236, 226, 0.25) transparent;
+  scrollbar-color: var(--line-strong) transparent;
 }
 .pr-offers > li { flex: 0 0 236px; scroll-snap-align: start; }
 .pr-offer {
@@ -256,16 +209,11 @@
   height: 100%;
   min-height: 168px;
   padding: 14px 16px;
-  border-radius: 22px;
-  color: #fff;
-  background:
-    radial-gradient(120% 90% at 10% 0%, color-mix(in srgb, var(--tone) 72%, transparent), transparent 62%),
-    radial-gradient(80% 70% at 100% 100%, color-mix(in srgb, var(--tone) 30%, transparent), transparent 70%),
-    linear-gradient(165deg, color-mix(in srgb, var(--tone) 34%, #26221d), #1c1915 88%);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.24);
-  transition: transform 0.25s var(--ease), box-shadow 0.25s;
+  padding-top: 19px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: inset 0 5px 0 var(--tone), var(--pb-shadow);
 }
-.pr-offer:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 16px 30px -18px color-mix(in srgb, var(--tone) 70%, #000); }
 .pr-offer-head { display: flex; align-items: flex-start; gap: 10px; }
 .pr-offer-head strong {
   display: -webkit-box;
@@ -274,13 +222,13 @@
   overflow: hidden;
   font: 500 14.5px/1.25 var(--font-sans);
 }
-.pr-offer-ring { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.55); }
+.pr-offer-ring { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--edge); color: var(--tone); }
 .pr-offer-stats { display: flex; gap: 24px; align-self: end; }
 .pr-offer-stats > span { display: grid; gap: 4px; }
-.pr-offer-stats small { font-size: 10.5px; color: rgba(255, 255, 255, 0.62); }
+.pr-offer-stats small { font-size: 10.5px; color: var(--muted); }
 .pr-offer-stats b { font: 300 30px/0.9 var(--pr-num); letter-spacing: -0.045em; }
-.pr-offer-stats em { margin-left: 3px; font-style: normal; font-size: 12px; letter-spacing: 0; color: rgba(255, 255, 255, 0.7); }
-.pr-offer-part { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 11.5px; color: rgba(255, 255, 255, 0.6); }
+.pr-offer-stats em { margin-left: 3px; font-style: normal; font-size: 12px; letter-spacing: 0; color: var(--muted); }
+.pr-offer-part { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 11.5px; color: var(--muted); }
 
 /* ---------- narrower: stack the columns, then halve the bento ---------- */
 @container pr (max-width: 960px) {
@@ -288,9 +236,9 @@
   .pr-left { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; }
 }
 @container pr (max-width: 640px) {
-  .pr-main { gap: 12px; padding: 12px; }
+  .pr-main { gap: 18px; padding: 14px 22px 22px 14px; }
   .pr-left { grid-template-columns: minmax(0, 1fr); }
-  .pr-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(156px, auto); gap: 12px; }
+  .pr-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(156px, auto); gap: 18px 16px; }
   .pr-tile { padding: 14px; }
   /* the small picture gets its own row under the label */
   .pr-tile:not(.pr-cont) {
@@ -308,7 +256,7 @@
   .pr-band { padding: 20px 12px 12px; }
 }
 @container pr (max-width: 420px) {
-  .pr-bento { grid-auto-rows: minmax(150px, auto); gap: 10px; }
+  .pr-bento { grid-auto-rows: minmax(150px, auto); gap: 16px 14px; }
   .pr-tile { padding: 12px; }
   .pr-ico { width: 34px; height: 34px; }
   .pr-go { width: 30px; height: 30px; }
@@ -324,6 +272,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pr-tile, .pr-go, .pr-offer { transition: none; }
-  .pr-tile:hover, .pr-offer:hover { transform: none; }
+  .pr-go { transition: none; }
 }

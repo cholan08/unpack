@@ -295,7 +295,7 @@ function SyllabusTopic({ id }: { id: PillarId }) {
                   </Link>
                 )}
               </header>
-              <ol className="syl-list">
+              <ol className="syl-list pb">
                 {g.items.map((e) => (
                   <li key={e.stub.id}>
                     <LessonCard course={g.course} e={e} n={order.get(key(e))} />
@@ -314,9 +314,9 @@ function SyllabusTopic({ id }: { id: PillarId }) {
                 <h2>Build it yourself</h2>
                 <p>One real app on your own machine, milestone by milestone.</p>
               </header>
-              <ol className="syl-list">
+              <ol className="syl-list pb">
                 <li>
-                  <Link to="/capstone" className="topic-capstone card">
+                  <Link to="/capstone" className="topic-capstone">
                     <span className="topic-capstone-n mono">{CAPSTONE_MILESTONES.length} milestones</span>
                     <strong>TaskFlow: a full MERN app, end to end</strong>
                     <span>From an empty folder to a deployed app: React, Express, MongoDB, auth, tests and a pipeline, with checks at every milestone.</span>

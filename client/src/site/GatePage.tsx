@@ -196,7 +196,7 @@ export function GatePage() {
 
           <div className="gate-covers">
             <span className="eyebrow">What it covers</span>
-            <ul>
+            <ul className="pb pb--sm">
               {part.lessons.map((l) => {
                 const p = progress.lessons[`${course.id}/${l.id}`];
                 const meta = course.lessons[l.id];

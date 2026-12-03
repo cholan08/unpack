@@ -63,7 +63,7 @@ export function NotFound() {
             const Icon = g.icon;
             return (
               <li key={g.key}>
-                <Link to={g.href!} className="notfound-guess spot" data-tone={g.tone}>
+                <Link to={g.href!} className="notfound-guess pb pb--sm spot" data-tone={g.tone}>
                   <span className="notfound-guess-ico" aria-hidden>
                     {g.brand ? <SkillIcon name={g.brand} size={20} /> : <Icon size={17} />}
                   </span>

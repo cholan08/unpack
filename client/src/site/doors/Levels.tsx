@@ -75,7 +75,7 @@ export function LevelLadder() {
         <h2 id="levels-h">Who you’re becoming</h2>
         <p>Each level is earned with proof — a live link, chapters finished or tested out — and kept.</p>
       </div>
-      <ol className="lv-ladder">
+      <ol className="lv-ladder pb">
         {ladder.map((l) => (
           <Rung key={l.level.n} l={l} state={l.level.n === current.level.n ? 'current' : l.held ? 'held' : l.level.n === next?.level.n ? 'next' : 'later'} />
         ))}

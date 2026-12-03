@@ -164,7 +164,7 @@ function ContinueCard() {
   if (!t) return null;
   if (t.kind === 'start')
     return (
-      <Link to={t.href} className="side-next" data-kind="start">
+      <Link to={t.href} className="side-next plat pb--sm" data-kind="start">
         <span className="side-next-eyebrow">New here?</span>
         <span className="side-next-title">Start from zero</span>
         <span className="side-next-sub">
@@ -175,7 +175,7 @@ function ContinueCard() {
   const warm = () => t.lesson && prefetchLessonPage(t.course, t.lesson.id);
   const pct = t.step && t.total ? t.step / t.total : 0;
   return (
-    <Link to={t.href} className="side-next" data-kind={t.kind} data-tone={t.part?.tone} onMouseEnter={warm} onFocus={warm}>
+    <Link to={t.href} className="side-next plat pb--sm" data-kind={t.kind} data-tone={t.part?.tone} onMouseEnter={warm} onFocus={warm}>
       <span className="side-next-eyebrow">{t.kind === 'resume' ? 'Continue' : 'Up next'}</span>
       <span className="side-next-title">{t.lesson!.title}</span>
       {t.kind === 'resume' && t.total ? (

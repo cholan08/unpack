@@ -160,7 +160,7 @@ export function CoursePage() {
                     <ShieldCheck size={14} /> {gate?.passed ? 'Gate passed' : `Part ${part.num} gate`}
                   </Link>
                 </header>
-                <ol className="syl-list">
+                <ol className="syl-list pb">
                   {items.map((e) => (
                     <li key={e.stub.id}>
                       <LessonCard course={course} e={e} />

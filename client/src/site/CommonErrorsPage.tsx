@@ -41,7 +41,7 @@ export function CommonErrorsPage() {
 
         <div className="errors-list">
           {filtered.map((item) => (
-            <article key={item.id} className="error-card">
+            <article key={item.id} className="error-card pb">
               <div className="error-header">
                 <span className="pill" data-tone={item.category === 'auth' ? 'auth' : item.category === 'mongo' ? 'data' : item.category === 'express' ? 'server' : 'client'}>
                   {item.category}

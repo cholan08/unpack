@@ -84,7 +84,7 @@ export function CapstonePage() {
         </nav>
 
         {/* Milestone Detail Card */}
-        <article className="capstone-card">
+        <article className="capstone-card pb">
           <div className="capstone-card-header">
             <div>
               <span className="eyebrow">Milestone {milestone.num} of 10</span>

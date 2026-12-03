@@ -7,33 +7,32 @@
 
 .review-card-container { display: flex; flex-direction: column; gap: 14px; }
 .review-progress { display: flex; flex-direction: column; gap: 8px; }
-.review-progress-bar { height: 6px; background: var(--line-soft); border-radius: 999px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
+.review-progress-bar { height: 6px; background: var(--line-soft); border-radius: 999px; overflow: hidden; box-shadow: inset 0 0 0 1.5px var(--edge); }
 .review-progress-fill { height: 100%; background: var(--net); border-radius: 999px; transition: width 0.3s var(--ease); }
 
 .review-flashcard {
   position: relative;
-  background: var(--surface); border: 1px solid var(--line);
+  background: var(--surface); border: 2px solid var(--edge);
   border-radius: var(--radius-xl); padding: 28px 28px 26px;
   display: flex; flex-direction: column; gap: 20px;
-  box-shadow: var(--shadow-2);
   animation: pop-in 0.25s var(--ease) both;
 }
-/* a stack of cards behind it */
+/* a stack of paper cards behind it (the stack is its depth, so no shadow of its own) */
 .review-flashcard::before, .review-flashcard::after {
-  content: ''; position: absolute; left: 14px; right: 14px; bottom: -7px; height: 12px; z-index: -1;
-  border-radius: 0 0 var(--radius-lg) var(--radius-lg); background: var(--surface); border: 1px solid var(--line);
+  content: ''; position: absolute; left: 14px; right: 14px; bottom: -9px; height: 14px; z-index: -1;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg); background: var(--surface-2); border: 2px solid var(--edge); border-top: 0;
 }
-.review-flashcard::after { left: 28px; right: 28px; bottom: -13px; opacity: 0.6; }
+.review-flashcard::after { left: 28px; right: 28px; bottom: -17px; background: var(--surface-3); }
 
 .review-card-top { display: flex; justify-content: space-between; align-items: center; }
 .review-brain-icon { color: var(--net); }
 .review-question { font: 650 21px/1.4 var(--font-display); letter-spacing: -0.02em; margin: 0; }
 
-.review-reveal-btn { width: 100%; height: 52px; border: 1px dashed var(--line-strong); border-radius: var(--radius); color: var(--ink-2); }
+.review-reveal-btn { width: 100%; height: 52px; border: 2px dashed color-mix(in srgb, var(--edge) 55%, transparent); border-radius: var(--radius); color: var(--ink-2); }
 .review-reveal-btn:hover { border-color: var(--net); background: var(--net-soft); color: var(--net); }
 
 .review-answer-box {
-  background: var(--surface-2); border: 1px solid var(--line-soft); border-left: 3px solid var(--ok);
+  background: var(--surface-2); border: 2px solid var(--edge); border-left: 3px solid var(--ok);
   padding: 14px 16px; border-radius: 0 var(--radius) var(--radius) 0;
   display: flex; flex-direction: column; gap: 8px;
   animation: pop-in 0.2s var(--ease) both;
@@ -44,10 +43,9 @@
 .review-actions .btn { flex: 1; }
 
 .review-finished {
-  background: var(--surface); border: 1px solid var(--line);
-  border-radius: var(--radius-xl); padding: 44px 28px;
+  --pb-r: var(--radius-xl); padding: 44px 28px;
   display: flex; flex-direction: column; align-items: center; text-align: center;
-  gap: 12px; box-shadow: var(--shadow-1);
+  gap: 12px;
 }
 .review-finish-badge {
   width: 64px; height: 64px; border-radius: 50%;

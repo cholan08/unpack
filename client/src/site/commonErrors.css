@@ -8,7 +8,7 @@
 .errors-search {
   display: flex; align-items: center; gap: 10px;
   height: 42px; padding: 0 13px; margin-top: 8px; max-width: 560px;
-  background: var(--surface); border: 1px solid var(--line-strong); border-radius: 11px; color: var(--muted);
+  background: var(--surface); border: 2px solid var(--edge); border-radius: 11px; color: var(--muted);
   box-shadow: var(--shadow-1); transition: border-color 0.15s, box-shadow 0.15s;
 }
 .errors-search:focus-within { border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 18%, transparent); color: var(--ink); }
@@ -17,9 +17,8 @@
 .errors-list { display: flex; flex-direction: column; gap: 14px; }
 
 .error-card {
-  background: var(--surface); border: 1px solid var(--line);
-  border-radius: var(--radius-lg); padding: 20px 22px;
-  display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow-1);
+  --pb-r: var(--radius-lg); padding: 20px 22px;
+  display: flex; flex-direction: column; gap: 14px;
 }
 .error-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
 .error-lesson-link { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--client); font-weight: 600; }
@@ -27,7 +26,7 @@
 
 .error-message {
   margin: 0; padding: 12px 14px; background: var(--danger-soft);
-  color: var(--danger); border: 1px solid var(--danger-line);
+  color: var(--danger); border: 2px solid var(--edge);
   border-radius: var(--radius); font-family: var(--font-mono);
   font-size: 13px; line-height: 1.55; white-space: pre-wrap; word-break: break-word;
 }
@@ -38,6 +37,6 @@
 
 .error-fix {
   background: var(--ok-soft); padding: 12px 14px; border-radius: var(--radius);
-  border: 1px solid var(--ok-line); font-size: 14px; display: flex; flex-direction: column; gap: 6px; color: var(--ink-2);
+  border: 2px solid var(--edge); font-size: 14px; display: flex; flex-direction: column; gap: 6px; color: var(--ink-2);
 }
 .error-fix code { font-family: var(--font-mono); font-size: 13px; color: var(--ink); }

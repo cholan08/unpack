@@ -22,7 +22,7 @@ function Tile({ book }: { book: Notebook }) {
   const resume = last && last !== COVER_ID ? book.pages.find((p) => p.id === last) : undefined;
   return (
     <li data-color={book.color}>
-      <Link to={pageHref(book, resume?.id ?? COVER_ID)} className="nb-tile-link" aria-label={`${book.name}: ${STATUS_LABEL[status]}, ${book.pages.length} pages`}>
+      <Link to={pageHref(book, resume?.id ?? COVER_ID)} className="nb-tile-link pb" aria-label={`${book.name}: ${STATUS_LABEL[status]}, ${book.pages.length} pages`}>
         <div className="nb-mini" aria-hidden>
           <span className="nb-spiral" />
           <span className="nb-edge" />

@@ -2,11 +2,11 @@
 .sk-page { padding-bottom: 32px; }
 
 /* per-track accent */
-.sk-client { --sk: var(--client); }
-.sk-server { --sk: var(--server); }
-.sk-data { --sk: var(--data); }
-.sk-net { --sk: var(--net); }
-.sk-auth { --sk: var(--auth); }
+.sk-client, :where(.sk-client :is(.pb, .card, .paper)) { --sk: var(--client); }
+.sk-server, :where(.sk-server :is(.pb, .card, .paper)) { --sk: var(--server); }
+.sk-data, :where(.sk-data :is(.pb, .card, .paper)) { --sk: var(--data); }
+.sk-net, :where(.sk-net :is(.pb, .card, .paper)) { --sk: var(--net); }
+.sk-auth, :where(.sk-auth :is(.pb, .card, .paper)) { --sk: var(--auth); }
 
 /* ---------- hero ---------- */
 .sk-hero { padding-top: 44px; padding-bottom: 8px; }
@@ -34,7 +34,7 @@
   align-items: center;
   gap: 8px;
   padding: 7px 8px 7px 12px;
-  border: 1px solid var(--line);
+  border: 2px solid var(--edge);
   border-radius: 999px;
   background: var(--surface);
   font: 600 13.5px var(--font-sans);
@@ -89,7 +89,7 @@
   flex: none;
   margin-top: 6px;
   padding: 3px 11px;
-  border: 1px solid var(--line);
+  border: 2px solid var(--edge);
   border-radius: 999px;
   font: 500 12.5px var(--font-mono);
   color: var(--muted);
@@ -116,15 +116,14 @@
   gap: 13px;
   min-height: 64px;
   padding: 12px 14px;
-  border: 1px solid var(--line);
+  border: 2px solid var(--edge);
   border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: var(--shadow-1);
-  transition: border-color 0.18s, box-shadow 0.18s;
+  box-shadow: 0 3px 0 var(--edge);
+  transition: translate 0.12s var(--ease), box-shadow 0.12s var(--ease), background-color 0.15s;
 }
 .sk-tile:hover {
-  border-color: color-mix(in srgb, var(--sk) 55%, var(--line));
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sk) 12%, transparent), var(--shadow-1);
+  background: color-mix(in srgb, var(--sk) 8%, var(--surface));
 }
 .sk-tile-ico { flex: none; display: grid; place-items: center; width: 34px; height: 34px; color: var(--ink); }
 .sk-ico { display: block; overflow: visible; }
@@ -142,9 +141,9 @@
 
 /* ---------- tool tiles link to their topic page ---------- */
 .sk-grid > li { display: flex; }
-a.sk-tile { width: 100%; color: inherit; transition: border-color 0.18s, box-shadow 0.18s, transform 0.18s var(--ease); }
-a.sk-tile:hover { transform: translateY(-1px); }
-a.sk-tile:active { transform: none; }
+a.sk-tile { width: 100%; color: inherit; }
+a.sk-tile:hover { translate: 0 -1px; box-shadow: 0 4px 0 var(--edge); }
+a.sk-tile:active { translate: 0 2px; box-shadow: 0 1px 0 var(--edge); }
 a.sk-tile:focus-visible {
   outline: none;
   border-color: var(--sk, var(--client));
@@ -169,7 +168,7 @@ a.sk-tile:focus-visible {
   gap: 6px;
   margin-bottom: 22px;
   padding: 5px 12px 5px 9px;
-  border: 1px solid var(--line);
+  border: 2px solid var(--edge);
   border-radius: 999px;
   background: var(--surface);
   font: 600 12.5px var(--font-mono);

@@ -120,7 +120,7 @@ export function ManualPage() {
                   <p>{part.promise}</p>
                 </div>
               </header>
-              <ol className="mn-rows">
+              <ol className="mn-rows pb">
                 {list.map((c) => (
                   <li key={c.id}>
                     <ChapterRow c={c} progress={progress} />

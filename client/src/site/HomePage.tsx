@@ -160,7 +160,7 @@ function Hero() {
           )}
         </div>
         <div className="hm-hero-stage" aria-hidden>
-          <div className="hm-stage-card">
+          <div className="hm-stage-card plat">
             {scenes.length > 0 && <Stage scene={scenes[i]} playing={!reduced} stepKey={i} instant={reduced} view={view} />}
           </div>
           <div className="hm-stage-dots">
@@ -232,7 +232,7 @@ function ContinueHero({ t }: { t: ContinueTarget }) {
   const total = lesson?.steps.length ?? t.total;
 
   return (
-    <article className="hm-cont" data-tone={t.part?.tone}>
+    <article className="hm-cont card" data-tone={t.part?.tone}>
       <div className="hm-cont-copy">
         <span className="hm-cont-crumb">
           <i aria-hidden /> {t.kind === 'resume' ? 'Continue' : 'Up next'} · {t.part?.num} {t.part?.title}

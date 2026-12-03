@@ -302,7 +302,7 @@ export function StartPage() {
             <div className="quiz-progress-bar">
               <div className="quiz-progress-fill" style={{ width: `${((qi) / PLACEMENT_QUESTIONS.length) * 100}%` }} />
             </div>
-            <div className="quiz-card">
+            <div className="quiz-card pb">
               <p className="quiz-q">{currentQ.q}</p>
               <ul className="quiz-options">
                 {currentQ.options.map((opt, i) => {
@@ -365,7 +365,7 @@ export function StartPage() {
                   : `Start with Part 1 to build a solid foundation.`}
               </p>
             )}
-            <div className="placement-parts">
+            <div className="placement-parts pb">
               {course.parts.map((part, i) => (
                 <div
                   key={part.id}
