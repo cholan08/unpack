@@ -239,6 +239,7 @@ export const SUBJECTS: Subject[] = [
     icon: Code,
     tone: 'warn',
     sections: [{ part: 'python', title: 'Python' }],
+    notebooks: ['python'],
     docs: [py('The Python tutorial', 'index')],
     usedIn: ['ai', 'automate'],
   },
@@ -344,11 +345,11 @@ export const TOPICS: Record<string, TopicExtras> = {
   transactions: { notes: ['mongodb/transactions', 'dbms/transactions'], docs: [mongo('Transactions (MongoDB)', 'core/transactions')] },
 
   /* Python */
-  'py-intro': { docs: [py('An informal introduction to Python', 'introduction')] },
-  'py-control': { docs: [py('More control flow tools', 'controlflow')] },
-  'py-collections': { docs: [py('Data structures', 'datastructures')] },
-  'py-packages': { docs: [py('Modules', 'modules'), py('Virtual environments and packages', 'venv'), py('Input and output', 'inputoutput')] },
-  'py-api': { docs: [{ title: 'FastAPI: first steps', href: 'https://fastapi.tiangolo.com/tutorial/first-steps/' }, { title: 'HTTPX documentation', href: 'https://www.python-httpx.org/' }] },
+  'py-intro': { notes: ['python/meet-python'], docs: [py('An informal introduction to Python', 'introduction')] },
+  'py-control': { notes: ['python/control-flow'], docs: [py('More control flow tools', 'controlflow')] },
+  'py-collections': { notes: ['python/collections'], docs: [py('Data structures', 'datastructures')] },
+  'py-packages': { notes: ['python/packages-files'], docs: [py('Modules', 'modules'), py('Virtual environments and packages', 'venv'), py('Input and output', 'inputoutput')] },
+  'py-api': { notes: ['python/fastapi'], docs: [{ title: 'FastAPI: first steps', href: 'https://fastapi.tiangolo.com/tutorial/first-steps/' }, { title: 'HTTPX documentation', href: 'https://www.python-httpx.org/' }] },
 };
 
 /* ---------------- helpers (no need to edit below) ---------------- */

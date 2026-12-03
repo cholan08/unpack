@@ -1578,5 +1578,9 @@ export default defineCourse({
     constraint: { term: 'Constraint', def: 'A rule the database enforces on every write, whichever program makes it: NOT NULL, UNIQUE, CHECK (…), DEFAULT, PRIMARY KEY, REFERENCES.' },
     'sql-injection': { term: 'SQL injection', def: 'An attack where user input is glued into an SQL string and runs as code, e.g. ’ OR ’1’=’1. Prevented by passing values as parameters ($1, ?), never inside the SQL text.' },
     'foreign-key': { term: 'Foreign key', def: 'A column that holds another table’s primary key (orders.customer_id → customers.id). With REFERENCES, the database rejects links to rows that don’t exist.' },
+    'f-string': { term: 'f-string', def: 'A Python string with f before the quotes; {expressions} inside are filled in, like a JavaScript template literal: f"Hi {name}", f"{price:.2f}".' },
+    comprehension: { term: 'Comprehension', def: 'Python’s one-line way to build a list (or dict, or set) from another: [x * 2 for x in xs if x > 0] — map and filter together.' },
+    pip: { term: 'pip', def: 'Python’s package installer: pip install requests downloads a package from PyPI, the Python Package Index. Use it inside a virtual environment.' },
+    'virtual-environment': { term: 'Virtual environment', def: 'A folder (usually .venv) holding a private copy of Python and its own packages for one project, so projects don’t clash. Create with python3 -m venv .venv, then activate it.' },
   },
 });
