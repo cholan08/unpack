@@ -238,6 +238,7 @@ export default defineCourse({
           needs: ['box-model'],
           minutes: 12,
           level: 'beginner',
+          interactive: true,
           summary: 'Lay things out in a row or a column: direction, gap, justify and align, wrapping, and which item grows to fill the space.',
         },
         {
@@ -246,6 +247,7 @@ export default defineCourse({
           needs: ['flexbox'],
           minutes: 11,
           level: 'beginner',
+          interactive: true,
           summary: 'Rows and columns at once: tracks, fr units, placing items, and a whole page layout in a few lines.',
         },
         {
@@ -254,6 +256,7 @@ export default defineCourse({
           needs: ['css-grid', 'html-head'],
           minutes: 12,
           level: 'beginner',
+          interactive: true,
           summary: 'One page for every screen: the viewport, relative units, media queries, mobile-first, and checking it on a real phone.',
         },
       ],
@@ -1558,5 +1561,10 @@ export default defineCourse({
     router: { term: 'Router', def: 'A device that forwards packets one hop closer to their destination, using a table of which neighbour handles which addresses.' },
     localhost: { term: 'localhost', def: 'The name for “this computer” (127.0.0.1, or ::1 in IPv6). Packets sent there never leave the machine — handy for development, unreachable for anyone else.' },
     port: { term: 'Port', def: 'A number from 0 to 65,535 that picks which program on a machine gets a connection: 443 for HTTPS, 22 for SSH, 5173 for Vite’s dev server.' },
+    'box-model': { term: 'Box model', def: 'Every element is a box of four layers: content, padding (inside the border), border, and margin (outside). box-sizing decides whether width includes padding and border.' },
+    'flex-container': { term: 'Flex container', def: 'An element with display: flex. Its direct children become flex items laid out along one axis — a row by default — controlled by justify-content, align-items and gap.' },
+    'responsive-design': { term: 'Responsive design', def: 'One page whose CSS adapts to the space it gets — fluid widths, relative units, flexible grids and media queries — so it works on a phone and a big screen.' },
+    'media-query': { term: 'Media query', def: 'A CSS block that applies only when a condition is true, e.g. @media (min-width: 640px) { … }. Used to change layout at breakpoints.' },
+    'container-query': { term: 'Container query', def: 'Like a media query, but it checks the width of an element’s container instead of the window: container-type: inline-size + @container (min-width: 400px).' },
   },
 });
