@@ -6,7 +6,7 @@
 import { CHAPTERS, getChapter, statusLabel } from '@/content/manual';
 import { COURSES, findEntry, lessonEntries } from '@/content/registry';
 import { NOTEBOOKS, getNotebook, writtenPages } from '@/content/notebooks/registry';
-import { STAGES, splitRef, stageChapterIds, type Ref, type Stage } from '@/content/stages';
+import { STAGES, splitRef, stageChapterIds, stageRefs, type Ref, type Stage, type Step } from '@/content/stages';
 import { SKILL_TRACKS } from './skillpack/data';
 import { chapterHref } from './manual/shared';
 
@@ -99,25 +99,61 @@ export function resolveRef(ref: Ref): StageItem | undefined {
 /** How much a stage holds, counted the way a learner would: chapters (layers included), lessons, notebooks. */
 export function stageCounts(s: Stage) {
   const lessons = new Set<string>();
-  let notebooks = 0;
-  for (const g of s.groups)
-    for (const ref of g.items) {
-      const r = splitRef(ref);
-      if (!r) continue;
-      if (r[0] === 'notebook') notebooks++;
-      if (r[0] === 'lesson' || r[0] === 'part') resolveRef(ref)?.lessons?.forEach((l) => lessons.add(l.id));
-    }
-  return { chapters: stageChapterIds(s).length, lessons: lessons.size, notebooks };
+  const notebooks = new Set<string>();
+  for (const ref of stageRefs(s)) {
+    const r = splitRef(ref);
+    if (!r) continue;
+    if (r[0] === 'notebook') notebooks.add(r[1]);
+    if (r[0] === 'lesson' || r[0] === 'part') resolveRef(ref)?.lessons?.forEach((l) => lessons.add(l.id));
+  }
+  return { chapters: stageChapterIds(s).length, lessons: lessons.size, notebooks: notebooks.size };
 }
 
-/** The projects a stage ends with (groups marked `project`), for the flags on the map. */
-export const stageProjects = (s: Stage) => s.groups.filter((g) => g.project).flatMap((g) => g.items.map(resolveRef)).filter((x): x is StageItem => !!x);
+/** The projects a stage holds (track steps and groups marked `project`), for the flags on the map. */
+export const stageProjects = (s: Stage) =>
+  [...(s.track ?? []).filter((st) => st.project).flatMap((st) => st.items), ...s.groups.filter((g) => g.project).flatMap((g) => g.items)]
+    .map(resolveRef)
+    .filter((x): x is StageItem => !!x);
+
+/* ---------------- a track step: what it holds and how far along it is ---------------- */
+
+/** How ready a step's lessons are: all written, some, or none yet (it may still have a chapter or notes). */
+export type StepStatus = 'ready' | 'partly' | 'planned';
+
+export interface StepView {
+  step: Step;
+  /** 1-based place on the track. */
+  n: number;
+  items: StageItem[];
+  /** Refs that point at nothing (dev shows them as missing). */
+  missing: Ref[];
+  /** Every lesson in the step, in order, written or not. */
+  lessons: ItemLesson[];
+  written: number;
+  status: StepStatus;
+}
+
+export function stepView(step: Step, n: number): StepView {
+  const items: StageItem[] = [];
+  const missing: Ref[] = [];
+  for (const r of step.items) {
+    const it = resolveRef(r);
+    if (it) items.push(it);
+    else missing.push(r);
+  }
+  const seen = new Set<string>();
+  const lessons = items.flatMap((it) => it.lessons ?? []).filter((l) => !seen.has(l.id) && seen.add(l.id));
+  const written = lessons.filter((l) => l.ready).length;
+  // a project step is ready when its chapter is; a lesson step when every lesson is written
+  const status: StepStatus = step.project || !lessons.length ? (items.length ? 'ready' : 'planned') : written === lessons.length ? 'ready' : written ? 'partly' : 'planned';
+  return { step, n, items, missing, lessons, written, status };
+}
 
 /** Dev only: what no stage mentions yet, so nothing gets lost when the template changes. */
 export function unplaced() {
-  const refs = new Set(STAGES.flatMap((s) => [...s.layers.map((l) => `chapter:${l.chapter}`), ...s.groups.flatMap((g) => g.items.map(refKey))]));
+  const refs = new Set(STAGES.flatMap((s) => [...s.layers.map((l) => `chapter:${l.chapter}`), ...stageRefs(s).map(refKey)]));
   const lessonsIn = new Set(
-    STAGES.flatMap((s) => s.groups.flatMap((g) => g.items))
+    STAGES.flatMap(stageRefs)
       .filter((r) => typeof r === 'string' && (r.startsWith('lesson:') || r.startsWith('part:')))
       .flatMap((r) => resolveRef(r)?.lessons?.map((l) => l.id) ?? []),
   );

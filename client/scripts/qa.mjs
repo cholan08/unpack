@@ -313,7 +313,7 @@ if (!onlyLessons && !manualOnly) {
       const wide = await page.evaluate(() => {
         const out = [];
         if (document.documentElement.scrollWidth > window.innerWidth + 1) out.push(`page scrolls sideways (${document.documentElement.scrollWidth}px)`);
-        for (const el of document.querySelectorAll('.dr-head, .dr-toolbar, .dr-feed > *, .dr-ideas, .dr-build-grid > *, .dr-rows, .dr-next, .dr-stage, .dr-doors-grid > *, .dr-trail, .dr-ship, .lv-ladder, .lv-bins, .st-stage, .sg-head, .sg-item, .sg-layer, .sg-pager, .pg-app, .pg-bar, .pl-steps, .pl-slot, .pl-board, .pl-tree, .pl-plan'))
+        for (const el of document.querySelectorAll('.dr-head, .dr-toolbar, .dr-feed > *, .dr-ideas, .dr-build-grid > *, .dr-rows, .dr-next, .dr-stage, .dr-doors-grid > *, .dr-trail, .dr-ship, .lv-ladder, .lv-bins, .st-stage, .sg-head, .sg-item, .sg-layer, .sg-pager, .tk-upnext, .tk-step, .tk-extra, .pg-app, .pg-bar, .pl-steps, .pl-slot, .pl-board, .pl-tree, .pl-plan'))
           if (el.getBoundingClientRect().right > window.innerWidth + 1) out.push(`${el.className.split(' ')[0]} runs off the screen`);
         return out;
       });
@@ -351,7 +351,12 @@ if (!onlyLessons && !manualOnly) {
       issues++;
       console.log(`✗ / at ${width}px\n    the map links ${stagePaths.length} stage pages, expected 6`);
     }
-    for (const path of stagePaths) await door(path);
+    for (const path of stagePaths)
+      await door(path, async () => {
+        // a stage with a track: open every step, so their lessons, extras and actions are measured too
+        await page.$$eval('.tk-step details:not([open])', (ds) => ds.forEach((d) => (d.open = true)));
+        await page.waitForTimeout(100);
+      });
 
     // the two tools. The Playground runs code in a sandboxed frame: a React exercise is checked,
     // an Express server answers a request. The Planner draws from the build chosen on /build above.
