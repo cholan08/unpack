@@ -306,11 +306,11 @@ export const TOPICS: Record<string, TopicExtras> = {
   modules: { notes: ['javascript/modules'], docs: [mdn('JavaScript modules (MDN)', 'Web/JavaScript/Guide/Modules')] },
 
   /* React */
-  'components-props': { notes: ['react/jsx-components', 'react/props-state'], docs: [react('Your first component', 'learn/your-first-component'), react('Passing props to a component', 'learn/passing-props-to-a-component')] },
-  'react-rendering': { notes: ['react/props-state', 'react/rendering'], docs: [react('State: a component’s memory', 'learn/state-a-components-memory'), react('Render and commit', 'learn/render-and-commit')] },
-  'use-effect': { notes: ['react/hooks'], docs: [react('Synchronizing with Effects', 'learn/synchronizing-with-effects'), react('You might not need an Effect', 'learn/you-might-not-need-an-effect')] },
-  'lists-keys': { notes: ['react/rendering'], docs: [react('Rendering lists', 'learn/rendering-lists')] },
-  context: { notes: ['react/context-state'], docs: [react('Sharing state between components', 'learn/sharing-state-between-components'), react('Passing data deeply with context', 'learn/passing-data-deeply-with-context')] },
+  'components-props': { notes: ['react/components-props'], docs: [react('Your first component', 'learn/your-first-component'), react('Passing props to a component', 'learn/passing-props-to-a-component')] },
+  'react-rendering': { notes: ['react/state-rendering'], docs: [react('State: a component’s memory', 'learn/state-a-components-memory'), react('Render and commit', 'learn/render-and-commit')] },
+  'use-effect': { notes: ['react/use-effect'], docs: [react('Synchronizing with Effects', 'learn/synchronizing-with-effects'), react('You might not need an Effect', 'learn/you-might-not-need-an-effect')] },
+  'lists-keys': { notes: ['react/lists-keys'], docs: [react('Rendering lists', 'learn/rendering-lists')] },
+  context: { notes: ['react/context'], docs: [react('Sharing state between components', 'learn/sharing-state-between-components'), react('Passing data deeply with context', 'learn/passing-data-deeply-with-context')] },
   routing: { notes: ['react/routing'], docs: [{ title: 'React Router docs', href: 'https://reactrouter.com/home' }] },
   'data-fetching': { notes: ['react/data-fetching'], docs: [{ title: 'TanStack Query overview', href: 'https://tanstack.com/query/latest/docs/framework/react/overview' }] },
   memo: { notes: ['react/performance'], docs: [react('memo', 'reference/react/memo'), react('useMemo', 'reference/react/useMemo')] },
