@@ -355,9 +355,9 @@ if (!onlyLessons && !manualOnly) {
     // Fundamentals: every subject page, found from the stage page, with every topic's docs open
     await page.goto(`${base}/stage/fundamentals`, { waitUntil: 'networkidle' });
     const subjectPaths = [...new Set(await page.$$eval('a[href^="/fundamentals/"]', (as) => as.map((a) => new URL(a.href).pathname)))];
-    if (subjectPaths.length < 11) {
+    if (subjectPaths.length < 12) {
       issues++;
-      console.log(`✗ /stage/fundamentals at ${width}px\n    links ${subjectPaths.length} subject pages, expected 11`);
+      console.log(`✗ /stage/fundamentals at ${width}px\n    links ${subjectPaths.length} subject pages, expected 12`);
     }
     for (const path of subjectPaths)
       await door(path, async () => {

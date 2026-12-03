@@ -25,7 +25,7 @@
  *
  * AI drafted the subjects, notes and docs; the owner reviews them.
  */
-import { Atom, Braces, Database, GitBranch, Globe, Palette, Route, Server, SquareTerminal, FileCode2, Code, type LucideIcon } from 'lucide-react';
+import { Atom, Braces, Database, GitBranch, Globe, Palette, Route, Server, ShieldCheck, SquareTerminal, FileCode2, Code, type LucideIcon } from 'lucide-react';
 import type { Tone } from '@/engine/types';
 
 export interface Doc {
@@ -171,11 +171,24 @@ export const SUBJECTS: Subject[] = [
       { part: 'js-browser', title: 'In the browser' },
       { part: 'js', title: 'Under the hood' },
     ],
-    notebooks: ['javascript', 'typescript'],
+    notebooks: ['javascript'],
     chapters: ['how-code-runs'],
     practice: [{ title: 'JavaScript examples and exercises', href: '/playground?ex=js-values' }],
     docs: [mdn('JavaScript (MDN)', 'Web/JavaScript')],
     usedIn: ['interact', 'show-it'],
+  },
+  {
+    id: 'typescript',
+    name: 'TypeScript',
+    tagline: 'JavaScript with a checker',
+    canDo: 'Describe your data with types, type functions and narrow unions, and run a strict project where the editor and the build catch mistakes before users do.',
+    icon: ShieldCheck,
+    tone: 'client',
+    sections: [{ part: 'typescript', title: 'TypeScript' }],
+    notebooks: ['typescript'],
+    practice: [{ title: 'Types for your data', href: '/playground?ex=ts-types' }],
+    docs: [{ title: 'The TypeScript Handbook', href: 'https://www.typescriptlang.org/docs/handbook/intro.html' }, { title: 'TypeScript Playground', href: 'https://www.typescriptlang.org/play' }],
+    usedIn: ['show-it', 'answer-requests'],
   },
   {
     id: 'react',
@@ -305,6 +318,12 @@ export const TOPICS: Record<string, TopicExtras> = {
   'event-loop': { notes: ['javascript/event-loop'], docs: [mdn('JavaScript execution model (MDN)', 'Web/JavaScript/Reference/Execution_model')] },
   promises: { notes: ['javascript/promises'], docs: [mdn('Using promises (MDN)', 'Web/JavaScript/Guide/Using_promises')] },
   modules: { notes: ['javascript/modules'], docs: [mdn('JavaScript modules (MDN)', 'Web/JavaScript/Guide/Modules')] },
+
+  /* TypeScript */
+  'ts-intro': { notes: ['typescript/why-typescript'], docs: [{ title: 'TypeScript for JavaScript programmers', href: 'https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html' }] },
+  'ts-types': { notes: ['typescript/types'], docs: [{ title: 'Everyday types (Handbook)', href: 'https://www.typescriptlang.org/docs/handbook/2/everyday-types.html' }, { title: 'Object types (Handbook)', href: 'https://www.typescriptlang.org/docs/handbook/2/objects.html' }] },
+  'ts-functions': { notes: ['typescript/functions-narrowing'], docs: [{ title: 'Narrowing (Handbook)', href: 'https://www.typescriptlang.org/docs/handbook/2/narrowing.html' }, { title: 'Generics (Handbook)', href: 'https://www.typescriptlang.org/docs/handbook/2/generics.html' }] },
+  'ts-project': { notes: ['typescript/in-a-project'], docs: [{ title: 'tsconfig reference', href: 'https://www.typescriptlang.org/tsconfig/' }, { title: 'Using TypeScript (React docs)', href: 'https://react.dev/learn/typescript' }, { title: 'Running TypeScript natively (Node.js)', href: 'https://nodejs.org/learn/typescript/run-natively' }] },
 
   /* React */
   'components-props': { notes: ['react/components-props'], docs: [react('Your first component', 'learn/your-first-component'), react('Passing props to a component', 'learn/passing-props-to-a-component')] },
