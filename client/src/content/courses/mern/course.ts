@@ -306,6 +306,7 @@ export default defineCourse({
           needs: ['git'],
           minutes: 11,
           level: 'beginner',
+          interactive: true,
           summary: 'Get back to safety: throw away changes, fix the last commit, revert a bad one, find lost work with reflog — and what to do if you committed a secret.',
         },
       ],
