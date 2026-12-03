@@ -20,14 +20,14 @@
 .gate-already-passed {
   display: flex; align-items: center; gap: 8px;
   padding: 11px 14px; background: var(--ok-soft); color: var(--ok);
-  border: 1px solid var(--ok-line); border-radius: var(--radius);
+  border: 2px solid var(--edge); border-radius: var(--radius);
   font-size: 14px; font-weight: 550;
 }
 
 .gate-covers { display: flex; flex-direction: column; gap: 8px; }
-.gate-covers ul { list-style: none; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+.gate-covers ul { list-style: none; display: flex; flex-direction: column; }
 .gate-covers li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; font-size: 14px; }
-.gate-covers li + li { border-top: 1px solid var(--line-soft); }
+.gate-covers li + li { border-top: 1.5px dashed color-mix(in srgb, var(--edge) 30%, transparent); }
 .gate-covers a:hover { color: var(--tone); text-decoration: underline; text-underline-offset: 3px; }
 .gate-cover-state { display: inline-flex; font-size: 12px; color: var(--muted-2); }
 .gate-covers li[data-done] .gate-cover-state { color: var(--ok); }
@@ -47,11 +47,12 @@
 .gate-option {
   display: flex; align-items: flex-start; gap: 12px; width: 100%;
   padding: 12px 14px; text-align: left;
-  background: var(--surface); border: 1px solid var(--line-strong);
+  background: var(--surface); border: 2px solid var(--edge);
   border-radius: var(--radius); font-size: 15px; line-height: 1.5;
-  cursor: pointer; transition: border-color 0.12s, background-color 0.12s, box-shadow 0.12s;
+  cursor: pointer; box-shadow: 0 3px 0 var(--edge); transition: translate 0.12s var(--ease), box-shadow 0.12s var(--ease), background-color 0.12s;
 }
-.gate-option:hover:not(:disabled) { border-color: var(--tone, var(--auth)); box-shadow: 0 0 0 3px var(--tone-soft, var(--auth-soft)); }
+.gate-option:hover:not(:disabled) { translate: 0 -1px; box-shadow: 0 4px 0 var(--edge); }
+.gate-option:active:not(:disabled) { translate: 0 2px; box-shadow: 0 1px 0 var(--edge); }
 .gate-option[data-state='correct'] { border-color: var(--ok); background: var(--ok-soft); }
 .gate-option[data-state='wrong'] { border-color: var(--danger); background: var(--danger-soft); }
 .gate-option[data-state='dim'] { opacity: 0.5; }
@@ -62,8 +63,8 @@
   background: var(--surface-3); display: grid; place-items: center;
   font: 700 11.5px var(--font-mono); color: var(--muted);
 }
-.gate-option[data-state='correct'] .gate-opt-letter { background: var(--ok); color: #fff; }
-.gate-option[data-state='wrong'] .gate-opt-letter { background: var(--danger); color: #fff; }
+.gate-option[data-state='correct'] .gate-opt-letter { background: var(--ok); color: var(--on-tone); }
+.gate-option[data-state='wrong'] .gate-opt-letter { background: var(--danger); color: var(--on-tone); }
 .gate-opt-icon { flex-shrink: 0; margin-left: auto; margin-top: 4px; }
 .gate-option[data-state='correct'] .gate-opt-icon { color: var(--ok); }
 .gate-option[data-state='wrong'] .gate-opt-icon { color: var(--danger); }
@@ -82,7 +83,7 @@
 .gate-result-badge { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; align-self: flex-start; }
 .gate-result-badge--pass { background: var(--ok-soft); color: var(--ok); box-shadow: 0 0 0 6px color-mix(in srgb, var(--ok-soft) 60%, transparent); }
 .gate-result-badge--fail { background: var(--warn-soft); color: var(--warn); box-shadow: 0 0 0 6px color-mix(in srgb, var(--warn-soft) 60%, transparent); }
-.gate-challenge-result { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); font-size: 14px; color: var(--ink-2); }
+.gate-challenge-result { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: var(--radius); background: var(--surface); border: 2px solid var(--edge); font-size: 14px; color: var(--ink-2); }
 .gate-challenge-result[data-ok] { background: var(--ok-soft); border-color: var(--ok-line); color: var(--ok); }
 
 /* weak topics */
@@ -91,7 +92,7 @@
 .gate-weak-link {
   display: flex; align-items: center; gap: 10px;
   font-size: 14px; padding: 10px 14px;
-  background: var(--warn-soft); border: 1px solid var(--warn-line);
+  background: var(--warn-soft); border: 2px solid var(--edge);
   border-radius: var(--radius); color: var(--ink);
   transition: border-color 0.15s;
 }

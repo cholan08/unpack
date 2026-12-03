@@ -2,6 +2,9 @@
    Base: reset, type, and the shared primitives every page uses
    (buttons, pills, inputs, cards, progress, page header).
    Feature CSS uses its own class prefix; these are the only globals.
+   Look: "paper blocks on a desk" (tokens.css). Controls are inked keys —
+   a 2px --edge outline and a hard side underneath that presses down;
+   cards and panels are paper blocks with hatched, extruded sides.
    ------------------------------------------------------------------ */
 *,
 *::before,
@@ -73,29 +76,29 @@ input, textarea, select { font: inherit; color: inherit; }
   height: 38px;
   padding: 0 15px;
   border-radius: 10px;
-  border: 1px solid var(--line-strong);
+  border: 2px solid var(--edge);
   background: var(--surface);
   color: var(--ink);
-  font: 600 14px/1 var(--font-sans);
+  font: 650 14px/1 var(--font-sans);
   letter-spacing: -0.005em;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: var(--shadow-1);
-  transition: transform 0.15s var(--ease), background-color 0.15s, border-color 0.15s, box-shadow 0.15s, color 0.15s;
+  /* the key's side: it rises on hover and presses flat on click */
+  box-shadow: 0 3px 0 var(--edge);
+  transition: translate 0.12s var(--ease), background-color 0.15s, border-color 0.15s, box-shadow 0.12s var(--ease), color 0.15s;
 }
-.btn:hover { border-color: color-mix(in srgb, var(--ink) 35%, var(--line-strong)); background: var(--surface-2); }
-.btn:active { transform: translateY(1px); }
+.btn:hover { background: var(--surface-2); translate: 0 -1px; box-shadow: 0 4px 0 var(--edge); }
+.btn:active { translate: 0 2px; box-shadow: 0 1px 0 var(--edge); }
 .btn:disabled { opacity: 0.45; cursor: default; pointer-events: none; }
 .btn svg { flex: none; }
-.btn--primary { background: var(--ink); border-color: var(--ink); color: var(--bg); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.08); }
-.btn--primary:hover { background: color-mix(in srgb, var(--ink) 86%, var(--bg)); border-color: color-mix(in srgb, var(--ink) 86%, var(--bg)); }
+.btn--primary { background: var(--ink); color: var(--bg); }
+.btn--primary:hover { background: color-mix(in srgb, var(--ink) 86%, var(--bg)); }
 /* a primary in the current topic's colour (needs data-tone on it or an ancestor) */
-.btn--tone { background: var(--tone); border-color: var(--tone); color: #fff; }
-.btn--tone:hover { background: color-mix(in srgb, var(--tone) 88%, #000); border-color: color-mix(in srgb, var(--tone) 88%, #000); }
-[data-theme='dark'] .btn--tone { color: #141210; }
-[data-theme='dark'] .btn--tone:hover { background: color-mix(in srgb, var(--tone) 85%, #fff); border-color: color-mix(in srgb, var(--tone) 85%, #fff); }
+.btn--tone { background: var(--tone); color: var(--on-tone); }
+.btn--tone:hover { background: color-mix(in srgb, var(--tone) 88%, var(--edge)); }
 .btn--ghost { background: transparent; border-color: transparent; box-shadow: none; color: var(--ink-2); }
-.btn--ghost:hover { background: var(--surface-3); border-color: transparent; color: var(--ink); }
+.btn--ghost:hover { background: var(--surface-3); border-color: transparent; color: var(--ink); translate: none; box-shadow: none; }
+.btn--ghost:active { translate: none; box-shadow: none; }
 .btn--sm { height: 32px; padding: 0 11px; font-size: 13px; border-radius: 8px; gap: 6px; }
 .btn--icon { width: 36px; height: 36px; padding: 0; }
 .btn--sm.btn--icon { width: 32px; }
@@ -125,8 +128,8 @@ kbd {
   height: 20px;
   padding: 0 5px;
   border-radius: 5px;
-  border: 1px solid var(--line-strong);
-  border-bottom-width: 2px;
+  border: 1.5px solid var(--edge);
+  box-shadow: 0 1.5px 0 var(--edge);
   background: var(--surface);
   font-size: 11px;
   line-height: 1;
@@ -141,15 +144,15 @@ kbd {
   height: 24px;
   padding: 0 9px;
   border-radius: 999px;
+  border: 1.5px solid var(--edge);
   font: 600 12px/1 var(--font-sans);
-  background: var(--surface-3);
+  background: var(--surface);
   color: var(--ink-2);
   white-space: nowrap;
 }
-.pill[data-tone] { background: var(--tone-soft); color: var(--tone); }
-a.pill { transition: background-color 0.15s, box-shadow 0.15s; }
-a.pill:hover { box-shadow: inset 0 0 0 1px var(--line-strong); }
-a.pill[data-tone]:hover { box-shadow: inset 0 0 0 1px var(--tone-line); }
+.pill[data-tone] { background: color-mix(in srgb, var(--tone) 13%, var(--surface)); color: var(--tone); }
+a.pill { transition: translate 0.12s var(--ease), box-shadow 0.12s var(--ease); }
+a.pill:hover { translate: 0 -1px; box-shadow: 0 2px 0 var(--edge); }
 
 .badge {
   display: inline-flex;
@@ -158,14 +161,15 @@ a.pill[data-tone]:hover { box-shadow: inset 0 0 0 1px var(--tone-line); }
   height: 20px;
   padding: 0 7px;
   border-radius: 6px;
+  border: 1.5px solid var(--edge);
   font: 650 11px/1 var(--font-sans);
-  background: var(--surface-3);
+  background: var(--surface);
   color: var(--muted);
   white-space: nowrap;
 }
-.badge--ok { background: var(--ok-soft); color: var(--ok); }
-.badge--warn { background: var(--warn-soft); color: var(--warn); }
-.badge--danger { background: var(--danger-soft); color: var(--danger); }
+.badge--ok { background: color-mix(in srgb, var(--ok) 13%, var(--surface)); color: var(--ok); }
+.badge--warn { background: color-mix(in srgb, var(--warn) 13%, var(--surface)); color: var(--warn); }
+.badge--danger { background: color-mix(in srgb, var(--danger) 13%, var(--surface)); color: var(--danger); }
 
 /* ---------------- inputs ---------------- */
 .field {
@@ -175,39 +179,117 @@ a.pill[data-tone]:hover { box-shadow: inset 0 0 0 1px var(--tone-line); }
   height: 42px;
   padding: 0 13px;
   border-radius: 11px;
-  border: 1px solid var(--line-strong);
+  border: 2px solid var(--edge);
   background: var(--surface);
   color: var(--muted);
-  box-shadow: var(--shadow-1);
+  /* a slot pressed into the paper */
+  box-shadow: inset 0 2px 0 color-mix(in srgb, var(--edge) 14%, transparent);
   transition: border-color 0.15s, box-shadow 0.15s;
 }
-.field:focus-within { border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 18%, transparent); color: var(--ink); }
+.field:focus-within { border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 22%, transparent); color: var(--ink); }
 .field input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; font: 500 14.5px var(--font-sans); color: var(--ink); }
 .field input::placeholder { color: var(--muted-2); }
 
 /* ---------------- surfaces ---------------- */
-.card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-1);
+/* A paper block: a cream face with an ink outline, standing on hatched, extruded sides —
+   the same object as a block in the lessons (engine/nodes/Depth.tsx), drawn in CSS so any
+   element can be one. `.card` and `.pb` are the same thing (`.card` is the old name).
+   The face keeps the light palette in both themes (tokens.css). The sides are ::before,
+   clipped to the real extrusion: a right side and a bottom side that meet at a crease,
+   hatched in the block's tone (data-tone on it or an ancestor; neutral otherwise).
+   `.plat` is a platform: the same outline and sides, but its face keeps the theme's own
+   colours (chrome on the desk — the sidebar's next step, the frame around a live stage).
+   Knobs: --pb-dx / --pb-dy (how far the sides reach), --pb-r (corner radius).
+   The sides reach outside the box, so keep a gap of ~12px around a block and never put
+   overflow: hidden on it (clip inside it instead). Never give a block `color: inherit`
+   either: in dark mode it would inherit the desk's cream text onto the cream paper. */
+@property --pb-dx { syntax: '<length>'; inherits: true; initial-value: 7px; }
+@property --pb-dy { syntax: '<length>'; inherits: true; initial-value: 9px; }
+.card,
+.pb,
+.plat {
+  --pb-dx: 7px;
+  --pb-dy: 9px;
+  --pb-r: var(--radius-lg);
+  --pb-face: var(--paper);
+  position: relative;
+  border: 2px solid var(--edge);
+  border-radius: var(--pb-r);
 }
-a.card { transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s var(--ease); }
-a.card:hover { border-color: var(--line-strong); box-shadow: var(--shadow-2); transform: translateY(-1px); }
+.card,
+.pb {
+  /* a soft shadow where the block stands on the desk; a feature that adds its own shadow
+     (a tone strip: inset 4px 0 0 var(--tone)) keeps this one by listing var(--pb-shadow) */
+  --pb-shadow: 3px 14px 22px -14px rgba(40, 26, 10, 0.4);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--pb-shadow);
+}
+/* a ghost block: planned, not there yet — a dashed outline and no paper, as on the lesson stage */
+.pb--ghost { border-style: dashed; background: transparent; box-shadow: none; }
+.pb--ghost::before { display: none; }
+.plat { --pb-face: var(--surface); }
+.card::before,
+.pb::before,
+.plat::before {
+  --pb-hue: var(--tone, var(--neutral));
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: calc(-2px - var(--pb-dx));
+  bottom: calc(-2px - var(--pb-dy));
+  border-radius: var(--pb-r);
+  pointer-events: none;
+  background:
+    /* the two short ends of the sides, and the crease where they meet (ink lines) */
+    linear-gradient(to top right, transparent calc(50% - 2px), var(--edge) calc(50% - 2px) calc(50% + 2px), transparent calc(50% + 2px)) right 0 top var(--pb-r) / var(--pb-dx) var(--pb-dy) no-repeat,
+    linear-gradient(to top right, transparent calc(50% - 2px), var(--edge) calc(50% - 2px) calc(50% + 2px), transparent calc(50% + 2px)) left var(--pb-r) bottom 0 / var(--pb-dx) var(--pb-dy) no-repeat,
+    linear-gradient(to top right, transparent calc(50% - 0.8px), var(--edge) calc(50% - 0.8px) calc(50% + 0.8px), transparent calc(50% + 0.8px)) right calc(var(--pb-r) * 0.293) bottom calc(var(--pb-r) * 0.293) / var(--pb-dx) var(--pb-dy) no-repeat,
+    /* the right side is in shade */
+    linear-gradient(to right, transparent calc(100% - var(--pb-dx)), rgba(0, 0, 0, 0.18) calc(100% - var(--pb-dx))),
+    /* the hatching, in the block's tone */
+    repeating-linear-gradient(-45deg, var(--pb-hue) 0 1.6px, transparent 1.6px 5px),
+    color-mix(in srgb, var(--pb-hue) 24%, var(--pb-face));
+  /* the outer edges */
+  box-shadow: inset -2px -2px 0 var(--edge);
+  /* only the sides: from the face's right and bottom edges out to the back edges,
+     wrapping the face's rounded corner */
+  clip-path: polygon(
+    calc(100% - var(--pb-dx)) var(--pb-r),
+    100% calc(var(--pb-r) + var(--pb-dy)),
+    100% 100%,
+    calc(var(--pb-r) + var(--pb-dx)) 100%,
+    var(--pb-r) calc(100% - var(--pb-dy)),
+    calc(100% - var(--pb-dx) - var(--pb-r)) calc(100% - var(--pb-dy)),
+    calc(100% - var(--pb-dx) - var(--pb-r) * 0.6173) calc(100% - var(--pb-dy) - var(--pb-r) * 0.0761),
+    calc(100% - var(--pb-dx) - var(--pb-r) * 0.2929) calc(100% - var(--pb-dy) - var(--pb-r) * 0.2929),
+    calc(100% - var(--pb-dx) - var(--pb-r) * 0.0761) calc(100% - var(--pb-dy) - var(--pb-r) * 0.6173),
+    calc(100% - var(--pb-dx)) calc(100% - var(--pb-dy) - var(--pb-r))
+  );
+}
+/* smaller blocks (rows in a list, tight grids) stand on shorter sides */
+.pb--sm { --pb-dx: 4px; --pb-dy: 5px; --pb-r: var(--radius); }
+/* a block you can open rises off the desk under the pointer, and presses down on click */
+a.card, button.card, a.pb, button.pb, a.plat, button.plat { transition: translate 0.18s var(--ease), --pb-dx 0.18s var(--ease), --pb-dy 0.18s var(--ease), border-color 0.15s, background-color 0.15s; }
+a.card:hover, button.card:hover, a.pb:hover, button.pb:hover, a.plat:hover, button.plat:hover { translate: -2px -2px; --pb-dx: 9px; --pb-dy: 11px; }
+.pb--sm:is(a, button):hover { --pb-dx: 6px; --pb-dy: 7px; }
+a.card:active, button.card:active, a.pb:active, button.pb:active, a.plat:active, button.plat:active { translate: 2px 3px; --pb-dx: 5px; --pb-dy: 6px; transition-duration: 0.06s; }
+.pb--sm:is(a, button):active { --pb-dx: 2px; --pb-dy: 2px; }
 
 /* thin progress bar: <span class="bar"><i style="width:40%"/></span>; colour from --tone */
-.bar { display: block; height: 6px; border-radius: 999px; background: var(--line-soft); overflow: hidden; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) 60%, transparent); }
-.bar > i { display: block; height: 100%; border-radius: inherit; background: var(--tone, var(--ok)); transition: width 0.6s var(--ease); }
-.bar--sm { height: 4px; }
+.bar { display: block; height: 9px; border-radius: 999px; border: 1.5px solid var(--edge); background: var(--surface); overflow: hidden; }
+.bar > i { display: block; height: 100%; border-radius: inherit; background: var(--tone, var(--ok)); box-shadow: 1.5px 0 0 var(--edge); transition: width 0.6s var(--ease); }
+.bar--sm { height: 7px; }
 
 /* segmented control (tabs that switch a view) */
-.seg-ctl { display: inline-flex; gap: 2px; padding: 3px; border-radius: 11px; background: var(--surface-3); box-shadow: inset 0 0 0 1px var(--line); }
+.seg-ctl { display: inline-flex; gap: 3px; padding: 3px; border-radius: 12px; border: 2px solid var(--edge); background: var(--surface-3); }
 .seg-ctl > button, .seg-ctl > a {
   display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border: 0; border-radius: 8px;
   background: none; color: var(--muted); font: 600 13px var(--font-sans); cursor: pointer; transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
 }
 .seg-ctl > :hover { color: var(--ink); }
-.seg-ctl > [aria-selected='true'], .seg-ctl > [aria-current='page'] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-1), inset 0 0 0 1px var(--line); }
+.seg-ctl > [aria-selected='true'], .seg-ctl > [aria-current='page'] { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--edge), 0 2px 0 var(--edge); }
 
 /* ---------------- page layout ---------------- */
 .wrap { width: 100%; max-width: calc(var(--page-max) + 2 * var(--page-pad)); margin: 0 auto; padding: 0 var(--page-pad); }
@@ -234,7 +316,7 @@ a.card:hover { border-color: var(--line-strong); box-shadow: var(--shadow-2); tr
 .stat span { font-size: 12.5px; color: var(--muted); }
 
 /* empty state */
-.empty { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 48px 20px; text-align: center; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: var(--radius-lg); }
+.empty { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 48px 20px; text-align: center; color: var(--muted); border: 2px dashed color-mix(in srgb, var(--edge) 55%, transparent); border-radius: var(--radius-lg); }
 .empty strong { color: var(--ink); font-size: 16px; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -272,11 +354,12 @@ a.card:hover { border-color: var(--line-strong); box-shadow: var(--shadow-2); tr
   gap: 4px;
   padding: 11px 13px;
   border-radius: 10px;
-  background: var(--ink);
-  color: var(--bg);
+  border: 2px solid var(--paper-ink);
+  background: var(--paper);
+  color: var(--paper-ink);
   font-size: 13px;
   line-height: 1.5;
-  box-shadow: var(--shadow-3);
+  box-shadow: 4px 5px 0 var(--paper-ink);
   pointer-events: none;
   animation: tip-in 0.14s var(--ease) both;
 }

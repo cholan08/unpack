@@ -1,7 +1,9 @@
 /**
  * THE SPINE OF THE APP — the six stages, in the order a builder meets them.
  *
- *   0 Fundamentals  the basics everything stands on   (HTML, JS, React, Node, Express, MongoDB, how the web works)
+ *   0 Fundamentals  every subject a developer needs    subjects → topics (content/fundamentals.ts): developer tools,
+ *                                                      networking & the web, HTML, CSS, Git, JavaScript, React,
+ *                                                      Node.js, Express, databases (SQL & NoSQL), Python
  *   1 Plan          solve the problem                  (thinking — no layer yet)
  *   2 Build         architecture, code & features      layers 01–04
  *   3 Ship          host & deploy                      layers 05–07
@@ -27,12 +29,16 @@
  *
  * 3. That's all. The stage page, the counts on the map and the search pick it up.
  *
+ * Fundamentals also has `subjects` (content/fundamentals.ts — its own template): the stage page draws them as
+ * cards before the groups, and each subject has its own page, /fundamentals/<subject>.
+ *
  * Rules: keep items in the order a learner should meet them. A group with no items is not shown
  * (no empty rooms). In dev, a reference that points at nothing is drawn as a red "missing" slip and
  * the console lists any chapter, lesson or notebook that no stage mentions yet.
  */
 import { Activity, GraduationCap, Hammer, Lightbulb, Rocket, ShieldCheck, type LucideIcon } from 'lucide-react';
 import type { Tone } from '@/engine/types';
+import { SUBJECTS, type Subject } from './fundamentals';
 
 export type StageId = 'fundamentals' | 'plan' | 'build' | 'ship' | 'protect' | 'survive';
 
@@ -77,6 +83,8 @@ export interface Stage {
   icon: LucideIcon;
   /** The production layers this stage stands on (none for Fundamentals and Plan). */
   layers: Layer[];
+  /** The subjects taught in this stage (Fundamentals): content/fundamentals.ts. Drawn before the groups. */
+  subjects?: Subject[];
   /** Everything else in the stage, in the order to meet it. */
   groups: Group[];
 }
@@ -88,56 +96,27 @@ export const STAGES: Stage[] = [
     name: 'Fundamentals',
     job: 'Where everything starts',
     question: 'What do I need to know before I build anything?',
-    text: 'How the internet and the web work, and the basics of the stack: HTML, CSS, JavaScript, React, Node, Express and MongoDB. Then put your first page online.',
+    text: 'Every subject a developer needs, one at a time: developer tools, networking and the web, HTML, CSS, Git, JavaScript, React, Node.js, Express, databases and Python. Each topic is a live diagram first, then handwritten notes and the official docs. The stages after this put it all to work on a real product.',
     tone: 'neutral',
     icon: GraduationCap,
     layers: [],
+    subjects: SUBJECTS,
     groups: [
       {
-        title: 'How it all works',
-        note: 'Four short chapters: what happens under every app, before you write one.',
-        items: ['chapter:how-the-internet-works', 'chapter:how-the-web-works', 'chapter:how-code-runs', 'chapter:how-data-is-stored'],
-      },
-      {
-        title: 'The stack, lesson by lesson',
-        note: 'Interactive lessons, in order: the web, JavaScript, React, Node & Express, MongoDB.',
-        items: ['part:web', 'part:js-basics', 'part:js-browser', 'part:js', 'part:react', 'part:server', 'part:mongo'],
-      },
-      {
-        title: 'Practise in the Playground',
-        note: 'Write the code and run it right here — examples to change, exercises that check your work.',
-        items: [
-          { href: '/playground?ex=html-first-page', title: 'HTML & CSS', text: 'A first page, a profile card, a flexbox layout.' },
-          { href: '/playground?ex=js-values', title: 'JavaScript', text: 'Values and references, functions, arrays, the event loop.' },
-          { href: '/playground?ex=react-counter', title: 'React', text: 'State, props, and a to-do list to finish.' },
-          { href: '/playground?ex=express-hello', title: 'Express', text: 'A server you can send requests to: routes, JSON, middleware.' },
-        ],
-      },
-      {
-        title: 'Notebooks: the languages and frameworks',
-        note: 'Read-at-your-pace notes for each piece of the stack.',
-        items: [
-          'notebook:web-development',
-          'notebook:html',
-          'notebook:css',
-          'notebook:javascript',
-          'notebook:typescript',
-          'notebook:react',
-          'notebook:nextjs',
-          'notebook:nodejs',
-          'notebook:express',
-          'notebook:mongodb',
-        ],
-      },
-      {
-        title: 'Notebooks: computer science basics',
-        note: 'The ideas underneath: data, networks, the operating system, algorithms.',
-        items: ['notebook:dbms', 'notebook:networks', 'notebook:os', 'notebook:linux', 'notebook:dsa'],
-      },
-      {
         title: 'Your first project',
+        note: 'After HTML and CSS: put a page you made on the internet, with a real link.',
         project: true,
         items: ['chapter:first-ship'],
+      },
+      {
+        title: 'Practise any subject',
+        note: 'Write the code and run it right here — examples to change, exercises that check your work.',
+        items: [{ href: '/playground', title: 'Playground', text: 'HTML & CSS, JavaScript, React, Express and TypeScript, running in your browser.' }],
+      },
+      {
+        title: 'Go deeper: computer science',
+        note: 'The ideas underneath, for when you’re curious: the operating system, and data structures & algorithms.',
+        items: ['notebook:os', 'notebook:dsa'],
       },
     ],
   },
@@ -352,9 +331,20 @@ export function splitRef(ref: Ref): [kind: string, id: string] | undefined {
   return [ref.slice(0, i), ref.slice(i + 1)];
 }
 
-/** Every chapter id a stage mentions: its layers' chapters, then the chapters in its groups. */
+/** What a subject holds, as stage references: its parts (every topic), notebooks, chapters and practice. */
+export const subjectRefs = (sub: Subject): Ref[] => [
+  ...sub.sections.map((x): Ref => `part:${x.part}`),
+  ...(sub.notebooks ?? []).map((b): Ref => `notebook:${b}`),
+  ...(sub.chapters ?? []).map((c): Ref => `chapter:${c}`),
+  ...(sub.practice ?? []).map((d): Ref => ({ href: d.href, title: d.title })),
+];
+
+/** Every item a stage holds, in order: its subjects' contents, then its groups. */
+export const stageRefs = (s: Stage): Ref[] => [...(s.subjects ?? []).flatMap(subjectRefs), ...s.groups.flatMap((g) => g.items)];
+
+/** Every chapter id a stage mentions: its layers' chapters, then the chapters in its subjects and groups. */
 export function stageChapterIds(s: Stage): string[] {
-  const ids = [...s.layers.map((l) => l.chapter), ...s.groups.flatMap((g) => g.items.map(splitRef)).flatMap((r) => (r?.[0] === 'chapter' ? [r[1]] : []))];
+  const ids = [...s.layers.map((l) => l.chapter), ...stageRefs(s).map(splitRef).flatMap((r) => (r?.[0] === 'chapter' ? [r[1]] : []))];
   return [...new Set(ids)];
 }
 

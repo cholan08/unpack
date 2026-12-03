@@ -8,16 +8,16 @@
 /* milestone rail */
 .capstone-rail {
   display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 12px;
-  border-bottom: 1px solid var(--line); scrollbar-width: thin;
+  border-bottom: 2px solid var(--edge); scrollbar-width: thin;
 }
 .capstone-step-btn {
   flex: none; display: flex; align-items: center; gap: 8px;
   height: 36px; padding: 0 12px; border-radius: 10px;
-  background: var(--surface); border: 1px solid var(--line);
+  background: var(--surface); border: 2px solid var(--edge);
   font: 550 13px var(--font-sans); color: var(--ink-2); white-space: nowrap; cursor: pointer;
   transition: border-color 0.15s, background-color 0.15s, color 0.15s;
 }
-.capstone-step-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+.capstone-step-btn:hover { color: var(--ink); }
 .capstone-step-btn[data-state='current'] { border-color: var(--warn); background: var(--warn-soft); color: var(--ink); font-weight: 650; }
 .capstone-step-btn[data-state='done'] { border-color: var(--ok-line); background: var(--ok-soft); color: var(--ok); }
 .capstone-step-n { font: 600 11px var(--font-mono); opacity: 0.75; }
@@ -25,7 +25,7 @@
 
 /* milestone card */
 .capstone-card {
-  background: var(--surface); border: 1px solid var(--line);
+  background: var(--surface); border: 2px solid var(--edge);
   border-radius: var(--radius-xl); padding: 28px 30px;
   display: flex; flex-direction: column; gap: 24px; box-shadow: var(--shadow-1);
 }
@@ -35,7 +35,7 @@
 .capstone-goal { font-size: 16.5px; line-height: 1.6; color: var(--ink); margin: 0; padding-left: 14px; border-left: 3px solid var(--warn); }
 
 .capstone-why {
-  background: var(--warn-soft); border: 1px solid var(--warn-line);
+  background: var(--warn-soft); border: 2px solid var(--edge);
   border-radius: var(--radius); padding: 14px 16px;
   display: flex; flex-direction: column; gap: 6px;
 }
@@ -45,8 +45,8 @@
 
 /* commands */
 .capstone-commands { display: flex; flex-direction: column; gap: 10px; }
-.capstone-cmd-box { background: var(--stage-bg); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-.capstone-cmd-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 8px 6px 12px; background: var(--surface-3); border-bottom: 1px solid var(--line); }
+.capstone-cmd-box { background: var(--stage-bg); border: 2px solid var(--edge); border-radius: var(--radius); overflow: hidden; }
+.capstone-cmd-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 8px 6px 12px; background: var(--surface-3); border-bottom: 2px solid var(--edge); }
 .capstone-cmd-title { font-size: 12.5px; font-weight: 600; display: flex; align-items: center; gap: 6px; color: var(--ink-2); }
 .capstone-cmd-code { margin: 0; padding: 12px 14px; font-family: var(--font-mono); font-size: 13px; line-height: 1.6; white-space: pre-wrap; color: var(--ink); }
 
@@ -56,21 +56,19 @@
   position: relative;
   display: flex; align-items: flex-start; gap: 12px;
   padding: 12px 14px; background: var(--surface);
-  border: 1px solid var(--line); border-radius: var(--radius);
+  border: 2px solid var(--edge); border-radius: var(--radius);
   cursor: pointer; transition: border-color 0.15s, background-color 0.15s;
 }
-.capstone-check-item:hover { border-color: var(--line-strong); }
 .capstone-check-item:focus-within { border-color: var(--focus); }
 .capstone-check-item[data-checked] { background: color-mix(in srgb, var(--ok-soft) 70%, var(--surface)); border-color: var(--ok-line); }
 .capstone-check-item input { position: absolute; opacity: 0; width: 0; height: 0; }
 .capstone-checkbox {
   width: 20px; height: 20px; border-radius: 6px;
-  border: 1.5px solid var(--line-strong); flex-shrink: 0; margin-top: 1px;
-  display: grid; place-items: center; background: var(--surface); color: #fff;
+  border: 1.5px solid var(--edge); flex-shrink: 0; margin-top: 1px;
+  display: grid; place-items: center; background: var(--surface); color: var(--on-tone);
 }
 .capstone-check-item[data-checked] .capstone-checkbox { border-color: var(--ok); background: var(--ok); }
-[data-theme='dark'] .capstone-check-item[data-checked] .capstone-checkbox { color: #141210; }
 .capstone-check-label { display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; line-height: 1.5; }
-.capstone-sample-output { margin: 0; padding: 6px 9px; background: var(--stage-bg); border: 1px solid var(--line-soft); border-radius: 7px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.capstone-sample-output { margin: 0; padding: 6px 9px; background: var(--stage-bg); border: 2px solid var(--edge); border-radius: 7px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
 
 .capstone-nav { display: flex; gap: 10px; align-items: center; margin-top: 4px; }

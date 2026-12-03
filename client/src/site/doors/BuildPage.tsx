@@ -191,7 +191,7 @@ function PlanView({ plan, name, ai, onAsk }: { plan: Plan; name: string; ai: boo
         </Link>
       </header>
 
-      <ol className="dr-rows">
+      <ol className="dr-rows pb">
         {plan.rows.map((r) => (
           <li key={r.chapter.id}>
             <PlanRowLink r={r} start={plan.start?.chapter.id === r.chapter.id} />

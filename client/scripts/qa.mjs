@@ -7,7 +7,7 @@
  *         npm run qa            → all courses
  *         npm run qa -- mern event-loop,cors   → some lessons of one course
  *         npm run qa -- manual                 → only the Manual (contents + every chapter)
- *         npm run qa -- doors                  → only the Manual home (six stages), every stage page, the three doors (Explore, Build, Path) and the tools (Playground, Planner)
+ *         npm run qa -- doors                  → only the Manual home (six stages), every stage page, every Fundamentals subject, the three doors (Explore, Build, Path) and the tools (Playground, Planner)
  * Env:    QA_BASE=http://localhost:5280
  *         QA_CHANNEL=msedge   (use an installed Edge/Chrome when Playwright's own browser isn't downloaded)
  */
@@ -313,7 +313,7 @@ if (!onlyLessons && !manualOnly) {
       const wide = await page.evaluate(() => {
         const out = [];
         if (document.documentElement.scrollWidth > window.innerWidth + 1) out.push(`page scrolls sideways (${document.documentElement.scrollWidth}px)`);
-        for (const el of document.querySelectorAll('.dr-head, .dr-toolbar, .dr-feed > *, .dr-ideas, .dr-build-grid > *, .dr-rows, .dr-next, .dr-stage, .dr-doors-grid > *, .dr-trail, .dr-ship, .lv-ladder, .lv-bins, .st-stage, .sg-head, .sg-item, .sg-layer, .sg-pager, .pg-app, .pg-bar, .pl-steps, .pl-slot, .pl-board, .pl-tree, .pl-plan'))
+        for (const el of document.querySelectorAll('.dr-head, .dr-toolbar, .dr-feed > *, .dr-ideas, .dr-build-grid > *, .dr-rows, .dr-next, .dr-stage, .dr-doors-grid > *, .dr-trail, .dr-ship, .lv-ladder, .lv-bins, .st-stage, .sg-head, .sg-item, .sg-layer, .sg-pager, .fd-card, .fd-continue, .sj-head, .sj-how, .sj-topic, .sj-box, .pg-app, .pg-bar, .pl-steps, .pl-slot, .pl-board, .pl-tree, .pl-plan'))
           if (el.getBoundingClientRect().right > window.innerWidth + 1) out.push(`${el.className.split(' ')[0]} runs off the screen`);
         return out;
       });
@@ -352,6 +352,18 @@ if (!onlyLessons && !manualOnly) {
       console.log(`✗ / at ${width}px\n    the map links ${stagePaths.length} stage pages, expected 6`);
     }
     for (const path of stagePaths) await door(path);
+    // Fundamentals: every subject page, found from the stage page, with every topic's docs open
+    await page.goto(`${base}/stage/fundamentals`, { waitUntil: 'networkidle' });
+    const subjectPaths = [...new Set(await page.$$eval('a[href^="/fundamentals/"]', (as) => as.map((a) => new URL(a.href).pathname)))];
+    if (subjectPaths.length < 11) {
+      issues++;
+      console.log(`✗ /stage/fundamentals at ${width}px\n    links ${subjectPaths.length} subject pages, expected 11`);
+    }
+    for (const path of subjectPaths)
+      await door(path, async () => {
+        await page.$$eval('.sj-act[aria-expanded="false"]', (bs) => bs.forEach((b) => b.click()));
+        await page.waitForTimeout(150);
+      });
 
     // the two tools. The Playground runs code in a sandboxed frame: a React exercise is checked,
     // an Express server answers a request. The Planner draws from the build chosen on /build above.

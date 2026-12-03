@@ -35,7 +35,7 @@
 /* the numbers */
 .about-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0; padding: 6px; }
 .about-facts div { padding: 14px 16px; display: flex; flex-direction: column-reverse; gap: 2px; }
-.about-facts div + div { border-left: 1px solid var(--line); }
+.about-facts div + div { border-left: 2px dashed color-mix(in srgb, var(--edge) 30%, transparent); }
 .about-facts dt { font-size: 12.5px; color: var(--muted); }
 .about-facts-course { grid-column: span 2; }
 .about-facts-course dd { font-size: 17px !important; line-height: 1.25; }
@@ -55,7 +55,8 @@
   font-weight: 700;
   color: var(--bg);
   background: linear-gradient(135deg, var(--client), var(--server) 60%, var(--data));
-  box-shadow: var(--shadow-2);
+  border: 2px solid var(--edge);
+  box-shadow: 0 4px 0 var(--edge);
 }
 .about-maker-text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .about-maker-text h2 { font-size: 28px; letter-spacing: -0.025em; line-height: 1.1; }

@@ -134,7 +134,7 @@ export function PathPage() {
                       : 'Every chapter in this stage is still being written. Until then, the path carries on below.'}
                   </p>
                 )}
-                <ol className="dr-steps">
+                <ol className="dr-steps pb">
                   {g.steps.map((s) => (
                     <li key={s.chapter.id}>
                       <StepLink s={s} />

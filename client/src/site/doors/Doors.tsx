@@ -76,7 +76,7 @@ function ExploreDoor() {
   }, [all]);
   const ch = pick && getChapter(pick.chapter);
   return (
-    <article className="dr-door" data-tone="net">
+    <article className="dr-door pb" data-tone="net">
       <DoorHead to="/explore" icon={Telescope} name="Explore" words="“How does ___ work?”" />
       <p className="dr-door-lede">A feed of questions you can almost answer. Guess, peek, then watch it happen.</p>
       {pick && ch ? (
@@ -111,7 +111,7 @@ function BuildDoor() {
     navigate(text.trim() ? `/build?q=${encodeURIComponent(text.trim())}` : '/build');
   };
   return (
-    <article className="dr-door" data-tone="warn">
+    <article className="dr-door pb" data-tone="warn">
       <DoorHead to="/build" icon={Hammer} name="Your idea" words="“I want to build ___”" />
       <p className="dr-door-lede">Describe an idea, or pick one. See the chapters it needs, in order, and where to start.</p>
       {mine ? (
@@ -161,7 +161,7 @@ function PathDoor() {
   const progress = useProgress();
   const path = useMemo(() => pathOf(progress), [progress]);
   return (
-    <article className="dr-door" data-tone="ok">
+    <article className="dr-door pb" data-tone="ok">
       <DoorHead to="/path" icon={Route} name="Path" words="“Teach me from zero”" />
       <p className="dr-door-lede">One guided route from knowing nothing to shipping products. Only the next three steps are lit.</p>
       <ol className="dr-door-steps">

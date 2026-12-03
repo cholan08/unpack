@@ -37,6 +37,7 @@ import { COURSES, lessonEntries, type LessonEntry } from '@/content/registry';
 import { PILLARS, getPillar } from '@/content/pillars';
 import { CHAPTERS, chapterNum, getPart, statusLabel } from '@/content/manual';
 import { STAGES, stageHref, stageNum } from '@/content/stages';
+import { SUBJECTS, subjectHref } from '@/content/fundamentals';
 import { COMMON_ERRORS } from '@/content/courses/mern/commonErrors';
 import { NOTEBOOKS, COVER_ID } from '@/content/notebooks/registry';
 import { TECH_SHEETS } from '../techpack/data';
@@ -132,6 +133,16 @@ export function pageItems(course: Course | undefined): Item[] {
         st.icon,
         `stage ${st.name} ${st.job} ${st.question} ${st.layers.map((l) => l.name).join(' ')}`.toLowerCase(),
         `${st.job}: ${st.question}`,
+      ),
+    ),
+    ...SUBJECTS.map((sub) =>
+      page(
+        `subject-${sub.id}`,
+        `${sub.name} · Fundamentals`,
+        subjectHref(sub),
+        sub.icon,
+        `fundamentals subject learn basics ${sub.name} ${sub.tagline}`.toLowerCase(),
+        `${sub.tagline}. Every topic: a live diagram, handwritten notes and the official docs.`,
       ),
     ),
     page('manual', 'The Manual', '/manual', BookOpen, 'manual book chapters contents table problems building blocks how things work craft products', 'Every problem a product meets, one chapter each: how it works, the ways to solve it, the modern way, and a build of your own.', 'b'),

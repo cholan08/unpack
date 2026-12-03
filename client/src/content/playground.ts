@@ -131,6 +131,9 @@ button { font: inherit; padding: 6px 14px; margin-right: 6px; border-radius: 8px
 button:hover { background: #f0ece6; }
 `;
 
+/** In a check: every CSS rule the learner wrote (style.css), skipping the Playground's own base styles. */
+const RULES = '[...document.styleSheets].slice(1).flatMap((s) => [...s.cssRules]).filter((r) => r instanceof CSSStyleRule)';
+
 export const EXAMPLES: Example[] = [
   /* ───────────────────────── HTML & CSS ───────────────────────── */
   {
@@ -270,6 +273,282 @@ document.querySelector('#plus').addEventListener('click', () => {
     learn: ['lesson:events', 'lesson:dom-manipulation', 'chapter:interact'],
   },
 
+  {
+    id: 'html-links-images',
+    runtime: 'web',
+    kind: 'exercise',
+    title: 'Links, lists and images',
+    summary: 'A heading outline, a list, an image with alt text and a link to another page.',
+    task: 'Give the page one <h1>, two <h2> sections, a list with at least three items, an image with alt text and a width and height, and a link to about.html. (There’s no loaf.jpg here, so the browser shows your alt text instead — just as a screen reader would read it.)',
+    files: {
+      'index.html': `<!-- Asha's Bakery: build the page below -->
+
+<!-- 1. one h1 -->
+
+<!-- 2. an h2 "Our breads", then a list of three breads -->
+
+<!-- 3. an image: src="images/loaf.jpg", with alt, width and height -->
+
+<!-- 4. an h2 "About", then a link to about.html -->
+`,
+      'style.css': `body { font-family: Georgia, serif; max-width: 560px; margin: 24px auto; }
+img { display: block; max-width: 100%; height: auto; background: #f3ece2; }
+`,
+      'script.js': '',
+    },
+    checks: [
+      { label: 'One <h1>', run: "__cm.$$('h1').length === 1" },
+      { label: 'At least two <h2> sections', run: "__cm.$$('h2').length >= 2" },
+      { label: 'A list with three or more items', run: "__cm.$$('ul > li, ol > li').length >= 3" },
+      { label: 'An image with real alt text', run: "__cm.$$('img').some((i) => (i.getAttribute('alt') || '').trim().length > 3)" },
+      { label: 'The image has a width and a height', run: "__cm.$$('img').some((i) => i.hasAttribute('width') && i.hasAttribute('height'))" },
+      { label: 'A link to about.html', run: "__cm.$$('a[href]').some((a) => a.getAttribute('href').replace(/^\\.\\//, '') === 'about.html' && a.textContent.trim().length > 0)" },
+    ],
+    learn: ['lesson:html-content', 'notebook:html'],
+  },
+  {
+    id: 'html-form',
+    runtime: 'web',
+    kind: 'exercise',
+    title: 'A pre-order form',
+    summary: 'Labels, names, the right input types and built-in validation.',
+    task: 'Build Saturday’s pre-order form: name (name="name"), email, number of loaves (1 to 6) and a pickup date. Every input needs a label and a name; use the right types; name and email are required. Then press Order with the form empty.',
+    files: {
+      'index.html': `<h1>Pre-order for Saturday</h1>
+
+<form action="/orders" method="post">
+  <!-- your four labelled inputs go here -->
+
+  <button>Order</button>
+</form>
+`,
+      'style.css': `body { font-family: system-ui, sans-serif; max-width: 420px; margin: 24px auto; }
+form { display: grid; gap: 6px; }
+label { margin-top: 8px; font-weight: 600; }
+input { font: inherit; padding: 8px; }
+button { font: inherit; margin-top: 14px; padding: 8px 14px; }
+`,
+      'script.js': '',
+    },
+    checks: [
+      { label: 'Four inputs, each with a label', run: "__cm.$$('form input').length >= 4 && __cm.$$('form input').every((i) => (i.id && document.querySelector('label[for=\"' + i.id + '\"]')) || i.closest('label'))" },
+      { label: 'Every input has a name', run: "__cm.$$('form input').length >= 4 && __cm.$$('form input').every((i) => i.name)" },
+      { label: 'An email field (type="email")', run: "!!__cm.$('form input[type=email]')" },
+      { label: 'Loaves: a number from 1 to 6', run: "(() => { const n = __cm.$('form input[type=number]'); return !!n && n.min === '1' && n.max === '6'; })()" },
+      { label: 'A pickup date (type="date")', run: "!!__cm.$('form input[type=date]')" },
+      { label: 'Name and email are required', run: "(() => { const e = __cm.$('form input[type=email]'); const n = __cm.$('form input[name=name]'); return !!e && e.required && !!n && n.required; })()" },
+    ],
+    learn: ['lesson:html-forms', 'notebook:html'],
+  },
+  {
+    id: 'html-semantic',
+    runtime: 'web',
+    kind: 'exercise',
+    title: 'Fix the div soup',
+    summary: 'The same page, rebuilt with header, nav, main, footer and a real button.',
+    task: 'This page is all <div>s. Rebuild it with a <header> (holding the h1 and a <nav> with the links), one <main>, a <footer>, and turn the clickable “Order” div into a real <button>. Then press Tab and see the button get focus.',
+    files: {
+      'index.html': `<div class="top">
+  <h1>Asha's Bakery</h1>
+  <div class="links">
+    <a href="#menu">Menu</a>
+    <a href="#visit">Visit</a>
+  </div>
+</div>
+<div class="content">
+  <h2>Saturday pre-orders</h2>
+  <p>Order by Friday 6 pm, collect from 8 am.</p>
+  <div class="btn" onclick="order()">Order</div>
+</div>
+<div class="bottom">© 2026 Asha's Bakery</div>
+`,
+      'style.css': `body { font-family: system-ui, sans-serif; max-width: 560px; margin: 24px auto; }
+.btn, button { display: inline-block; font: inherit; padding: 8px 16px; border-radius: 8px; border: 1px solid #b4441c; background: #b4441c; color: white; cursor: pointer; }
+a { margin-right: 12px; }
+`,
+      'script.js': `function order() {
+  console.log('Ordered!');
+}
+`,
+    },
+    checks: [
+      { label: 'A <header> holding the h1', run: "!!__cm.$('header h1')" },
+      { label: 'A <nav> with the links', run: "__cm.$$('nav a').length >= 2" },
+      { label: 'Exactly one <main>', run: "__cm.$$('main').length === 1" },
+      { label: 'A <footer>', run: "!!__cm.$('footer')" },
+      { label: 'Order is a real <button>', run: "/order/i.test(__cm.text('main button'))" },
+      { label: 'No clickable divs left', run: "__cm.$$('div[onclick]').length === 0" },
+    ],
+    learn: ['lesson:html-semantic', 'notebook:html'],
+  },
+  {
+    id: 'css-style-page',
+    runtime: 'web',
+    kind: 'exercise',
+    title: 'Style the bakery page',
+    summary: 'Fonts on body, a brand colour in a custom property, and a reusable class.',
+    task: 'In style.css: set font-family, line-height and color on body; declare --brand on :root and use it with var(--brand) for the h1’s colour; make .price bold.',
+    files: {
+      'index.html': `<h1>Asha's Bakery</h1>
+<p>Fresh bread every morning, baked in Pune since 2019.</p>
+<ul>
+  <li>Sourdough — <span class="price">₹180</span></li>
+  <li>Rye — <span class="price">₹160</span></li>
+</ul>
+`,
+      'style.css': `/* 1. body: font-family, line-height, color */
+
+/* 2. :root { --brand: … } and use it on h1 */
+
+/* 3. .price: bold */
+`,
+      'script.js': '',
+    },
+    checks: [
+      { label: 'body sets font-family, line-height and color', run: `${RULES}.some((r) => r.selectorText === 'body' && r.style.fontFamily && r.style.lineHeight && r.style.color)` },
+      { label: '--brand is declared on :root', run: "getComputedStyle(document.documentElement).getPropertyValue('--brand').trim() !== ''" },
+      { label: 'The h1 uses var(--brand)', run: `${RULES}.some((r) => /\\bh1\\b/.test(r.selectorText) && /var\\(--brand\\)/.test(r.style.color))` },
+      { label: 'Both prices are bold', run: "__cm.$$('.price').length >= 2 && __cm.$$('.price').every((e) => Number(getComputedStyle(e).fontWeight) >= 600)" },
+    ],
+    learn: ['lesson:css-intro', 'notebook:css'],
+  },
+  {
+    id: 'css-box-card',
+    runtime: 'web',
+    kind: 'exercise',
+    title: 'Size the card',
+    summary: 'box-sizing, padding and auto margins: exactly 320px, centred.',
+    task: 'The card should be exactly 320px wide on screen, padding and border included, and centred on the page. Right now it’s wider than that. Fix it without changing the padding or the border.',
+    files: {
+      'index.html': `<div class="card">
+  <h2>Sourdough</h2>
+  <p>Slow-fermented for 24 hours. Crisp crust, open crumb.</p>
+</div>
+`,
+      'style.css': `.card {
+  width: 320px;
+  padding: 24px;
+  border: 2px solid #ddd5c8;
+  border-radius: 12px;
+  background: #fffaf3;
+}
+`,
+      'script.js': '',
+    },
+    checks: [
+      { label: 'box-sizing is border-box', run: "__cm.style('.card', 'boxSizing') === 'border-box'" },
+      { label: 'The card is 320px wide on screen', run: "Math.round(__cm.$('.card').getBoundingClientRect().width) === 320" },
+      { label: 'The padding is still 24px', run: "__cm.style('.card', 'paddingLeft') === '24px'" },
+      { label: 'It is centred', run: "(() => { const r = __cm.$('.card').getBoundingClientRect(); return r.left > 16 && Math.abs(r.left - (document.documentElement.clientWidth - r.right)) <= 2; })()" },
+    ],
+    learn: ['lesson:box-model', 'notebook:css'],
+  },
+  {
+    id: 'css-flex-nav',
+    runtime: 'web',
+    kind: 'exercise',
+    title: 'A navbar with flexbox',
+    summary: 'Logo left, links right, everything vertically centred.',
+    task: 'Make .nav a flex container with the logo on the left and the links on the right, vertically centred. Put the links in a row, 16px apart.',
+    files: {
+      'index.html': `<nav class="nav">
+  <a class="logo" href="/">Asha's Bakery</a>
+  <ul class="links">
+    <li><a href="/menu">Menu</a></li>
+    <li><a href="/visit">Visit</a></li>
+    <li><a href="/order">Order</a></li>
+  </ul>
+</nav>
+`,
+      'style.css': `.nav {
+  padding: 12px 16px;
+  background: #2b2620;
+  border-radius: 12px;
+}
+.logo { color: white; font-weight: 700; font-size: 1.2rem; text-decoration: none; }
+.links { list-style: none; margin: 0; padding: 0; }
+.links a { color: #f3ece2; }
+`,
+      'script.js': '',
+    },
+    checks: [
+      { label: '.nav is a flex container', run: "__cm.style('.nav', 'display') === 'flex'" },
+      { label: 'Logo on the left, links on the right', run: "(() => { const n = __cm.$('.nav').getBoundingClientRect(), l = __cm.$('.logo').getBoundingClientRect(), u = __cm.$('.links').getBoundingClientRect(); return l.left - n.left < 40 && n.right - u.right < 40 && u.left > l.right; })()" },
+      { label: 'Vertically centred', run: "__cm.style('.nav', 'alignItems') === 'center'" },
+      { label: 'The links sit in a row', run: "(() => { const li = __cm.$$('.links li'); return __cm.style('.links', 'display') === 'flex' && Math.abs(li[0].getBoundingClientRect().top - li[2].getBoundingClientRect().top) < 2; })()" },
+      { label: '16px between the links', run: "__cm.style('.links', 'columnGap') === '16px'" },
+    ],
+    learn: ['lesson:flexbox', 'notebook:css'],
+  },
+  {
+    id: 'css-grid-gallery',
+    runtime: 'web',
+    kind: 'exercise',
+    title: 'A card gallery with grid',
+    summary: 'auto-fill and minmax(): responsive columns with one line of CSS.',
+    task: 'Lay out .gallery with grid: as many columns of at least 160px as fit, sharing the leftover space, with a 16px gap. Then drag the divider to make the preview narrower and watch the columns change.',
+    files: {
+      'index.html': `<div class="gallery">
+  <div class="card">Sourdough</div>
+  <div class="card">Rye</div>
+  <div class="card">Seeded</div>
+  <div class="card">Focaccia</div>
+  <div class="card">Brioche</div>
+  <div class="card">Baguette</div>
+</div>
+`,
+      'style.css': `.gallery {
+  /* your grid here */
+}
+.card { padding: 28px 16px; border-radius: 12px; background: #e8f0ff; border: 2px solid #3b6fd8; font-weight: 600; text-align: center; }
+`,
+      'script.js': '',
+    },
+    checks: [
+      { label: '.gallery is a grid', run: "__cm.style('.gallery', 'display') === 'grid'" },
+      { label: 'repeat(auto-fill, minmax(160px, 1fr))', run: `${RULES}.some((r) => r.selectorText === '.gallery' && /repeat\\(\\s*auto-(fill|fit)\\s*,\\s*minmax\\(\\s*160px\\s*,\\s*1fr\\s*\\)\\s*\\)/.test(r.style.gridTemplateColumns))` },
+      { label: 'A 16px gap both ways', run: "__cm.style('.gallery', 'columnGap') === '16px' && __cm.style('.gallery', 'rowGap') === '16px'" },
+    ],
+    learn: ['lesson:css-grid', 'notebook:css'],
+  },
+  {
+    id: 'css-responsive',
+    runtime: 'web',
+    kind: 'exercise',
+    title: 'Make it work on a phone',
+    summary: 'From a fixed desktop layout to mobile-first with one media query.',
+    task: 'This page was built for a desktop only. Make it mobile-first: replace the fixed width on .page with a max-width, give .cards one column by default, and switch to three columns from 800px up with a min-width media query.',
+    files: {
+      'index.html': `<div class="page">
+  <h1>Asha's Bakery</h1>
+  <div class="cards">
+    <div class="card">Sourdough</div>
+    <div class="card">Rye</div>
+    <div class="card">Seeded</div>
+  </div>
+</div>
+`,
+      'style.css': `.page {
+  width: 960px;
+  margin: 0 auto;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.card { padding: 28px 16px; border-radius: 12px; background: #fdf0e6; border: 2px solid #b4441c; }
+`,
+      'script.js': '',
+    },
+    checks: [
+      { label: 'No fixed width on .page (use max-width)', run: `!${RULES}.some((r) => r.selectorText === '.page' && /px$/.test(r.style.width)) && ${RULES}.some((r) => r.selectorText === '.page' && r.style.maxWidth)` },
+      { label: 'Nothing scrolls sideways', run: 'document.documentElement.scrollWidth <= document.documentElement.clientWidth' },
+      { label: 'One column by default', run: `!${RULES}.some((r) => r.selectorText === '.cards' && /repeat\\(3|1fr 1fr 1fr/.test(r.style.gridTemplateColumns))` },
+      { label: 'Three columns from 800px up', run: "[...document.styleSheets].slice(1).flatMap((s) => [...s.cssRules]).some((m) => m instanceof CSSMediaRule && /min-width:\\s*800px/.test(m.conditionText) && [...m.cssRules].some((r) => r.selectorText === '.cards' && /repeat\\(3|1fr 1fr 1fr/.test(r.style.gridTemplateColumns)))" },
+    ],
+    learn: ['lesson:responsive', 'notebook:css'],
+  },
   /* ───────────────────────── JavaScript ───────────────────────── */
   {
     id: 'js-values',

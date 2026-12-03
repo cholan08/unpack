@@ -96,7 +96,12 @@ Keyboard: `←/→` step · `Space` play/pause · `Home/End` · `?` shortcuts.
 
 ## 4. Visual language
 
-**Design direction — "Studio":** a calm, neutral canvas so the diagrams carry the colour. Colour is meaning (role colours), never decoration; chrome recedes. One look across every page, light and dark.
+**Design direction — "Paper blocks on a desk"** (whole UI since 2026-12-03, VISION §7 #12): every page is built from the same objects as the lesson diagrams. Cards and panels are paper blocks — a cream face, a 2px ink outline and hatched, extruded sides; controls are inked keys that rise on hover and press flat on click; the page is the desk. Colour is meaning (role colours), never decoration: a block's sides are hatched in its tone. One look across every page, light and dark.
+
+**The UI primitives** (`base.css`, details in its comments):
+- `.card` / `.pb` — a paper block. Its face keeps the light palette in both themes (in dark mode a card stays cream on the dark desk, like a diagram). The sides are drawn in CSS (`::before`, clipped to the real extrusion), so any element can be one. Knobs: `--pb-dx` / `--pb-dy` / `--pb-r`; `.pb--sm` for rows and tight grids; `.pb--ghost` for planned things (dashed outline, no paper). Keep ~16px around a block, never `overflow: hidden` on it, and use `box-shadow: inset 5px 0 0 var(--tone), var(--pb-shadow)` for a tone strip (not a thick border).
+- `.plat` — a platform: the same outline and sides, but the face follows the theme (chrome on the desk: the sidebar's next step, the frame around a live stage, the progress report).
+- Inked controls — `.btn`, `.field`, `.pill`, `.badge`, `kbd`, `.bar`, `.seg-ctl` use `--edge` (ink in light, warm grey on the dark desk) and hard shadows (`--shadow-*` are inked, not blurred). Text on a solid tone fill uses `--on-tone`.
 
 **Fonts:** Bricolage Grotesque (headings), Inter (UI/body), JetBrains Mono (code, numbers, labels). Handwriting (Caveat, Kalam) appears only where it *is* the content: Notebooks and the Handnote notepad.
 

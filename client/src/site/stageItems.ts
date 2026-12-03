@@ -6,7 +6,7 @@
 import { CHAPTERS, getChapter, statusLabel } from '@/content/manual';
 import { COURSES, findEntry, lessonEntries } from '@/content/registry';
 import { NOTEBOOKS, getNotebook, writtenPages } from '@/content/notebooks/registry';
-import { STAGES, splitRef, stageChapterIds, type Ref, type Stage } from '@/content/stages';
+import { STAGES, splitRef, stageChapterIds, stageRefs, type Ref, type Stage } from '@/content/stages';
 import { SKILL_TRACKS } from './skillpack/data';
 import { chapterHref } from './manual/shared';
 
@@ -99,25 +99,24 @@ export function resolveRef(ref: Ref): StageItem | undefined {
 /** How much a stage holds, counted the way a learner would: chapters (layers included), lessons, notebooks. */
 export function stageCounts(s: Stage) {
   const lessons = new Set<string>();
-  let notebooks = 0;
-  for (const g of s.groups)
-    for (const ref of g.items) {
-      const r = splitRef(ref);
-      if (!r) continue;
-      if (r[0] === 'notebook') notebooks++;
-      if (r[0] === 'lesson' || r[0] === 'part') resolveRef(ref)?.lessons?.forEach((l) => lessons.add(l.id));
-    }
-  return { chapters: stageChapterIds(s).length, lessons: lessons.size, notebooks };
+  const notebooks = new Set<string>();
+  for (const ref of stageRefs(s)) {
+    const r = splitRef(ref);
+    if (!r) continue;
+    if (r[0] === 'notebook') notebooks.add(r[1]);
+    if (r[0] === 'lesson' || r[0] === 'part') resolveRef(ref)?.lessons?.forEach((l) => lessons.add(l.id));
+  }
+  return { chapters: stageChapterIds(s).length, lessons: lessons.size, notebooks: notebooks.size };
 }
 
-/** The projects a stage ends with (groups marked `project`), for the flags on the map. */
+/** The projects a stage holds (groups marked `project`), for the flags on the map. */
 export const stageProjects = (s: Stage) => s.groups.filter((g) => g.project).flatMap((g) => g.items.map(resolveRef)).filter((x): x is StageItem => !!x);
 
 /** Dev only: what no stage mentions yet, so nothing gets lost when the template changes. */
 export function unplaced() {
-  const refs = new Set(STAGES.flatMap((s) => [...s.layers.map((l) => `chapter:${l.chapter}`), ...s.groups.flatMap((g) => g.items.map(refKey))]));
+  const refs = new Set(STAGES.flatMap((s) => [...s.layers.map((l) => `chapter:${l.chapter}`), ...stageRefs(s).map(refKey)]));
   const lessonsIn = new Set(
-    STAGES.flatMap((s) => s.groups.flatMap((g) => g.items))
+    STAGES.flatMap(stageRefs)
       .filter((r) => typeof r === 'string' && (r.startsWith('lesson:') || r.startsWith('part:')))
       .flatMap((r) => resolveRef(r)?.lessons?.map((l) => l.id) ?? []),
   );
@@ -132,6 +131,7 @@ export function unplaced() {
 export function stageOfPath(pathname: string): Stage | undefined {
   const m = pathname.match(/^\/stage\/([^/]+)/);
   if (m) return STAGES.find((s) => s.id === m[1]);
+  if (pathname.startsWith('/fundamentals/')) return STAGES.find((s) => s.subjects);
   for (const s of STAGES)
     for (const id of stageChapterIds(s)) {
       const c = getChapter(id);

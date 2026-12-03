@@ -130,7 +130,7 @@ function ChapterView({ ch }: { ch: Chapter }) {
             {lessons.length === 1 ? 'One visual lesson' : `${lessons.length} visual lessons`} — watch the idea move, step by step, with the real code beside it.
             {prog.done > 0 && ` You’ve finished ${prog.done} of ${prog.ready}.`}
           </p>
-          <ol className="syl-list mn-lessons">
+          <ol className="syl-list pb mn-lessons">
             {lessons.map((e, i) => (
               <li key={e.stub.id}>
                 <LessonCard course={course!} e={e} n={i + 1} />
@@ -250,7 +250,7 @@ function ChapterView({ ch }: { ch: Chapter }) {
       node: (
         <>
           <p className="mn-lede">Questions worth chasing once the basics click. Open one when you’re curious.</p>
-          <div className="mn-deeper">
+          <div className="mn-deeper pb">
             {w.deeper.map((d) => (
               <details key={d.q} className="mn-deep">
                 <summary>
@@ -405,7 +405,7 @@ function ChapterView({ ch }: { ch: Chapter }) {
 
               <nav className="mn-pager" aria-label="Chapters">
                 {prev ? (
-                  <Link to={chapterHref(prev)} className="mn-pager-a" data-dir="prev">
+                  <Link to={chapterHref(prev)} className="mn-pager-a pb pb--sm" data-dir="prev">
                     <ArrowLeft size={16} />
                     <span>
                       <span className="mn-small">Chapter {chapterNum(prev.id)}</span>
@@ -416,7 +416,7 @@ function ChapterView({ ch }: { ch: Chapter }) {
                   <span />
                 )}
                 {next && (
-                  <Link to={chapterHref(next)} className="mn-pager-a" data-dir="next">
+                  <Link to={chapterHref(next)} className="mn-pager-a pb pb--sm" data-dir="next">
                     <span>
                       <span className="mn-small">Chapter {chapterNum(next.id)}</span>
                       <strong>{next.title}</strong>
@@ -497,7 +497,7 @@ function QuestionSec({ ch, w, ai, loading }: { ch: Chapter; w?: ChapterWriting; 
       ) : loading ? (
         <p className="mn-lede">Loading the chapter…</p>
       ) : (
-        <div className="mn-unwritten card">
+        <div className="mn-unwritten card pb--ghost">
           <strong>This chapter is being written.</strong>
           <p>
             {chapterLessons(ch).length
@@ -778,7 +778,7 @@ function PromptBox({ text }: { text: string }) {
     );
   };
   return (
-    <div className="mn-prompt">
+    <div className="mn-prompt pb">
       <header>
         <span>
           <Bot size={14} /> Your prompt

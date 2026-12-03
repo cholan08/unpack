@@ -216,14 +216,14 @@ function BriefView({ brief }: { brief: Brief }) {
           </ol>
 
           <nav className="mn-pager" aria-label="Briefs">
-            <Link to="/briefs" className="mn-pager-a" data-dir="prev">
+            <Link to="/briefs" className="mn-pager-a pb pb--sm" data-dir="prev">
               <span>
                 <span className="mn-small">All briefs</span>
                 <strong>Problem briefs</strong>
               </span>
             </Link>
             {next && (
-              <Link to={`/briefs/${next.id}`} className="mn-pager-a" data-dir="next">
+              <Link to={`/briefs/${next.id}`} className="mn-pager-a pb pb--sm" data-dir="next">
                 <span>
                   <span className="mn-small">Next, with less help · {SUPPORT[next.support].label}</span>
                   <strong>{next.title}</strong>

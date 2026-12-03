@@ -123,7 +123,7 @@ export function ReviewPage() {
             </article>
           </div>
         ) : (
-          <div className="review-finished">
+          <div className="review-finished pb">
             <div className="review-finish-badge">
               <Check size={28} />
             </div>

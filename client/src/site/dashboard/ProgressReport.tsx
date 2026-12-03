@@ -91,12 +91,12 @@ export function ProgressReport({ course }: { course: Course }) {
   const gatesPassed = r.gateList.filter((g) => g.passed).length;
 
   return (
-    <section className="pr" data-tone={tone} aria-label="Your progress report">
+    <section className="pr plat" data-tone={tone} aria-label="Your progress report">
       <div className="pr-aura" aria-hidden />
       <div className="pr-main">
         {/* left: who you are, and where you left off */}
         <div className="pr-left">
-          <Link to="#levels" className="pr-hero pr-glass" aria-label={`Level ${levels.current.level.n}, ${levels.current.level.name}. See every level.`}>
+          <Link to="#levels" className="pr-hero pr-glass pb" aria-label={`Level ${levels.current.level.n}, ${levels.current.level.name}. See every level.`}>
             <LevelGauge n={levels.ladder.length} current={levels.current.level.n} />
             <span className="pr-hero-row">
               <span className="pr-hero-n">{levels.current.level.n}</span>
@@ -190,7 +190,7 @@ export function ProgressReport({ course }: { course: Course }) {
           <ol className="pr-offers">
             {upcoming.map((e) => (
               <li key={e.stub.id}>
-                <Link to={`/${course.id}/${e.stub.id}`} className="pr-offer" data-tone={e.part.tone}>
+                <Link to={`/${course.id}/${e.stub.id}`} className="pr-offer pb pb--sm" data-tone={e.part.tone}>
                   <span className="pr-offer-head">
                     <span className="pr-offer-ring" aria-hidden>
                       <Play size={13} />
@@ -247,7 +247,7 @@ function Tile({
   children?: React.ReactNode;
 }) {
   return (
-    <Link to={to} className={`pr-tile${feature ? ' pr-tile--feature' : ' pr-glass'}`} title={title} aria-label={`${label}: ${value}${unit ? ` ${unit.replace('/', 'of ')}` : ''}. ${title}.`}>
+    <Link to={to} className={`pr-tile pb${feature ? ' pr-tile--feature' : ' pr-glass'}`} title={title} aria-label={`${label}: ${value}${unit ? ` ${unit.replace('/', 'of ')}` : ''}. ${title}.`}>
       <span className="pr-ico" aria-hidden>
         <Icon size={17} />
       </span>
@@ -268,7 +268,7 @@ function Tile({
 function ContinueTile({ t }: { t: ReturnType<typeof continueTarget> }) {
   if (!t || t.kind === 'start' || !t.lesson) {
     return (
-      <Link to="/stage/fundamentals" className="pr-tile pr-glass pr-cont">
+      <Link to="/stage/fundamentals" className="pr-tile pr-glass pr-cont pb">
         <span className="pr-ico" aria-hidden>
           <Play size={16} />
         </span>
@@ -283,7 +283,7 @@ function ContinueTile({ t }: { t: ReturnType<typeof continueTarget> }) {
   }
   const step = t.kind === 'resume' ? Math.max(1, t.step ?? 1) : 0;
   return (
-    <Link to={t.href} className="pr-tile pr-glass pr-cont" data-tone={t.part?.tone}>
+    <Link to={t.href} className="pr-tile pr-glass pr-cont pb" data-tone={t.part?.tone}>
       <span className="pr-ico" aria-hidden>
         <Clock size={16} />
       </span>

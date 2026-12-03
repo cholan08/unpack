@@ -21,6 +21,7 @@ import { MentorButton } from '@/site/MentorDock';
 import { courseDone } from '@/site/learner';
 import { GlossaryProvider, Rich } from './RichText';
 import { Glide, Ring } from '@/site/ui';
+import { TopicMore } from '@/site/fundamentals/TopicMore';
 import { Callout, Changes, Check as CheckBlock, CodeBlock, Detail, Legend, Metrics } from './parts';
 import './player.css';
 
@@ -253,7 +254,7 @@ export function LessonPlayer({ course, lesson }: { course: Course; lesson: Lesso
                   courseId={course.id}
                   stepKey={s}
                 />
-                {finished && <Finish course={course} next={next} />}
+                {finished && <Finish course={course} next={next} lessonId={lesson.id} />}
               </article>
             ) : (
               <Cover lesson={lesson} part={`${entry.part.num} · ${entry.part.title}`} pos={`Lesson ${idxInPart} of ${partLessons.length}`} saved={saved} go={go} />
@@ -491,7 +492,7 @@ function Cover({
   );
 }
 
-function Finish({ course, next }: { course: Course; next?: ReturnType<typeof nextReady> }) {
+function Finish({ course, next, lessonId }: { course: Course; next?: ReturnType<typeof nextReady>; lessonId: string }) {
   const progress = useProgress();
   const dash = useDash();
   const c = courseDone(course, progress);
@@ -519,6 +520,7 @@ function Finish({ course, next }: { course: Course; next?: ReturnType<typeof nex
           )}
         </p>
       </div>
+      <TopicMore lessonId={lessonId} />
       {next ? (
         <Link className="finish-next" to={`/${course.id}/${next.stub.id}`}>
           <span className="eyebrow">Up next · {next.part.title}</span>
