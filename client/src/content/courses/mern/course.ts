@@ -769,6 +769,7 @@ export default defineCourse({
           needs: ['sql-tables'],
           minutes: 12,
           level: 'beginner',
+          interactive: true,
           summary: 'Ask questions of your data: SELECT, WHERE, ORDER BY and LIMIT, then counting and grouping with COUNT and GROUP BY.',
         },
         {
@@ -785,6 +786,7 @@ export default defineCourse({
           needs: ['sql-write'],
           minutes: 12,
           level: 'beginner',
+          interactive: true,
           summary: 'Foreign keys link tables: one-to-many and many-to-many, INNER and LEFT JOIN, and why we split data across tables at all.',
         },
       ],
@@ -1572,5 +1574,9 @@ export default defineCourse({
     npm: { term: 'npm', def: 'Node’s package manager, installed with Node. It installs packages from the npm registry into node_modules/, records them in package.json, and runs the project’s scripts.' },
     'package-json': { term: 'package.json', def: 'A project’s ID card: its name, version, module type, scripts (npm run dev) and the packages it depends on, with version ranges.' },
     semver: { term: 'Semantic versioning', def: 'Versions written MAJOR.MINOR.PATCH: a patch fixes bugs, a minor adds features without breaking anything, a major may break your code. ^1.4.2 allows any 1.x.x from 1.4.2; ~1.4.2 only 1.4.x.' },
+    'primary-key': { term: 'Primary key', def: 'The column (or columns) that identifies each row: unique and never NULL. Other tables point at rows by their primary key.' },
+    constraint: { term: 'Constraint', def: 'A rule the database enforces on every write, whichever program makes it: NOT NULL, UNIQUE, CHECK (…), DEFAULT, PRIMARY KEY, REFERENCES.' },
+    'sql-injection': { term: 'SQL injection', def: 'An attack where user input is glued into an SQL string and runs as code, e.g. ’ OR ’1’=’1. Prevented by passing values as parameters ($1, ?), never inside the SQL text.' },
+    'foreign-key': { term: 'Foreign key', def: 'A column that holds another table’s primary key (orders.customer_id → customers.id). With REFERENCES, the database rejects links to rows that don’t exist.' },
   },
 });
