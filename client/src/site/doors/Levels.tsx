@@ -13,7 +13,7 @@ import { CHAPTERS, MANUAL_PARTS, chapterNum, chaptersIn } from '@/content/manual
 import { earnLevels, useProgress } from '@/lib/progress';
 import { toast } from '@/lib/toast';
 import { chapterTone } from '../manual/shared';
-import { levelsOf, nextStep, type LevelState } from './levels';
+import { levelsOf, nextStep, type LevelState } from './levelState';
 import { viewOf } from './model';
 import './levels.css';
 

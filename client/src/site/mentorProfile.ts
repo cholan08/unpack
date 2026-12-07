@@ -6,7 +6,7 @@
 import { COURSES, getCourse, lessonEntries } from '@/content/registry';
 import type { useProgress } from '@/lib/progress';
 import { continueTarget } from './learner';
-import { levelsOf, nextStep } from './doors/levels';
+import { levelsOf, nextStep } from './doors/levelState';
 
 type Store = ReturnType<typeof useProgress>;
 
