@@ -17,7 +17,7 @@ import { lessonEntries } from '@/content/registry';
 import { CHAPTERS } from '@/content/manual';
 import { useDash, useDueReviews, useGates, useProgress, useShips } from '@/lib/progress';
 import { continueTarget, courseDone } from '../learner';
-import { levelsOf, nextStep } from '../doors/levels';
+import { levelsOf, nextStep } from '../doors/levelState';
 import { viewOf } from '../doors/model';
 import './report.css';
 

@@ -175,10 +175,11 @@
       must(sel).click();
       return true;
     },
-    /** Type into an input the way a person does: React sees it too. */
+    /** Type into an input the way a person does: React sees it too.
+     *  No el.focus(): this frame is sandboxed, and focusing without a click
+     *  logs a focus-without-user-activation violation. The input event is enough. */
     type: function (sel, value) {
       var el = must(sel);
-      el.focus();
       nativeValue(el, value);
       el.dispatchEvent(new Event('input', { bubbles: true }));
       el.dispatchEvent(new Event('change', { bubbles: true }));
