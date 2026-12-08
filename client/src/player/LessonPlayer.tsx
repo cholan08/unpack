@@ -22,6 +22,7 @@ import { courseDone } from '@/site/learner';
 import { GlossaryProvider, Rich } from './RichText';
 import { Glide, Ring } from '@/site/ui';
 import { TopicMore } from '@/site/fundamentals/TopicMore';
+import { LessonNotes } from '@/site/notebooks/LessonNotes';
 import { Callout, Changes, Check as CheckBlock, CodeBlock, Detail, Legend, Metrics } from './parts';
 import './player.css';
 
@@ -521,6 +522,7 @@ function Finish({ course, next, lessonId }: { course: Course; next?: ReturnType<
         </p>
       </div>
       <TopicMore lessonId={lessonId} />
+      <LessonNotes lessonId={lessonId} />
       {next ? (
         <Link className="finish-next" to={`/${course.id}/${next.stub.id}`}>
           <span className="eyebrow">Up next · {next.part.title}</span>

@@ -5,7 +5,7 @@
  */
 import { SUBJECTS, TOPICS, subjectHref, type Doc, type Subject } from '@/content/fundamentals';
 import { COURSES } from '@/content/registry';
-import { getNotebook } from '@/content/notebooks/registry';
+import { noteLinks, type NoteLink } from '@/content/notebooks/registry';
 import type { useProgress } from '@/lib/progress';
 
 type Store = ReturnType<typeof useProgress>;
@@ -14,12 +14,7 @@ const course = COURSES[0];
 /** Every gate that exists (gates/<partId>.ts), found without loading them. */
 const GATES = new Set(Object.keys(import.meta.glob('../../content/courses/mern/gates/*.ts')).map((p) => p.split('/').pop()!.replace(/\.ts$/, '')));
 
-export interface NoteLink {
-  title: string;
-  href: string;
-  /** The page has been written; until then it's shown as "coming". */
-  written: boolean;
-}
+export type { NoteLink };
 
 export interface TopicView {
   id: string;
@@ -59,19 +54,6 @@ export interface SubjectView {
   gates: { part: string; title: string; passed: boolean }[];
 }
 
-function notesOf(refs: string[] = []): NoteLink[] {
-  return refs.flatMap((ref) => {
-    const [bookId, pageId] = ref.split('/');
-    const book = getNotebook(bookId);
-    const page = book?.pages.find((p) => p.id === pageId);
-    if (!book || !page) {
-      if (import.meta.env.DEV) console.warn(`[fundamentals] notes "${ref}" is not a notebook page`);
-      return [];
-    }
-    return [{ title: page.title, href: `/notebooks/${book.id}/${page.id}`, written: page.written }];
-  });
-}
-
 export function subjectView(subject: Subject, progress: Store): SubjectView {
   let n = 0;
   const sections: SectionView[] = subject.sections.flatMap((sec) => {
@@ -93,7 +75,7 @@ export function subjectView(subject: Subject, progress: Store): SubjectView {
         ready: !!course.lessons[stub.id],
         done: !!lp?.done,
         updated: lp?.updated ?? 0,
-        notes: notesOf(extras.notes),
+        notes: noteLinks(extras.notes, 'fundamentals'),
         docs: extras.docs ?? [],
       };
     });
