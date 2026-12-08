@@ -1,27 +1,29 @@
 /**
- * One stage of the Manual (/stage/<id>): everything in it, in the order to meet it.
+ * One stage of the Manual (/stage/<id>): what's in it, and nothing else.
  *
- *   the six stages as a strip (you are here) → the stage's question → its production layers →
- *   its subjects, if it has them (Fundamentals: fundamentals/SubjectGrid.tsx) → each group from
- *   content/stages.ts as a grid of cards → previous / next stage.
+ *   the six stages as a strip (you are here) → the stage's question →
+ *     Fundamentals: the subject cards (fundamentals/SubjectGrid.tsx)
+ *     Build, Ship, Protect, Survive: the layer cards — each opens its layer page (LayerPage.tsx)
+ *     Plan (no layers): its topics
+ *   → the stage's own topics, if it has them as well ("while you build") → its project → previous / next stage.
  *
- * Nothing here is written by hand: add or move an item in content/stages.ts and this page follows.
+ * Nothing here is written by hand: content/stages.ts decides what appears.
  */
 import { useEffect, useRef } from 'react';
 import { Link, useParams } from 'react-router';
 import { ArrowLeft, ArrowRight, Check, ChevronRight, Flag } from 'lucide-react';
-import { STAGES, getStage, stageHref, stageNum, type Group, type Ref, type Stage } from '@/content/stages';
+import { LAYERS, STAGES, getStage, layerHref, stageHref, stageNum, type Stage } from '@/content/stages';
 import { getChapter } from '@/content/manual';
 import { useProgress } from '@/lib/progress';
-import { COURSES } from '@/content/registry';
 import { chapterHref } from './manual/shared';
-import { KIND_LABEL, refKey, resolveRef, stageCounts, type StageItem } from './stageItems';
 import { NotFound } from './NotFound';
 import { SubjectGrid } from './fundamentals/SubjectGrid';
+import { topicsView } from './fundamentals/model';
+import { TopicList } from './fundamentals/TopicList';
 import './stage-page.css';
+import './fundamentals/fundamentals.css';
 
-const course = COURSES[0];
-const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
+const pad = (n: number) => String(n).padStart(2, '0');
 
 function Strip({ current }: { current: Stage }) {
   const ref = useRef<HTMLElement>(null);
@@ -55,27 +57,48 @@ function Strip({ current }: { current: Stage }) {
   );
 }
 
-function Layers({ s }: { s: Stage }) {
+/** The stage's layers as cards: number, name, what it is, how many topics, how many done. */
+function LayerGrid({ s }: { s: Stage }) {
+  const progress = useProgress();
   if (!s.layers.length) return null;
   return (
-    <section className="sg-sec" aria-labelledby="sg-layers-h">
-      <header className="sg-sec-head">
-        <h2 id="sg-layers-h">The layers</h2>
-        <p>
-          Layers {s.layers[0].n}–{s.layers[s.layers.length - 1].n} of the 13 a production app stands on. Each opens the chapter that teaches it.
-        </p>
-      </header>
-      <ol className="sg-layers">
-        {s.layers.map((l) => {
-          const c = getChapter(l.chapter);
+    <section className="sg-sec fd" aria-labelledby="sg-layers-h">
+      <h2 id="sg-layers-h" className="sr-only">
+        The layers
+      </h2>
+      <ol className="fd-grid">
+        {LAYERS.filter((l) => l.stage.id === s.id).map((l) => {
+          const v = topicsView(l.topics, progress);
+          const complete = v.ready > 0 && v.done === v.ready;
+          const pct = v.ready ? Math.round((v.done / v.ready) * 100) : 0;
           return (
-            <li key={l.n}>
-              <Link to={c ? chapterHref(c) : stageHref(s)} className="sg-layer card">
-                <span className="sg-layer-n">{String(l.n).padStart(2, '0')}</span>
-                <span className="sg-layer-t">
-                  <strong>{l.name}</strong>
-                  <span>{l.plain}</span>
-                  {c && <em>Chapter: {c.title}</em>}
+            <li key={l.id}>
+              <Link to={layerHref(l)} className="fd-card card" data-tone={s.tone} data-complete={complete || undefined}>
+                <span className="fd-card-top">
+                  <span className="fd-num" aria-hidden>
+                    {pad(l.n)}
+                  </span>
+                  <span className="fd-layer">Layer {l.n} of 13</span>
+                  {complete && (
+                    <span className="fd-done">
+                      <Check size={12} strokeWidth={3} /> Done
+                    </span>
+                  )}
+                </span>
+                <strong className="fd-name">{l.name}</strong>
+                <span className="fd-tag">{l.plain}</span>
+                <span className="fd-foot">
+                  <span className="fd-count">{l.topics.length} topics</span>
+                  {v.done > 0 && (
+                    <span className="fd-prog">
+                      <span className="bar bar--sm" aria-hidden>
+                        <i style={{ width: `${pct}%` }} />
+                      </span>
+                      <span>
+                        {v.done}/{v.ready}
+                      </span>
+                    </span>
+                  )}
                 </span>
               </Link>
             </li>
@@ -86,73 +109,46 @@ function Layers({ s }: { s: Stage }) {
   );
 }
 
-function Missing({ r }: { r: Ref }) {
-  if (!import.meta.env.DEV) return null;
+/** The stage's own topics: all of Plan, or "while you build" under Build's layers. */
+function StageTopics({ s }: { s: Stage }) {
+  const progress = useProgress();
+  if (!s.topics?.length) return null;
+  const v = topicsView(s.topics, progress);
+  const titled = s.layers.length > 0;
   return (
-    <li className="sg-missing" data-missing>
-      Missing: <code>{refKey(r)}</code> points at nothing — fix it in content/stages.ts
-    </li>
+    <section className="sg-sec sj-main" aria-labelledby="sg-topics-h">
+      {titled ? (
+        <header className="sg-sec-head">
+          <h2 id="sg-topics-h">While you build</h2>
+          <p>How you work in every layer.</p>
+        </header>
+      ) : (
+        <h2 id="sg-topics-h" className="sr-only">
+          Topics
+        </h2>
+      )}
+      <TopicList topics={v.topics} label={titled ? 'While you build' : `${s.name} topics`} />
+    </section>
   );
 }
 
-function Card({ it, done }: { it: StageItem; done: (id: string) => boolean }) {
-  const finished = it.lessons?.filter((l) => done(l.id)).length ?? 0;
-  const many = it.kind === 'part';
+function Project({ s }: { s: Stage }) {
+  const c = s.project ? getChapter(s.project) : undefined;
+  if (!c) return null;
   return (
-    <li className="sg-item card" data-kind={it.kind} data-done={(it.lessons?.length && finished === it.lessons.length) || undefined}>
-      <Link to={it.href} className="sg-item-main">
-        <span className="sg-kind">{KIND_LABEL[it.kind]}</span>
-        <strong className="sg-item-t">{it.title}</strong>
-        {it.text && <span className="sg-item-x">{it.text}</span>}
-        <span className="sg-item-meta">
-          {it.meta}
-          {it.lessons && it.lessons.length > 0 && finished > 0 && (
-            <>
-              {' · '}
-              <b>
-                {finished}/{it.lessons.length} done
-              </b>
-            </>
-          )}
+    <section className="sg-sec" aria-label="The project">
+      <Link to={chapterHref(c)} className="fd-continue plat" data-tone={s.tone}>
+        <span className="fd-continue-t">
+          <em>
+            <Flag size={12} aria-hidden /> Project
+          </em>
+          <strong>{c.title}</strong>
+          <span>{c.question}</span>
+        </span>
+        <span className="btn btn--tone btn--sm">
+          Open <ArrowRight size={14} />
         </span>
       </Link>
-      {many && it.lessons && (
-        <ol className="sg-lessons">
-          {it.lessons.map((l) => (
-            <li key={l.id}>
-              {l.ready ? (
-                <Link to={l.href} data-done={done(l.id) || undefined}>
-                  {done(l.id) ? <Check size={12} strokeWidth={3} aria-label="done" /> : <span className="sg-dot" aria-hidden />}
-                  {l.title}
-                </Link>
-              ) : (
-                <span className="sg-soon">
-                  <span className="sg-dot" aria-hidden />
-                  {l.title} <em>soon</em>
-                </span>
-              )}
-            </li>
-          ))}
-        </ol>
-      )}
-    </li>
-  );
-}
-
-function GroupSection({ g, i, done }: { g: Group; i: number; done: (id: string) => boolean }) {
-  const items = g.items.map((r) => [r, resolveRef(r)] as const);
-  if (!items.some(([, it]) => it) && !import.meta.env.DEV) return null; // no empty rooms
-  if (!g.items.length) return null;
-  const id = `sg-g${i}`;
-  return (
-    <section className="sg-sec" data-project={g.project || undefined} aria-labelledby={id}>
-      <header className="sg-sec-head">
-        <h2 id={id}>
-          {g.project && <Flag size={17} aria-hidden />} {g.title}
-        </h2>
-        {g.note && <p>{g.note}</p>}
-      </header>
-      <ul className="sg-grid">{items.map(([r, it]) => (it ? <Card key={it.key} it={it} done={done} /> : <Missing key={refKey(r)} r={r} />))}</ul>
     </section>
   );
 }
@@ -160,7 +156,6 @@ function GroupSection({ g, i, done }: { g: Group; i: number; done: (id: string) 
 export function StagePage() {
   const { stageId } = useParams();
   const s = getStage(stageId);
-  const progress = useProgress();
   useEffect(() => {
     if (s) document.title = `Stage ${stageNum(s)} · ${s.name} — Code Manual`;
   }, [s]);
@@ -169,8 +164,6 @@ export function StagePage() {
   const prev = STAGES[n - 1];
   const next = STAGES[n + 1];
   const Icon = s.icon;
-  const c = stageCounts(s);
-  const done = (id: string) => !!progress.lessons[`${course?.id}/${id}`]?.done;
 
   return (
     <main className="sg" data-tone={s.tone}>
@@ -192,25 +185,18 @@ export function StagePage() {
           <div>
             <span className="eyebrow">
               Stage {n} of {STAGES.length - 1} · {s.job}
+              {s.layers.length > 0 && ` · layers ${s.layers[0].n}–${s.layers[s.layers.length - 1].n}`}
             </span>
             <h1 className="page-title">{s.name}</h1>
             <p className="sg-q">“{s.question}”</p>
             <p className="page-lede">{s.text}</p>
-            <ul className="sg-facts" aria-label="In this stage">
-              {s.subjects && <li>{plural(s.subjects.length, 'subject')}</li>}
-              {s.layers.length > 0 && <li>{plural(s.layers.length, 'layer')}</li>}
-              <li>{plural(c.chapters, 'chapter')}</li>
-              {c.lessons > 0 && <li>{plural(c.lessons, 'lesson')}</li>}
-              {c.notebooks > 0 && <li>{plural(c.notebooks, 'notebook')}</li>}
-            </ul>
           </div>
         </header>
 
-        <Layers s={s} />
         <SubjectGrid stage={s} />
-        {s.groups.map((g, i) => (
-          <GroupSection key={g.title} g={g} i={i} done={done} />
-        ))}
+        <LayerGrid s={s} />
+        <StageTopics s={s} />
+        <Project s={s} />
 
         <nav className="sg-pager" aria-label="Stages">
           {prev ? (
@@ -233,13 +219,7 @@ export function StagePage() {
               <ArrowRight size={16} />
             </Link>
           ) : (
-            <Link to="/briefs" className="sg-pager-a sg-pager-a--next card">
-              <span>
-                <em>You’ve seen every stage</em>
-                Solve a real client’s problem
-              </span>
-              <ArrowRight size={16} />
-            </Link>
+            <span />
           )}
         </nav>
       </div>

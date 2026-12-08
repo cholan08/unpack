@@ -316,7 +316,7 @@ if (!onlyLessons && !manualOnly && !notesOnly) {
       const wide = await page.evaluate(() => {
         const out = [];
         if (document.documentElement.scrollWidth > window.innerWidth + 1) out.push(`page scrolls sideways (${document.documentElement.scrollWidth}px)`);
-        for (const el of document.querySelectorAll('.dr-head, .dr-toolbar, .dr-feed > *, .dr-ideas, .dr-build-grid > *, .dr-rows, .dr-next, .dr-stage, .dr-doors-grid > *, .dr-trail, .dr-ship, .lv-ladder, .lv-bins, .st-stage, .sg-head, .sg-item, .sg-layer, .sg-pager, .fd-card, .fd-continue, .sj-head, .sj-how, .sj-topic, .sj-box, .pg-app, .pg-bar, .pl-steps, .pl-slot, .pl-board, .pl-tree, .pl-plan'))
+        for (const el of document.querySelectorAll('.dr-head, .dr-toolbar, .dr-feed > *, .dr-ideas, .dr-build-grid > *, .dr-rows, .dr-next, .dr-stage, .dr-doors-grid > *, .dr-trail, .dr-ship, .lv-ladder, .lv-bins, .st-stage, .sg-head, .sg-pager, .fd-card, .fd-continue, .sj-head, .sj-topic, .pg-app, .pg-bar, .pl-steps, .pl-slot, .pl-board, .pl-tree, .pl-plan'))
           if (el.getBoundingClientRect().right > window.innerWidth + 1) out.push(`${el.className.split(' ')[0]} runs off the screen`);
         return out;
       });

@@ -15,7 +15,7 @@ const course = COURSES[0];
 const partOf = (lessonId: string) => course?.parts.find((p) => p.lessons.some((l) => l.id === lessonId));
 
 if (import.meta.env.DEV) {
-  const fundamentals = new Set(SUBJECTS.flatMap((s) => s.sections.map((sec) => sec.part)));
+  const fundamentals = new Set(SUBJECTS.flatMap((s) => (s.sections ?? []).map((sec) => sec.part)));
   for (const [lessonId, refs] of Object.entries(LESSON_NOTES)) {
     const part = partOf(lessonId);
     if (!part) console.warn(`[lessonNotes] "${lessonId}" is not a lesson in course.ts`);

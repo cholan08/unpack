@@ -110,11 +110,11 @@ export function stageCounts(s: Stage) {
 }
 
 /** The projects a stage holds (groups marked `project`), for the flags on the map. */
-export const stageProjects = (s: Stage) => s.groups.filter((g) => g.project).flatMap((g) => g.items.map(resolveRef)).filter((x): x is StageItem => !!x);
+export const stageProjects = (s: Stage) => (s.project ? [resolveRef(`chapter:${s.project}`)].filter((x): x is StageItem => !!x) : []);
 
 /** Dev only: what no stage mentions yet, so nothing gets lost when the template changes. */
 export function unplaced() {
-  const refs = new Set(STAGES.flatMap((s) => [...s.layers.map((l) => `chapter:${l.chapter}`), ...stageRefs(s).map(refKey)]));
+  const refs = new Set(STAGES.flatMap((s) => stageRefs(s).map(refKey)));
   const lessonsIn = new Set(
     STAGES.flatMap(stageRefs)
       .filter((r) => typeof r === 'string' && (r.startsWith('lesson:') || r.startsWith('part:')))

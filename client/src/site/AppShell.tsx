@@ -29,8 +29,7 @@ import {
 } from 'lucide-react';
 import { COURSES } from '@/content/registry';
 import { PILLARS } from '@/content/pillars';
-import { LAYERS, STAGES, stageHref, stageNum } from '@/content/stages';
-import { getChapter } from '@/content/manual';
+import { LAYERS, STAGES, layerHref, stageHref, stageNum } from '@/content/stages';
 import type { Tone } from '@/engine/types';
 import { useDueReviews, useProgress } from '@/lib/progress';
 import { useMediaQuery } from '@/lib/media';
@@ -43,7 +42,6 @@ import { Glide, Logo, Ring } from './ui';
 import { goHint, MOD_KEY } from './Hotkeys';
 import { MAKER } from './AboutPage';
 import { LevelCard } from './doors/Levels';
-import { chapterHref } from './manual/shared';
 import { stageOfPath } from './stageItems';
 
 // kept here too: pages import the topic icons from the shell
@@ -140,10 +138,9 @@ function StackMenu() {
       {open && (
         <ol id="side-stack" className="side-stack" aria-label="The 13 production layers">
           {LAYERS.map((l) => {
-            const c = getChapter(l.chapter);
             return (
               <li key={l.n}>
-                <Link to={c ? chapterHref(c) : stageHref(l.stage)} className="side-item" data-tone={l.stage.tone} title={`${l.stage.name} · ${l.plain}`}>
+                <Link to={layerHref(l)} className="side-item" data-tone={l.stage.tone} title={`${l.stage.name} · ${l.plain}`}>
                   <span className="side-ico side-num">{String(l.n).padStart(2, '0')}</span>
                   <span className="side-label">{l.name}</span>
                 </Link>

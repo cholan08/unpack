@@ -2,28 +2,33 @@
  * STAGE 0 · FUNDAMENTALS — every subject a developer needs, and the topics inside each one.
  *
  *   /stage/fundamentals           the subjects, as cards, in the recommended order (all open)
- *   /fundamentals/<subject>       one subject: its topics in order, section by section
+ *   /fundamentals/<subject>       one subject: its topics, in order — nothing else
  *
- * A topic is one lesson of the course, learned in three moves:
- *   1 Learn  the live diagram (the lesson itself, content/courses/mern/lessons/<id>.ts)
- *   2 Notes  the handwritten notes for it (a notebook page, content/notebooks/<book>/pages/<page>.ts)
- *   3 Docs   the official reference, for when you build
+ * A topic is learned for understanding, concept by concept (VISION §7 #13):
+ *   the idea      one sentence: what you should understand
+ *   the concepts  the ideas inside it, in the order to understand them
+ *   1 Learn       the live diagram that teaches it (a lesson, content/courses/mern/lessons/<id>.ts)
+ *   2 Notes       the handwritten notes for it (a notebook page, content/notebooks/<book>/pages/<page>.ts)
+ *   3 Docs        the official reference, for when you build
  *
  * Fundamentals teaches the subjects. Stages 1–5 (Plan → Survive) are where they're put to work on a
- * real product, and where the 13 production layers live — so every subject ends with "where you'll use it".
+ * real product.
  *
  * ─────────────────────────────────────────────────────────────────────────────────────────────────
  * THIS FILE IS A TEMPLATE — how to add something
  * ─────────────────────────────────────────────────────────────────────────────────────────────────
- * A topic        add the lesson to its part in course.ts — every lesson of a subject's parts is a topic,
- *                in course order. Then give it notes and docs in TOPICS below.
- * A section      add `{ part: '<part id>' }` to the subject's sections (title optional: the part's title).
  * A subject      add an entry to SUBJECTS, in the order a learner should meet it.
+ * Its topics     two ways (Python shows the new one; the others still use the old one until re-planned):
+ *                · `topics` — each topic written out here: id, title, idea, concepts, and `learn`
+ *                  (the lesson that teaches it, optionally at a step: several topics may share a lesson).
+ *                  A topic with no lesson yet shows "live diagram coming" (no empty rooms).
+ *                · `sections` — `{ part: '<part id>' }`: every lesson of that course part is a topic, in
+ *                  course order; its notes and docs go in TOPICS below (by lesson id).
  * Notes          'book/page' — a page listed in that notebook. Until the page is written, the topic
- *                shows "notes coming" instead of a link (no empty rooms).
+ *                shows "notes coming" instead of a link.
  * Docs           official documentation only, and check that every link opens before adding it.
  *
- * AI drafted the subjects, notes and docs; the owner reviews them.
+ * AI drafted the subjects, concepts, notes and docs; the owner reviews them.
  */
 import { Atom, Braces, Database, GitBranch, Globe, Palette, Route, Server, ShieldCheck, SquareTerminal, FileCode2, Code, type LucideIcon } from 'lucide-react';
 import type { Tone } from '@/engine/types';
@@ -34,6 +39,27 @@ export interface Doc {
 }
 
 export interface TopicExtras {
+  /** Handwritten notes: notebook pages as 'book/page', in reading order. */
+  notes?: string[];
+  /** The official reference for this topic. */
+  docs?: Doc[];
+}
+
+/** One topic — of a subject, a layer or a stage — written out for understanding: the idea, then the concepts inside it. */
+export interface Topic {
+  /** Unique in its subject: the anchor on the subject page (#topic-<id>). */
+  id: string;
+  title: string;
+  /** What you should understand, in one sentence. */
+  idea: string;
+  /** The concepts inside the topic, in the order to understand them. */
+  concepts: string[];
+  /** The live diagram that teaches it: a lesson of course.ts, opened at a step (1-based) if given. */
+  learn?: { lesson: string; step?: number };
+  /** The Manual chapter that explains it as a whole problem (content/manual/chapters.ts). */
+  read?: string;
+  /** A tool page to do it in, e.g. the Planner. */
+  tool?: Doc;
   /** Handwritten notes: notebook pages as 'book/page', in reading order. */
   notes?: string[];
   /** The official reference for this topic. */
@@ -57,7 +83,10 @@ export interface Subject {
   canDo: string;
   icon: LucideIcon;
   tone: Tone;
-  sections: SubjectSection[];
+  /** The topics, written out (see the template notes above). When given, `sections` is not used. */
+  topics?: Topic[];
+  /** The topics as course parts: every lesson of each part is a topic. */
+  sections?: SubjectSection[];
   /** The notebooks that go with it (the whole book; topic pages are in TOPICS). */
   notebooks?: string[];
   /** Manual chapters that explain the ideas behind it (Part I: how things work). */
@@ -76,6 +105,7 @@ const react = (title: string, path: string): Doc => ({ title, href: `https://rea
 const pg = (title: string, page: string): Doc => ({ title, href: `https://www.postgresql.org/docs/current/${page}.html` });
 const mongo = (title: string, path: string): Doc => ({ title, href: `https://www.mongodb.com/docs/manual/${path}/` });
 const py = (title: string, page: string): Doc => ({ title, href: `https://docs.python.org/3/tutorial/${page}.html` });
+const pyLib = (title: string, page: string): Doc => ({ title, href: `https://docs.python.org/3/library/${page}.html` });
 const express = (title: string, path: string): Doc => ({ title, href: `https://expressjs.com/en/${path}/` });
 const gitBook = (title: string, page: string): Doc => ({ title, href: `https://git-scm.com/book/en/v2/${page}` });
 
@@ -88,7 +118,7 @@ export const SUBJECTS: Subject[] = [
     icon: SquareTerminal,
     tone: 'neutral',
     sections: [{ part: 'tools', title: 'Your setup' }],
-    notebooks: ['linux', 'vibe-coding'],
+    notebooks: ['linux', 'vibe-coding', 'os'],
     docs: [mdn('Setting up your environment (MDN)', 'Learn_web_development/Getting_started/Environment_setup'), { title: 'VS Code documentation', href: 'https://code.visualstudio.com/docs' }],
     usedIn: ['build-with-ai', 'debug', 'read-code'],
   },
@@ -247,12 +277,202 @@ export const SUBJECTS: Subject[] = [
   {
     id: 'python',
     name: 'Python',
-    tagline: 'A second language — and the door to AI and data',
-    canDo: 'Read and write Python, and see the same ideas — values, loops, functions, packages, an API — in a second language.',
+    tagline: 'A language that reads like plain English — and the door to AI and data',
+    canDo: 'Write Python programs that store data, decide, repeat, reuse code in functions, handle errors, work with files, model things as objects — and reason about how fast your code is.',
     icon: Code,
     tone: 'warn',
-    sections: [{ part: 'python', title: 'Python' }],
-    notebooks: ['python'],
+    topics: [
+      {
+        id: 'variables-types',
+        title: 'Variables & data types',
+        idea: 'A variable is a name that points at a value — and every value has a type that decides what you can do with it.',
+        concepts: [
+          'A variable is a name bound to a value with =',
+          'The value has the type, not the name',
+          'The basic types: int, float, str, bool and None',
+          'Ask a value what it is: type() and isinstance()',
+          'Dynamic typing: the same name can later point at a different type',
+          'Convert between types: int(), float(), str(), bool()',
+          'Mutable and immutable values',
+        ],
+        learn: { lesson: 'py-intro', step: 3 },
+        notes: ['python/variables-types'],
+        docs: [py('An informal introduction to Python', 'introduction'), pyLib('Built-in types', 'stdtypes')],
+      },
+      {
+        id: 'strings-numbers',
+        title: 'Strings & numbers',
+        idea: 'Numbers do arithmetic and strings hold text — each with its own operators, methods and surprises.',
+        concepts: [
+          'Arithmetic: + - * / // % **',
+          '/ always gives a float; // rounds down; % is the remainder',
+          'Floats are approximate: 0.1 + 0.2 is not exactly 0.3',
+          'A string is an immutable sequence: index it and slice it',
+          'f-strings put values into text',
+          'Everyday string methods: strip, split, join, replace, lower, upper',
+          'input() always returns a string',
+        ],
+        learn: { lesson: 'py-intro', step: 4 },
+        notes: ['python/strings-numbers'],
+        docs: [py('Numbers and text', 'introduction'), pyLib('String methods (built-in types)', 'stdtypes'), py('Floating-point arithmetic', 'floatingpoint')],
+      },
+      {
+        id: 'collections',
+        title: 'Lists, tuples, sets & dictionaries',
+        idea: 'Four ways to hold many values — and choosing the right one is about order, change and how you look things up.',
+        concepts: [
+          'List: ordered, and you can change it',
+          'Tuple: ordered, and fixed once made',
+          'Set: unique items, and a fast "is it in here?"',
+          'Dictionary: keys mapped to values; .get() for a key that may be missing',
+          'Indexing and slicing',
+          'Two names can point at the same list',
+          'Comprehensions: build one collection from another in a line',
+          'Which one to choose, and why',
+        ],
+        learn: { lesson: 'py-collections', step: 1 },
+        notes: ['python/collections'],
+        docs: [py('Data structures', 'datastructures')],
+      },
+      {
+        id: 'conditions',
+        title: 'Conditions',
+        idea: 'A program decides what to do by testing whether something is true.',
+        concepts: [
+          'Comparisons give True or False',
+          'if, elif and else',
+          'Indentation marks which lines belong to the block',
+          'Combine tests with and, or, not',
+          'Truthy and falsy: 0, "", [], {} and None count as false',
+          '== compares values; is checks for the same object',
+          'One-line choice: a if condition else b',
+          'match / case for many shapes of one value (Python 3.10+)',
+        ],
+        learn: { lesson: 'py-control', step: 1 },
+        notes: ['python/conditions'],
+        docs: [py('More control flow tools', 'controlflow')],
+      },
+      {
+        id: 'loops',
+        title: 'Loops',
+        idea: 'A loop repeats work — over every item in a collection, or until a condition stops it.',
+        concepts: [
+          'for goes over anything iterable: lists, strings, dicts, files',
+          'range() for counting',
+          'while repeats until its condition is false — make sure it becomes false',
+          'break leaves the loop; continue skips to the next round',
+          'enumerate() gives the position too; zip() walks two lists together',
+          'Loop over a dictionary with .items()',
+          'Don’t change a list while you loop over it',
+        ],
+        learn: { lesson: 'py-control', step: 4 },
+        notes: ['python/loops'],
+        docs: [py('More control flow tools', 'controlflow')],
+      },
+      {
+        id: 'functions',
+        title: 'Functions',
+        idea: 'A function gives a piece of work a name, so you can reuse it with different inputs and get a result back.',
+        concepts: [
+          'def names a piece of work',
+          'Parameters are the inputs; arguments are the values you pass',
+          'return gives a value back; print only shows it',
+          'Default values and keyword arguments',
+          'The mutable default trap: def add(item, items=[])',
+          'Scope: names inside a function are local',
+          'Functions are values: pass them to other functions',
+          'lambda, *args and **kwargs',
+        ],
+        learn: { lesson: 'py-control', step: 6 },
+        notes: ['python/functions'],
+        docs: [py('Defining functions (control flow tools)', 'controlflow')],
+      },
+      {
+        id: 'exceptions',
+        title: 'Exception handling',
+        idea: 'When something goes wrong Python raises an exception — you can read it, catch it, and recover.',
+        concepts: [
+          'An error stops the program: read the traceback from the bottom up',
+          'try / except catches it',
+          'Catch the specific exception, not everything',
+          'else runs when nothing failed; finally always runs',
+          'raise your own exception',
+          'The common ones: ValueError, TypeError, KeyError, IndexError, FileNotFoundError',
+        ],
+        learn: { lesson: 'py-control', step: 8 },
+        notes: ['python/exceptions'],
+        docs: [py('Errors and exceptions', 'errors'), pyLib('Built-in exceptions', 'exceptions')],
+      },
+      {
+        id: 'files',
+        title: 'File handling',
+        idea: 'Programs keep data after they stop by writing it to files — and read it back later.',
+        concepts: [
+          'open() and its modes: r (read), w (write, replaces), a (append)',
+          'with closes the file for you, even after an error',
+          'Read it all at once, or line by line',
+          'Say the encoding: open(path, encoding="utf-8")',
+          'Paths that work on every computer: pathlib',
+          'Save and load structured data with json',
+          'Tables of data with csv',
+        ],
+        learn: { lesson: 'py-packages', step: 7 },
+        notes: ['python/files'],
+        docs: [py('Reading and writing files', 'inputoutput'), pyLib('pathlib', 'pathlib'), pyLib('json', 'json'), pyLib('csv', 'csv')],
+      },
+      {
+        id: 'modules-packages',
+        title: 'Modules & packages',
+        idea: 'Code is split into files you import — your own, Python’s standard library, and packages other people wrote.',
+        concepts: [
+          'A module is a .py file; import it to use what’s inside',
+          'import x · from x import y · import x as z',
+          'The standard library: what comes with Python',
+          'if __name__ == "__main__": code that runs only when the file is run directly',
+          'A package is a folder of modules',
+          'pip installs packages from PyPI',
+          'A virtual environment keeps each project’s packages apart',
+          'Write the dependencies down: requirements.txt or pyproject.toml',
+        ],
+        learn: { lesson: 'py-packages', step: 1 },
+        notes: ['python/modules-packages'],
+        docs: [py('Modules', 'modules'), py('Virtual environments and packages', 'venv')],
+      },
+      {
+        id: 'oop',
+        title: 'Object-oriented programming',
+        idea: 'A class describes a kind of thing — its data and what it can do — and objects are the things made from it.',
+        concepts: [
+          'Everything in Python is an object',
+          'A class is the blueprint; an object (instance) is one thing made from it',
+          '__init__ sets up a new object; self is the object itself',
+          'Attributes hold its data; methods are what it can do',
+          'Inheritance: a class built on another; super()',
+          'Private by convention: a leading _name',
+          'Special methods: __str__, __repr__, __eq__',
+          'dataclasses for classes that mostly hold data',
+        ],
+        notes: ['python/oop'],
+        docs: [py('Classes', 'classes'), pyLib('dataclasses', 'dataclasses')],
+      },
+      {
+        id: 'dsa-basics',
+        title: 'Basics of DSA',
+        idea: 'Data structures are ways to hold data, algorithms are steps to solve a problem — and the right pair decides how fast your code is.',
+        concepts: [
+          'What a data structure is, and what an algorithm is',
+          'Big-O: how the work grows as the input grows',
+          'Lookups: in on a list checks every item; on a set or dict it’s about one step',
+          'Stack (last in, first out) and queue (first in, first out): list and collections.deque',
+          'Linear search and binary search',
+          'Sorting: sorted(), .sort() and key=',
+          'Recursion: a function that calls itself, with a base case',
+        ],
+        notes: ['python/dsa-basics', 'dsa/complexity'],
+        docs: [{ title: 'Sorting techniques (Python docs)', href: 'https://docs.python.org/3/howto/sorting.html' }, pyLib('collections (deque)', 'collections'), pyLib('bisect (binary search)', 'bisect')],
+      },
+    ],
+    notebooks: ['python', 'dsa'],
     docs: [py('The Python tutorial', 'index')],
     usedIn: ['ai', 'automate'],
   },
@@ -362,13 +582,6 @@ export const TOPICS: Record<string, TopicExtras> = {
   mongoose: { notes: ['mongodb/mongoose'], docs: [{ title: 'Schemas (Mongoose)', href: 'https://mongoosejs.com/docs/guide.html' }] },
   aggregation: { notes: ['mongodb/aggregation'], docs: [mongo('Aggregation (MongoDB)', 'aggregation')] },
   transactions: { notes: ['mongodb/transactions', 'dbms/transactions'], docs: [mongo('Transactions (MongoDB)', 'core/transactions')] },
-
-  /* Python */
-  'py-intro': { notes: ['python/meet-python'], docs: [py('An informal introduction to Python', 'introduction')] },
-  'py-control': { notes: ['python/control-flow'], docs: [py('More control flow tools', 'controlflow')] },
-  'py-collections': { notes: ['python/collections'], docs: [py('Data structures', 'datastructures')] },
-  'py-packages': { notes: ['python/packages-files'], docs: [py('Modules', 'modules'), py('Virtual environments and packages', 'venv'), py('Input and output', 'inputoutput')] },
-  'py-api': { notes: ['python/fastapi'], docs: [{ title: 'FastAPI: first steps', href: 'https://fastapi.tiangolo.com/tutorial/first-steps/' }, { title: 'HTTPX documentation', href: 'https://www.python-httpx.org/' }] },
 };
 
 /* ---------------- helpers (no need to edit below) ---------------- */

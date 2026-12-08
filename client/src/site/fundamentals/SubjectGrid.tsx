@@ -2,8 +2,8 @@
  * The Fundamentals stage page's main block: every subject as a card, in the recommended order.
  *
  *   "Continue where you left off" (once you've opened a topic) → the subject cards: number, name,
- *   what it is, its first topics, how many there are and how many you've done. Every subject is open;
- *   the numbers are only the recommended order. A card opens the subject's page.
+ *   what it is, how many topics and how many you've done. Every subject is open; the numbers are only
+ *   the recommended order. A card opens the subject's page, where its topics are.
  */
 import { Link } from 'react-router';
 import { ArrowRight, Check } from 'lucide-react';
@@ -13,12 +13,10 @@ import { allSubjects, continueFrom, type SubjectView } from './model';
 import './fundamentals.css';
 
 const pad = (n: number) => String(n).padStart(2, '0');
-const PREVIEW = 5;
 
 function SubjectCard({ v }: { v: SubjectView }) {
   const Icon = v.subject.icon;
-  const coming = v.topics.length - v.ready;
-  const complete = v.ready > 0 && v.done === v.ready && !coming;
+  const complete = v.ready > 0 && v.done === v.ready && v.ready === v.topics.length;
   const pct = v.ready ? Math.round((v.done / v.ready) * 100) : 0;
   return (
     <li>
@@ -38,18 +36,9 @@ function SubjectCard({ v }: { v: SubjectView }) {
         </span>
         <strong className="fd-name">{v.subject.name}</strong>
         <span className="fd-tag">{v.subject.tagline}</span>
-        <ul className="fd-topics" aria-label={`${v.subject.name} topics`}>
-          {v.topics.slice(0, PREVIEW).map((t) => (
-            <li key={t.id} data-done={t.done || undefined} data-soon={!t.ready || undefined}>
-              {t.done ? <Check size={11} strokeWidth={3} aria-label="done" /> : <span className="fd-dot" aria-hidden />}
-              {t.title}
-            </li>
-          ))}
-          {v.topics.length > PREVIEW && <li className="fd-more">+ {v.topics.length - PREVIEW} more</li>}
-        </ul>
         <span className="fd-foot">
           <span className="fd-count">
-            {v.topics.length} topics{coming ? ` · ${coming} coming soon` : ''}
+            {v.topics.length} topics
           </span>
           {v.done > 0 && (
             <span className="fd-prog">
@@ -74,12 +63,9 @@ export function SubjectGrid({ stage }: { stage: Stage }) {
   const cont = continueFrom(views);
   return (
     <section className="sg-sec fd" aria-labelledby="fd-h">
-      <header className="sg-sec-head">
-        <h2 id="fd-h">The subjects</h2>
-        <p>
-          {views.length} subjects, in the recommended order — start at 01, or open any one. Every topic starts with a live diagram, then handwritten notes, then the official docs.
-        </p>
-      </header>
+      <h2 id="fd-h" className="sr-only">
+        The subjects
+      </h2>
 
       {cont && (
         <Link to={cont.topic.href} className="fd-continue plat" data-tone={cont.view.subject.tone}>
