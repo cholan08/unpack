@@ -47,6 +47,30 @@ export const NOTEBOOKS: Notebook[] = build();
 
 export const getNotebook = (id: string | undefined) => NOTEBOOKS.find((b) => b.id === id);
 
+/** A link to one notebook page, for the end of a lesson or a topic's notes. */
+export interface NoteLink {
+  /** The notebook's short title, e.g. "Auth". */
+  book: string;
+  title: string;
+  href: string;
+  /** The page has been written; until then it's shown as "coming". */
+  written: boolean;
+}
+
+/** Notebook pages from '<book>/<page>' refs. In dev, a ref that isn't a listed page is reported, tagged with `from`. */
+export function noteLinks(refs: string[] = [], from: string): NoteLink[] {
+  return refs.flatMap((ref) => {
+    const [bookId, pageId] = ref.split('/');
+    const book = getNotebook(bookId);
+    const page = book?.pages.find((p) => p.id === pageId);
+    if (!book || !page) {
+      if (import.meta.env.DEV) console.warn(`[${from}] notes "${ref}" is not a notebook page`);
+      return [];
+    }
+    return [{ book: book.title, title: page.title, href: `/notebooks/${book.id}/${page.id}`, written: page.written }];
+  });
+}
+
 /** How far the writing has got: content pages written out of content pages listed (the cover doesn't count). */
 export function writtenPages(book: Notebook) {
   const content = book.pages.filter((p) => p.id !== COVER_ID);

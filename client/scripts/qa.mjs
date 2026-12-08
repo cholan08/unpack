@@ -8,17 +8,20 @@
  *         npm run qa -- mern event-loop,cors   → some lessons of one course
  *         npm run qa -- manual                 → only the Manual (contents + every chapter)
  *         npm run qa -- doors                  → only the Manual home (six stages), every stage page, every Fundamentals subject, the three doors (Explore, Build, Path) and the tools (Playground, Planner)
+ *         npm run qa -- notes                  → only the notebooks: the shelf, every cover and every written page
  * Env:    QA_BASE=http://localhost:5280
  *         QA_CHANNEL=msedge   (use an installed Edge/Chrome when Playwright's own browser isn't downloaded)
  */
+import { existsSync, readdirSync } from 'node:fs';
 import { chromium } from 'playwright';
 
 const base = process.env.QA_BASE ?? 'http://localhost:5280';
 const [onlyCourse, onlyLessons] = process.argv.slice(2);
-/** `npm run qa -- manual`: only the Manual's contents and chapters. `-- doors`: only Home and the three doors. */
+/** `npm run qa -- manual`: only the Manual's contents and chapters. `-- doors`: only Home and the three doors. `-- notes`: only the notebooks. */
 const manualOnly = onlyCourse === 'manual';
 const doorsOnly = onlyCourse === 'doors';
-const partOnly = manualOnly || doorsOnly;
+const notesOnly = onlyCourse === 'notes';
+const partOnly = manualOnly || doorsOnly || notesOnly;
 
 const launch = () => chromium.launch(process.env.QA_CHANNEL ? { channel: process.env.QA_CHANNEL } : {});
 let browser = await launch();
@@ -260,7 +263,7 @@ if (!onlyLessons && !partOnly) {
 // The Manual: the contents and every chapter, on a laptop and a phone. Nothing may scroll sideways,
 // and a written chapter's interactive pieces (predict, break-it reveals, the AI tab) must open cleanly.
 let chapters = 0;
-if (!onlyLessons && !doorsOnly) {
+if (!onlyLessons && !doorsOnly && !notesOnly) {
   if (!manualOnly) await freshBrowser();
   for (const [width, height] of [[1440, 900], [390, 844]]) {
     let page = await openTab(width, height);
@@ -304,7 +307,7 @@ if (!onlyLessons && !doorsOnly) {
 // peek at a question, filter, "surprise me"; pick an idea, switch a feature, type an idea of your own;
 // then a chapter page showing that build's trail. Nothing may scroll sideways or run off the screen.
 let doorPages = 0;
-if (!onlyLessons && !manualOnly) {
+if (!onlyLessons && !manualOnly && !notesOnly) {
   if (!doorsOnly) await freshBrowser();
   for (const [width, height] of [[1440, 900], [390, 844]]) {
     const page = await openTab(width, height);
@@ -313,7 +316,7 @@ if (!onlyLessons && !manualOnly) {
       const wide = await page.evaluate(() => {
         const out = [];
         if (document.documentElement.scrollWidth > window.innerWidth + 1) out.push(`page scrolls sideways (${document.documentElement.scrollWidth}px)`);
-        for (const el of document.querySelectorAll('.dr-head, .dr-toolbar, .dr-feed > *, .dr-ideas, .dr-build-grid > *, .dr-rows, .dr-next, .dr-stage, .dr-doors-grid > *, .dr-trail, .dr-ship, .lv-ladder, .lv-bins, .st-stage, .sg-head, .sg-item, .sg-layer, .sg-pager, .fd-card, .fd-continue, .sj-head, .sj-how, .sj-topic, .sj-box, .pg-app, .pg-bar, .pl-steps, .pl-slot, .pl-board, .pl-tree, .pl-plan'))
+        for (const el of document.querySelectorAll('.dr-head, .dr-toolbar, .dr-feed > *, .dr-ideas, .dr-build-grid > *, .dr-rows, .dr-next, .dr-stage, .dr-doors-grid > *, .dr-trail, .dr-ship, .lv-ladder, .lv-bins, .st-stage, .sg-head, .sg-pager, .fd-card, .fd-continue, .sj-head, .sj-topic, .pg-app, .pg-bar, .pl-steps, .pl-slot, .pl-board, .pl-tree, .pl-plan'))
           if (el.getBoundingClientRect().right > window.innerWidth + 1) out.push(`${el.className.split(' ')[0]} runs off the screen`);
         return out;
       });
@@ -465,7 +468,60 @@ if (!onlyLessons && !manualOnly) {
   }
 }
 
+// Notebooks: the shelf, every book's cover and every written page (found on disk, as
+// content/notebooks/<book>/pages/<page>.ts), on a laptop and a phone. A written page must draw its
+// content, nothing may scroll sideways, and nothing on a page may run out of its sheet.
+let notePages = 0;
+if (!onlyLessons && !manualOnly && !doorsOnly) {
+  if (!notesOnly) await freshBrowser();
+  const shelf = new URL('../src/content/notebooks/', import.meta.url);
+  const books = readdirSync(shelf, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
+  const written = (book) => {
+    const dir = new URL(`${book}/pages/`, shelf);
+    return existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.ts')).map((f) => `/notebooks/${book}/${f.slice(0, -3)}`) : [];
+  };
+  const paths = ['/notebooks', ...books.flatMap((b) => [`/notebooks/${b}`, ...written(b)])];
+  for (const [width, height] of [[1440, 900], [390, 844]]) {
+    let page = await openTab(width, height);
+    let loads = 0;
+    for (const path of paths) {
+      if (++loads % LOADS_PER_TAB === 0) {
+        await page.close();
+        page = await openTab(width, height);
+      }
+      await page.goto(`${base}${path}`, { waitUntil: 'networkidle' });
+      notePages++;
+      const where = `${path} at ${width}px`;
+      const isPage = path.split('/').length === 4;
+      if (isPage && !(await page.waitForSelector('.hw-rows', { timeout: 8000 }).catch(() => null))) {
+        issues++;
+        console.log(`✗ ${where}\n    the page's content didn't draw`);
+        continue;
+      }
+      const wide = await page.evaluate(() => {
+        const out = [];
+        const cls = (el) => (el.getAttribute('class') ?? '').split(' ')[0];
+        if (document.documentElement.scrollWidth > window.innerWidth + 1) out.push(`page scrolls sideways (${document.documentElement.scrollWidth}px)`);
+        for (const el of document.querySelectorAll('.nb-shelf-page > *, .nb-bar, .hw-stack, .nb-pager'))
+          if (el.getBoundingClientRect().right > window.innerWidth + 1) out.push(`${cls(el)} runs off the screen`);
+        const sheet = document.querySelector('.hw-sheet');
+        if (sheet) {
+          const edge = sheet.getBoundingClientRect().right;
+          for (const el of sheet.querySelectorAll('.hw-row, .hw-col, .hw-sketch, .hw-tbl-scroll'))
+            if (el.getBoundingClientRect().right > edge + 1) out.push(`${cls(el)} runs out of the sheet`);
+        }
+        return out;
+      });
+      if (wide.length) {
+        issues += wide.length;
+        console.log(`✗ ${where}\n    ` + [...new Set(wide)].join('\n    '));
+      }
+    }
+    await page.close();
+  }
+}
+
 if (errors.size) console.log('\nConsole:\n    ' + [...errors].join('\n    '));
-console.log(`\n${issues || errors.size ? '✗' : '✓'} ${steps} steps checked (+${sandboxStates} sandbox states, ${roadmaps} roadmap layouts, ${chapters} manual pages, ${doorPages} door pages) · ${issues} layout issues · ${errors.size} console messages`);
+console.log(`\n${issues || errors.size ? '✗' : '✓'} ${steps} steps checked (+${sandboxStates} sandbox states, ${roadmaps} roadmap layouts, ${chapters} manual pages, ${doorPages} door pages, ${notePages} notebook pages) · ${issues} layout issues · ${errors.size} console messages`);
 await browser.close();
 process.exit(issues || errors.size ? 1 : 0);

@@ -36,7 +36,7 @@ import type { Course, Tone } from '@/engine/types';
 import { COURSES, lessonEntries, type LessonEntry } from '@/content/registry';
 import { PILLARS, getPillar } from '@/content/pillars';
 import { CHAPTERS, chapterNum, getPart, statusLabel } from '@/content/manual';
-import { STAGES, stageHref, stageNum } from '@/content/stages';
+import { LAYERS, STAGES, layerHref, stageHref, stageNum } from '@/content/stages';
 import { SUBJECTS, subjectHref } from '@/content/fundamentals';
 import { COMMON_ERRORS } from '@/content/courses/mern/commonErrors';
 import { NOTEBOOKS, COVER_ID } from '@/content/notebooks/registry';
@@ -133,6 +133,16 @@ export function pageItems(course: Course | undefined): Item[] {
         st.icon,
         `stage ${st.name} ${st.job} ${st.question} ${st.layers.map((l) => l.name).join(' ')}`.toLowerCase(),
         `${st.job}: ${st.question}`,
+      ),
+    ),
+    ...LAYERS.map((l) =>
+      page(
+        `layer-${l.stage.id}-${l.id}`,
+        `${l.name} · Layer ${l.n}`,
+        layerHref(l),
+        l.stage.icon,
+        `layer ${l.n} ${l.name} ${l.plain} ${l.stage.name} ${l.topics.map((t) => t.title).join(' ')}`.toLowerCase(),
+        `${l.plain} ${l.topics.length} topics: ${l.topics.map((t) => t.title).join(', ')}.`,
       ),
     ),
     ...SUBJECTS.map((sub) =>

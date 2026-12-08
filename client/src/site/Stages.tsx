@@ -12,9 +12,7 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router';
 import { ArrowDown, ArrowRight, Flag } from 'lucide-react';
-import { STAGES, stageHref, stageNum, type Stage } from '@/content/stages';
-import { getChapter } from '@/content/manual';
-import { chapterHref } from './manual/shared';
+import { LAYERS, STAGES, layerHref, stageHref, stageNum, type Stage } from '@/content/stages';
 import { stageCounts, stageProjects, unplaced } from './stageItems';
 import { Sides } from './AppAnatomy';
 import '@/engine/stage.css';
@@ -99,10 +97,9 @@ function StageCard({ s, last }: { s: Stage; last: boolean }) {
         <div className="st-parts">
           {s.layers.length > 0 ? (
             <ol className="st-layers" aria-label={`${s.name}: layers ${s.layers[0].n}–${s.layers[s.layers.length - 1].n}`}>
-              {s.layers.map((l) => {
-                const c = getChapter(l.chapter);
-                const row = (
-                  <>
+              {LAYERS.filter((l) => l.stage === s).map((l) => (
+                <li key={l.n}>
+                  <Link to={layerHref(l)} className="st-layer" title={`Layer ${l.n} · ${l.topics.length} topics`}>
                     <span className="st-n" aria-hidden>
                       {String(l.n).padStart(2, '0')}
                     </span>
@@ -110,20 +107,9 @@ function StageCard({ s, last }: { s: Stage; last: boolean }) {
                       <strong>{l.name}</strong>
                       <span>{l.plain}</span>
                     </span>
-                  </>
-                );
-                return (
-                  <li key={l.n}>
-                    {c ? (
-                      <Link to={chapterHref(c)} className="st-layer" title={`Layer ${l.n} · read “${c.title}”`}>
-                        {row}
-                      </Link>
-                    ) : (
-                      <span className="st-layer">{row}</span>
-                    )}
-                  </li>
-                );
-              })}
+                  </Link>
+                </li>
+              ))}
             </ol>
           ) : (
             <p className="st-none">No layer yet — this stage happens on paper, before the stack.</p>
