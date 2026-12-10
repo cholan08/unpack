@@ -41,7 +41,7 @@ npm run dev          # terminal 2: the site (forwards /api to :3001)
 | `PORT` | server | Listen port (default 3001) |
 | `TUTOR_API` | client dev | Where Vite proxies `/api` (default `http://localhost:3001`) |
 
-The static Vercel deploy has no server, so the mentor needs the proxy hosted somewhere and `/api` routed to it.
+**On Vercel** (the live site deploys from `main`): the site is built from the repo root (`vercel.json`; the project's Root Directory must stay empty, not `client`), and `/api/tutor` runs as a Vercel function, `api/tutor.mjs`, which reuses `server/app.mjs`. Learners bring their own key, so it needs no environment variables.
 
 Lessons marked **Try it** end with an interactive sandbox: drag a slider or flip a switch and the diagram, the metrics and an explanation react live (see “Interactive sandboxes” in `docs/AUTHORING.md`).
 
