@@ -176,7 +176,21 @@ ${factList(client.onlyIfAsked)}
 
 const MAX_BYTES = 64 * 1024;
 
-export function createTutorServer({ provider, rateLimitMax = 20, windowMs = 60000 } = {}) {
+const CORS_HEADERS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization, x-tutor-key',
+};
+
+const responseHeaders = (json) => (json ? { ...CORS_HEADERS, 'Content-Type': 'application/json' } : CORS_HEADERS);
+
+/**
+ * The tutor itself, whatever the requests arrive through: the local Node server (createTutorServer)
+ * and the Vercel function (api/tutor.mjs, via createTutorFetchHandler) both read the request into
+ *   { method, path, ip, headers (lower-case names), body (text), tooLarge }
+ * and send back the { status, json } this resolves to.
+ */
+export function createTutor({ provider, rateLimitMax = 20, windowMs = 60000 } = {}) {
   const useMock = !!process.env.TUTOR_MOCK;
   // An injected provider (tests) or the offline mock needs no learner key; the real one does.
   const keyless = !!provider || useMock;
@@ -191,33 +205,53 @@ export function createTutorServer({ provider, rateLimitMax = 20, windowMs = 6000
     return valid.length > rateLimitMax;
   }
 
-  const send = (res, status, json) => {
-    res.writeHead(status, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify(json));
+  return async function handle({ method, path, ip, headers = {}, body = '', tooLarge = false }) {
+    if (method === 'OPTIONS') return { status: 204 };
+    if (method !== 'POST' || path !== '/api/tutor') return { status: 404, json: { error: 'Not found' } };
+
+    if (isRateLimited(ip || '127.0.0.1')) {
+      return { status: 429, json: { error: 'Too many requests. Please wait a minute before asking again.' } };
+    }
+    if (tooLarge) return { status: 413, json: { error: 'Request body too large (max 64 KB)' } };
+
+    let payload;
+    try {
+      payload = JSON.parse(body || '{}');
+    } catch {
+      return { status: 400, json: { error: 'Request body must be JSON' } };
+    }
+
+    // The key arrives per request and is never logged or stored.
+    const rawAuth = headers['x-tutor-key'] || headers['authorization'] || '';
+    const apiKey = String(rawAuth).replace(/^Bearer\s+/i, '').trim();
+    if (!apiKey && !keyless) {
+      return { status: 401, json: { error: 'API key required. Add your model API key in Dashboard settings.' } };
+    }
+
+    try {
+      let prompts;
+      if (payload.mode === 'mentor' || payload.mode === 'client') {
+        prompts = payload.mode === 'client' ? buildClientPrompt(payload) : buildMentorPrompt(payload);
+        if (!prompts.messages.length || prompts.messages[prompts.messages.length - 1].role !== 'user') {
+          return { status: 400, json: { error: 'Send at least one message from the learner.' } };
+        }
+      } else {
+        prompts = buildTutorPrompt(payload);
+      }
+      const reply = await model({ apiKey, ...prompts });
+      return { status: 200, json: { reply } };
+    } catch (err) {
+      if (err instanceof ProviderError) return { status: err.status, json: { error: err.message } };
+      return { status: 500, json: { error: 'Failed to process request' } };
+    }
   };
+}
 
-  const server = http.createServer((req, res) => {
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, x-tutor-key');
+/** The tutor as a Node HTTP server: `npm run dev:server` locally, and the tests. */
+export function createTutorServer(options) {
+  const handle = createTutor(options);
 
-    if (req.method === 'OPTIONS') {
-      res.writeHead(204);
-      res.end();
-      return;
-    }
-
-    if (req.method !== 'POST' || req.url !== '/api/tutor') {
-      send(res, 404, { error: 'Not found' });
-      return;
-    }
-
-    const ip = req.socket.remoteAddress || '127.0.0.1';
-    if (isRateLimited(ip)) {
-      send(res, 429, { error: 'Too many requests. Please wait a minute before asking again.' });
-      return;
-    }
-
+  return http.createServer((req, res) => {
     // Size limit (64 KB). Keep draining so the 413 can actually be delivered.
     const chunks = [];
     let size = 0;
@@ -232,49 +266,42 @@ export function createTutorServer({ provider, rateLimitMax = 20, windowMs = 6000
     });
 
     req.on('end', async () => {
-      if (tooLarge) {
-        send(res, 413, { error: 'Request body too large (max 64 KB)' });
-        return;
-      }
-
-      let payload;
-      try {
-        payload = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}');
-      } catch {
-        send(res, 400, { error: 'Request body must be JSON' });
-        return;
-      }
-
-      // The key arrives per request and is never logged or stored.
-      const rawAuth = req.headers['x-tutor-key'] || req.headers['authorization'] || '';
-      const apiKey = String(rawAuth).replace(/^Bearer\s+/i, '').trim();
-      if (!apiKey && !keyless) {
-        send(res, 401, { error: 'API key required. Add your model API key in Dashboard settings.' });
-        return;
-      }
-
-      try {
-        let prompts;
-        if (payload.mode === 'mentor' || payload.mode === 'client') {
-          prompts = payload.mode === 'client' ? buildClientPrompt(payload) : buildMentorPrompt(payload);
-          if (!prompts.messages.length || prompts.messages[prompts.messages.length - 1].role !== 'user') {
-            send(res, 400, { error: 'Send at least one message from the learner.' });
-            return;
-          }
-        } else {
-          prompts = buildTutorPrompt(payload);
-        }
-        const reply = await model({ apiKey, ...prompts });
-        send(res, 200, { reply });
-      } catch (err) {
-        if (err instanceof ProviderError) {
-          send(res, err.status, { error: err.message });
-          return;
-        }
-        send(res, 500, { error: 'Failed to process request' });
-      }
+      const { status, json } = await handle({
+        method: req.method,
+        path: (req.url || '').split('?')[0],
+        ip: req.socket.remoteAddress,
+        headers: req.headers,
+        body: tooLarge ? '' : Buffer.concat(chunks).toString('utf8'),
+        tooLarge,
+      });
+      res.writeHead(status, responseHeaders(json));
+      res.end(json ? JSON.stringify(json) : undefined);
     });
   });
+}
 
-  return server;
+/**
+ * The tutor as a Web-standard handler, Request → Response (the Vercel function in api/tutor.mjs).
+ * `ip` identifies the caller for the rate limit; the platform supplies it.
+ */
+export function createTutorFetchHandler(options) {
+  const handle = createTutor(options);
+
+  return async (request, { ip } = {}) => {
+    let body = '';
+    let tooLarge = Number(request.headers.get('content-length') || 0) > MAX_BYTES;
+    if (!tooLarge && request.method === 'POST') {
+      body = await request.text();
+      tooLarge = Buffer.byteLength(body) > MAX_BYTES;
+    }
+    const { status, json } = await handle({
+      method: request.method,
+      path: new URL(request.url).pathname,
+      ip,
+      headers: Object.fromEntries(request.headers),
+      body: tooLarge ? '' : body,
+      tooLarge,
+    });
+    return new Response(json ? JSON.stringify(json) : null, { status, headers: responseHeaders(json) });
+  };
 }
